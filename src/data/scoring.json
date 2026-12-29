@@ -1,10 +1,10 @@
 {
   "config": {
     "similarityExponentK": 4,
-    "minThinkerCodedAxes": 6,
+    "minThinkerCodedAxes": 8,
     "mixedThreshold": {
       "maxAbsMean": 0.22,
-      "minNearZeroAxes": 6,
+      "minNearZeroAxes": 8,
       "nearZeroBand": 0.25
     }
   },
@@ -17,135 +17,610 @@
     { "id": "public_life", "name": "Public life", "left": "Religious ethics", "right": "Rationalist secularism" },
     { "id": "method", "name": "Method", "left": "Constitutional", "right": "Extra-constitutional" },
     { "id": "liberty", "name": "Liberty", "left": "Individual rights", "right": "Community or state authority" },
-    { "id": "social_change", "name": "Social change", "left": "Preserve tradition", "right": "Reform it" }
+    { "id": "social_change", "name": "Social change", "left": "Preserve tradition", "right": "Reform it" },
+    { "id": "minority_rights", "name": "Minority rights", "left": "Uniform law", "right": "Group-specific protections" },
+    { "id": "language", "name": "Language", "left": "Common national language", "right": "Multilingual autonomy" },
+    { "id": "development", "name": "Development", "left": "Growth first", "right": "Ecological limits first" }
   ],
   "thinkers": [
     {
       "id": "ambedkar",
       "name": "B. R. Ambedkar",
-      "summary": "Constitutionalist jurist and social revolutionary who argued that political democracy cannot survive without social democracy and the annihilation of caste.",
+      "category": "historical",
+      "summary": "Constitutionalist jurist and social revolutionary who argued political democracy cannot survive without social democracy and the annihilation of caste.",
       "axes": {
-        "nationhood": { "score": -0.9, "source_text": "Pakistan, or the Partition of India / Constituent Assembly Debates", "year": 1948, "justification": "Advocated civic, constitutional nationhood grounded in liberty, equality, and fraternity.", "status": "unverified" },
-        "loyalty": { "score": -0.3, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Prioritised building a unified Indian republic while drawing on global democratic thought.", "status": "unverified" },
-        "state": { "score": -0.8, "source_text": "Constituent Assembly Debates", "year": 1948, "justification": "Favoured a strong Union centre to protect minorities from local caste dominance.", "status": "unverified" },
-        "economy": { "score": 0.7, "source_text": "States and Minorities", "year": 1947, "justification": "Proposed state socialism in key industries and land alongside constitutional safeguards.", "status": "unverified" },
-        "caste": { "score": 1.0, "source_text": "Annihilation of Caste", "year": 1936, "justification": "Argued caste cannot be reformed from within and must be completely dismantled.", "status": "unverified" },
-        "public_life": { "score": 0.6, "source_text": "Annihilation of Caste", "year": 1936, "justification": "Critiqued scriptural authority with reason, while later embracing civic Buddhist ethics.", "status": "unverified" },
-        "method": { "score": -0.9, "source_text": "Grammar of Anarchy (Constituent Assembly speech)", "year": 1949, "justification": "Urged strict adherence to constitutional methods once democratic institutions exist.", "status": "unverified" },
-        "liberty": { "score": -0.8, "source_text": "States and Minorities", "year": 1947, "justification": "Placed fundamental individual rights and minority protections at the core of the state.", "status": "unverified" },
-        "social_change": { "score": 0.9, "source_text": "Annihilation of Caste", "year": 1936, "justification": "Insisted on root-and-branch social transformation over preserving inherited custom.", "status": "unverified" }
+        "nationhood": { "score": -0.9, "source_text": "Constituent Assembly Debates", "year": 1948, "source_url": null, "justification": "Advocated civic, constitutional nationhood grounded in liberty, equality, and fraternity.", "status": "unverified" },
+        "loyalty": { "score": -0.3, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Prioritised building a unified Indian republic while drawing on global democratic thought.", "status": "unverified" },
+        "state": { "score": -0.8, "source_text": "Constituent Assembly Debates", "year": 1948, "source_url": null, "justification": "Favoured a strong Union centre to protect minorities from local caste dominance.", "status": "unverified" },
+        "economy": { "score": 0.7, "source_text": "States and Minorities", "year": 1947, "source_url": null, "justification": "Proposed state socialism in key industries and land alongside constitutional safeguards.", "status": "unverified" },
+        "caste": { "score": 1.0, "source_text": "Annihilation of Caste", "year": 1936, "source_url": null, "justification": "Argued caste cannot be reformed from within and must be completely dismantled.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Annihilation of Caste", "year": 1936, "source_url": null, "justification": "Critiqued scriptural authority with reason while later embracing civic Buddhist ethics.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Grammar of Anarchy (Constituent Assembly speech)", "year": 1949, "source_url": null, "justification": "Urged strict adherence to constitutional methods once democratic institutions exist.", "status": "unverified" },
+        "liberty": { "score": -0.8, "source_text": "States and Minorities", "year": 1947, "source_url": null, "justification": "Placed fundamental individual rights and minority protections at the core of the state.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Annihilation of Caste", "year": 1936, "source_url": null, "justification": "Insisted on root-and-branch social transformation over preserving inherited custom.", "status": "unverified" },
+        "minority_rights": { "score": -0.5, "source_text": "Constituent Assembly Debates (Article 44)", "year": 1948, "source_url": null, "justification": "Supported a voluntary or eventual uniform civil code while defending minority educational and political safeguards.", "status": "unverified" },
+        "language": { "score": -0.4, "source_text": "Thoughts on Linguistic States", "year": 1955, "source_url": null, "justification": "Backed linguistic states for local governance alongside Hindi as the federal link language.", "status": "unverified" },
+        "development": { "score": -0.7, "source_text": "Damodar Valley & Water Policy Speeches", "year": 1945, "source_url": null, "justification": "Championed rapid industrialisation, multipurpose dams, and electrification.", "status": "unverified" }
       }
     },
     {
       "id": "gandhi",
       "name": "M. K. Gandhi",
+      "category": "historical",
       "summary": "Moral theorist and mass leader who rooted politics in spiritual self-discipline, village self-rule, and non-violent civil resistance.",
       "axes": {
-        "nationhood": { "score": 0.1, "source_text": "Hind Swaraj", "year": 1909, "justification": "Blended civilisational ethics with inclusive pluralism across religious communities.", "status": "unverified" },
-        "loyalty": { "score": 0.2, "source_text": "Young India", "year": 1925, "justification": "Viewed Indian swaraj as a step toward universal human fellowship.", "status": "unverified" },
-        "state": { "score": 0.9, "source_text": "Hind Swaraj / Harijan", "year": 1946, "justification": "Advocated decentralised oceanic circles of self-governing village republics.", "status": "unverified" },
-        "economy": { "score": 0.2, "source_text": "Harijan (Trusteeship writings)", "year": 1942, "justification": "Rejected both laissez-faire capitalism and state expropriation in favour of trusteeship.", "status": "unverified" },
-        "caste": { "score": -0.5, "source_text": "Harijan", "year": 1933, "justification": "Fought untouchability intensely while seeking to reform rather than abolish varna.", "status": "unverified" },
-        "public_life": { "score": -0.9, "source_text": "Hind Swaraj", "year": 1909, "justification": "Held that politics cannot be separated from religious and moral duty.", "status": "unverified" },
-        "method": { "score": 0.8, "source_text": "Hind Swaraj / Satyagraha campaigns", "year": 1930, "justification": "Centred non-violent civil disobedience and breaking unjust laws.", "status": "unverified" },
-        "liberty": { "score": 0.2, "source_text": "Hind Swaraj", "year": 1909, "justification": "Emphasised moral duties and community restraint alongside conscience.", "status": "unverified" },
-        "social_change": { "score": -0.2, "source_text": "Hind Swaraj", "year": 1909, "justification": "Sought moral renewal within tradition while opposing specific abuses like untouchability.", "status": "unverified" }
+        "nationhood": { "score": 0.1, "source_text": "Hind Swaraj", "year": 1909, "source_url": null, "justification": "Blended civilisational ethics with inclusive pluralism across religious communities.", "status": "unverified" },
+        "loyalty": { "score": 0.2, "source_text": "Young India", "year": 1925, "source_url": null, "justification": "Viewed Indian swaraj as a step toward universal human fellowship.", "status": "unverified" },
+        "state": { "score": 0.9, "source_text": "Harijan", "year": 1946, "source_url": null, "justification": "Advocated decentralised oceanic circles of self-governing village republics.", "status": "unverified" },
+        "economy": { "score": 0.2, "source_text": "Harijan (Trusteeship writings)", "year": 1942, "source_url": null, "justification": "Rejected both laissez-faire capitalism and state expropriation in favour of trusteeship.", "status": "unverified" },
+        "caste": { "score": -0.5, "source_text": "Harijan", "year": 1933, "source_url": null, "justification": "Fought untouchability intensely while seeking to reform rather than abolish varna.", "status": "unverified" },
+        "public_life": { "score": -0.9, "source_text": "Hind Swaraj", "year": 1909, "source_url": null, "justification": "Held that politics cannot be separated from religious and moral duty.", "status": "unverified" },
+        "method": { "score": 0.8, "source_text": "Hind Swaraj / Dandi Satyagraha", "year": 1930, "source_url": null, "justification": "Centred non-violent civil disobedience and breaking unjust laws.", "status": "unverified" },
+        "liberty": { "score": 0.2, "source_text": "Hind Swaraj", "year": 1909, "source_url": null, "justification": "Emphasised moral duties and community restraint alongside conscience.", "status": "unverified" },
+        "social_change": { "score": -0.2, "source_text": "Hind Swaraj", "year": 1909, "source_url": null, "justification": "Sought moral renewal within tradition while opposing specific abuses like untouchability.", "status": "unverified" },
+        "minority_rights": { "score": 0.6, "source_text": "Young India / Karachi Resolution", "year": 1931, "source_url": null, "justification": "Guaranteed religious, cultural, and educational protections for minorities.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Harijan / Constructive Programme", "year": 1942, "source_url": null, "justification": "Advocated mother-tongue education and Hindustani over Sanskritised imposition.", "status": "unverified" },
+        "development": { "score": 0.9, "source_text": "Hind Swaraj", "year": 1909, "source_url": null, "justification": "Critiqued heavy industrialism and urged voluntary restraint and village craft.", "status": "unverified" }
       }
     },
     {
       "id": "tagore",
       "name": "Rabindranath Tagore",
+      "category": "historical",
       "summary": "Poet and philosopher who warned against aggressive nationalism and defended creative freedom, cultural openness, and social self-reliance.",
       "axes": {
-        "nationhood": { "score": -0.4, "source_text": "Nationalism", "year": 1917, "justification": "Distrusted the nation-state model; valued society and human fellowship over political nationalism.", "status": "unverified" },
-        "loyalty": { "score": 0.9, "source_text": "Nationalism", "year": 1917, "justification": "Championed cosmopolitan universalism against narrow patriotic idolatry.", "status": "unverified" },
-        "state": { "score": 0.7, "source_text": "Swadeshi Samaj", "year": 1904, "justification": "Favoured society-led rural reconstruction over a bureaucratic central state.", "status": "unverified" },
-        "economy": { "score": null, "source_text": null, "year": null, "justification": "Supported rural cooperatives but did not formulate a systematic property doctrine.", "status": "unverified" },
-        "caste": { "score": 0.4, "source_text": "Sadhana / Essays on society", "year": null, "justification": "Critiqued caste rigidity and exclusion as barriers to human unity.", "status": "unverified" },
-        "public_life": { "score": -0.3, "source_text": "The Religion of Man", "year": 1931, "justification": "Grounded public ethics in a universal humanist spirituality rather than dogma or pure materialism.", "status": "unverified" },
-        "method": { "score": -0.4, "source_text": "The Cult of the Charkha", "year": 1925, "justification": "Sceptical of mass coercion and boycotts; preferred education and constructive work.", "status": "unverified" },
-        "liberty": { "score": -0.9, "source_text": "Nationalism", "year": 1917, "justification": "Defended individual creative conscience against both state and crowd conformity.", "status": "unverified" },
-        "social_change": { "score": 0.4, "source_text": "Swadeshi Samaj", "year": 1904, "justification": "Advocated critical renewal of social life open to global exchange.", "status": "unverified" }
+        "nationhood": { "score": -0.4, "source_text": "Nationalism", "year": 1917, "source_url": null, "justification": "Distrusted the nation-state model; valued society and human fellowship over political nationalism.", "status": "unverified" },
+        "loyalty": { "score": 0.9, "source_text": "Nationalism", "year": 1917, "source_url": null, "justification": "Championed cosmopolitan universalism against narrow patriotic idolatry.", "status": "unverified" },
+        "state": { "score": 0.7, "source_text": "Swadeshi Samaj", "year": 1904, "source_url": null, "justification": "Favoured society-led rural reconstruction over a bureaucratic central state.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Supported rural cooperatives but did not formulate a systematic property doctrine.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "The Religion of Man", "year": 1931, "source_url": null, "justification": "Critiqued caste rigidity and exclusion as barriers to human unity.", "status": "unverified" },
+        "public_life": { "score": -0.3, "source_text": "The Religion of Man", "year": 1931, "source_url": null, "justification": "Grounded public ethics in universal humanist spirituality rather than dogma or pure materialism.", "status": "unverified" },
+        "method": { "score": -0.4, "source_text": "The Cult of the Charkha", "year": 1925, "source_url": null, "justification": "Sceptical of mass coercion and boycotts; preferred education and constructive work.", "status": "unverified" },
+        "liberty": { "score": -0.9, "source_text": "Nationalism", "year": 1917, "source_url": null, "justification": "Defended individual creative conscience against both state and crowd conformity.", "status": "unverified" },
+        "social_change": { "score": 0.4, "source_text": "Swadeshi Samaj", "year": 1904, "source_url": null, "justification": "Advocated critical renewal of social life open to global exchange.", "status": "unverified" },
+        "minority_rights": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Defended pluralist coexistence without a formal legal-code position.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": "Siksha (Essays on Education)", "year": 1906, "source_url": null, "justification": "Championed mother-tongue education and regional linguistic creativity.", "status": "unverified" },
+        "development": { "score": 0.6, "source_text": "The Robbery of the Soil (Sriniketan address)", "year": 1922, "source_url": null, "justification": "Warned against industrial exploitation of land and rural ecosystems.", "status": "unverified" }
       }
     },
     {
       "id": "bhagat_singh",
       "name": "Bhagat Singh",
+      "category": "historical",
       "summary": "Revolutionary socialist who combined anti-colonial militancy with atheism, rationalism, and a vision of a classless, casteless society.",
       "axes": {
-        "nationhood": { "score": -0.8, "source_text": "HSRA Manifesto / Prison Writings", "year": 1929, "justification": "Defined the republic by equal citizenship and workers' emancipation, not religion or heritage.", "status": "unverified" },
-        "loyalty": { "score": 0.5, "source_text": "Prison Notebooks", "year": 1930, "justification": "Linked national liberation to international socialist solidarity.", "status": "unverified" },
-        "state": { "score": -0.4, "source_text": "To Young Political Workers", "year": 1931, "justification": "Envisioned a planned socialist republic led by a revolutionary vanguard and workers' state.", "status": "unverified" },
-        "economy": { "score": 1.0, "source_text": "To Young Political Workers", "year": 1931, "justification": "Called for the abolition of private capital and full socialisation of production.", "status": "unverified" },
-        "caste": { "score": 0.9, "source_text": "Problem of Untouchability (Kirti)", "year": 1928, "justification": "Urged total rejection of caste hierarchy and united struggle by the oppressed.", "status": "unverified" },
-        "public_life": { "score": 1.0, "source_text": "Why I Am an Atheist", "year": 1930, "justification": "Advocated uncompromising rationalism and complete separation of religion from public life.", "status": "unverified" },
-        "method": { "score": 1.0, "source_text": "Philosophy of the Bomb / Assembly statement", "year": 1929, "justification": "Held that revolutionary extra-constitutional struggle was necessary to overthrow colonial and class rule.", "status": "unverified" },
-        "liberty": { "score": null, "source_text": null, "year": null, "justification": "Defended freedom of thought and dissent while prioritising collective class emancipation.", "status": "unverified" },
-        "social_change": { "score": 0.9, "source_text": "Why I Am an Atheist", "year": 1930, "justification": "Demanded radical break from inherited religious and social orthodoxy.", "status": "unverified" }
+        "nationhood": { "score": -0.8, "source_text": "To Young Political Workers", "year": 1931, "source_url": null, "justification": "Defined the republic by equal citizenship and workers' emancipation, not religion or heritage.", "status": "unverified" },
+        "loyalty": { "score": 0.5, "source_text": "Prison Notebooks", "year": 1930, "source_url": null, "justification": "Linked national liberation to international socialist solidarity.", "status": "unverified" },
+        "state": { "score": -0.4, "source_text": "To Young Political Workers", "year": 1931, "source_url": null, "justification": "Envisioned a planned socialist republic led by a revolutionary vanguard and workers' state.", "status": "unverified" },
+        "economy": { "score": 1.0, "source_text": "To Young Political Workers", "year": 1931, "source_url": null, "justification": "Called for the abolition of private capital and full socialisation of production.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "Problem of Untouchability (Kirti)", "year": 1928, "source_url": null, "justification": "Urged total rejection of caste hierarchy and united struggle by the oppressed.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Why I Am an Atheist", "year": 1930, "source_url": null, "justification": "Advocated uncompromising rationalism and complete separation of religion from public life.", "status": "unverified" },
+        "method": { "score": 1.0, "source_text": "Joint Statement in the Assembly Bomb Case", "year": 1929, "source_url": null, "justification": "Held that revolutionary extra-constitutional struggle was necessary to overthrow colonial and class rule.", "status": "unverified" },
+        "liberty": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Defended freedom of thought while prioritising collective class emancipation.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Why I Am an Atheist", "year": 1930, "source_url": null, "justification": "Demanded radical break from inherited religious and social orthodoxy.", "status": "unverified" },
+        "minority_rights": { "score": -0.5, "source_text": "Communal Riots and Their Cure (Kirti)", "year": 1928, "source_url": null, "source_url_note": null, "justification": "Urged secular class solidarity over separate religious-communal politics.", "status": "unverified" },
+        "language": { "score": 0.3, "source_text": "Problem of Punjab's Language and Script", "year": 1924, "source_url": null, "justification": "Valued regional mother-tongue pride alongside practical shared communication.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not write systematically on ecological limits vs. industrial growth.", "status": "unverified" }
       }
     },
     {
       "id": "patel",
       "name": "Vallabhbhai Patel",
+      "category": "historical",
       "summary": "Pragmatic nationalist and state-builder who prioritised territorial unity, administrative stability, and constitutional order.",
       "axes": {
-        "nationhood": { "score": -0.2, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Emphasised secular civic unity while expecting minorities to integrate into the national mainstream.", "status": "unverified" },
-        "loyalty": { "score": -0.8, "source_text": "Speeches on National Integration", "year": 1948, "justification": "Placed national consolidation and sovereignty above abstract internationalism.", "status": "unverified" },
-        "state": { "score": -0.9, "source_text": "Constituent Assembly Debates (All-India Services)", "year": 1949, "justification": "Built a strong central state and unified administrative services to prevent fragmentation.", "status": "unverified" },
-        "economy": { "score": -0.6, "source_text": "Speeches to Business & Constituent Assembly", "year": 1949, "justification": "Protected private property and encouraged industrial enterprise for national growth.", "status": "unverified" },
-        "caste": { "score": null, "source_text": null, "year": null, "justification": "Supported legal abolition of untouchability without making caste annihilation his central programme.", "status": "unverified" },
-        "public_life": { "score": -0.3, "source_text": "Speeches on Somnath / Secularism", "year": 1947, "justification": "Maintained a secular state while remaining sympathetic to traditional religious sentiment.", "status": "unverified" },
-        "method": { "score": -0.8, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Insisted on lawful, disciplined administration once independence was won.", "status": "unverified" },
-        "liberty": { "score": 0.6, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Willing to limit individual liberties for public order and state security.", "status": "unverified" },
-        "social_change": { "score": -0.5, "source_text": null, "year": null, "justification": "Favoured gradual, orderly reform over disruptive social upheaval.", "status": "unverified" }
+        "nationhood": { "score": -0.2, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Emphasised secular civic unity while expecting minorities to integrate into the national mainstream.", "status": "unverified" },
+        "loyalty": { "score": -0.8, "source_text": "Speeches on National Integration", "year": 1948, "source_url": null, "justification": "Placed national consolidation and sovereignty above abstract internationalism.", "status": "unverified" },
+        "state": { "score": -0.9, "source_text": "Constituent Assembly Debates (All-India Services)", "year": 1949, "source_url": null, "justification": "Built a strong central state and unified administrative services to prevent fragmentation.", "status": "unverified" },
+        "economy": { "score": -0.6, "source_text": "Speeches to Business & Constituent Assembly", "year": 1949, "source_url": null, "justification": "Protected private property and encouraged industrial enterprise for national growth.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Supported legal abolition of untouchability without making caste annihilation his central programme.", "status": "unverified" },
+        "public_life": { "score": -0.3, "source_text": "Speeches on Somnath / Secularism", "year": 1947, "source_url": null, "justification": "Maintained a secular state while remaining sympathetic to traditional religious sentiment.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Insisted on lawful, disciplined administration once independence was won.", "status": "unverified" },
+        "liberty": { "score": 0.6, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Willing to limit individual liberties for public order and state security.", "status": "unverified" },
+        "social_change": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No single primary text coding this axis directly.", "status": "unverified" },
+        "minority_rights": { "score": -0.6, "source_text": "Constituent Assembly Debates (Minorities Report)", "year": 1949, "source_url": null, "justification": "Opposed separate electorates and political reservations for religious minorities.", "status": "unverified" },
+        "language": { "score": -0.5, "source_text": "Constituent Assembly Debates (Official Language)", "year": 1949, "source_url": null, "justification": "Supported Hindi as the official Union link language.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on state integration rather than ecological vs. growth trade-offs.", "status": "unverified" }
       }
     },
     {
       "id": "savarkar",
       "name": "V. D. Savarkar",
+      "category": "historical",
       "summary": "Theorist of Hindutva who defined nationhood through shared ancestral territory, blood, and culture, paired with modernist social reform.",
       "axes": {
-        "nationhood": { "score": 1.0, "source_text": "Essentials of Hindutva", "year": 1923, "justification": "Defined the nation around shared cultural, ancestral, and sacred-land ties (Hindutva).", "status": "unverified" },
-        "loyalty": { "score": -0.9, "source_text": "Essentials of Hindutva", "year": 1923, "justification": "Demanded undivided allegiance to the nation as both fatherland and holyland.", "status": "unverified" },
-        "state": { "score": -0.7, "source_text": "Hindu Rashtra Darshan", "year": 1937, "justification": "Favoured a strong, militarised, centralised state to defend national unity.", "status": "unverified" },
-        "economy": { "score": null, "source_text": null, "year": null, "justification": "Focused primarily on cultural nationalism and industrialisation rather than property doctrine.", "status": "unverified" },
-        "caste": { "score": 0.5, "source_text": "Ratnagiri Social Reform Essays", "year": 1930, "justification": "Opposed caste restrictions and untouchability to consolidate Hindu unity.", "status": "unverified" },
-        "public_life": { "score": 0.5, "source_text": "Science and Rationalism essays", "year": 1934, "justification": "Combined cultural-religious identity with strong rationalist critique of superstition.", "status": "unverified" },
-        "method": { "score": 0.4, "source_text": "The Indian War of Independence", "year": 1909, "justification": "Endorsed revolutionary armed struggle against colonial rule in his early career.", "status": "unverified" },
-        "liberty": { "score": 0.7, "source_text": "Hindu Rashtra Darshan", "year": 1937, "justification": "Subordinated individual claims to national strength and collective cohesion.", "status": "unverified" },
-        "social_change": { "score": 0.3, "source_text": "Ratnagiri Social Reform Essays", "year": 1930, "justification": "Pushed modernist reform of Hindu customs while preserving civilisational identity.", "status": "unverified" }
+        "nationhood": { "score": 1.0, "source_text": "Essentials of Hindutva", "year": 1923, "source_url": null, "justification": "Defined the nation around shared cultural, ancestral, and sacred-land ties (Hindutva).", "status": "unverified" },
+        "loyalty": { "score": -0.9, "source_text": "Essentials of Hindutva", "year": 1923, "source_url": null, "justification": "Demanded undivided allegiance to the nation as both fatherland and holyland.", "status": "unverified" },
+        "state": { "score": -0.7, "source_text": "Hindu Rashtra Darshan", "year": 1937, "source_url": null, "justification": "Favoured a strong, militarised, centralised state to defend national unity.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused primarily on cultural nationalism rather than property doctrine.", "status": "unverified" },
+        "caste": { "score": 0.5, "source_text": "Ratnagiri Social Reform Essays", "year": 1930, "source_url": null, "justification": "Opposed caste restrictions and untouchability to consolidate Hindu unity.", "status": "unverified" },
+        "public_life": { "score": 0.5, "source_text": "Science and Rationalism essays", "year": 1934, "source_url": null, "justification": "Combined cultural-religious identity with strong rationalist critique of superstition.", "status": "unverified" },
+        "method": { "score": 0.4, "source_text": "The Indian War of Independence", "year": 1909, "source_url": null, "justification": "Endorsed revolutionary armed struggle against colonial rule in his early career.", "status": "unverified" },
+        "liberty": { "score": 0.7, "source_text": "Hindu Rashtra Darshan", "year": 1937, "source_url": null, "justification": "Subordinated individual claims to national strength and collective cohesion.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "Ratnagiri Social Reform Essays", "year": 1930, "source_url": null, "justification": "Pushed modernist reform of Hindu customs while preserving civilisational identity.", "status": "unverified" },
+        "minority_rights": { "score": -0.9, "source_text": "Hindu Rashtra Darshan", "year": 1937, "source_url": null, "justification": "Rejected special minority safeguards in favour of uniform majoritarian-civic equality.", "status": "unverified" },
+        "language": { "score": -0.7, "source_text": "Essentials of Hindutva", "year": 1923, "source_url": null, "justification": "Promoted Hindi and Devanagari as the shared national link.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not write systematically on ecological limits.", "status": "unverified" }
       }
     },
     {
       "id": "lohia",
       "name": "Ram Manohar Lohia",
+      "category": "historical",
       "summary": "Democratic socialist who blended anti-caste radicalism, decentralised four-pillar governance, and non-violent civil disobedience.",
       "axes": {
-        "nationhood": { "score": -0.6, "source_text": "Wheel of History", "year": 1955, "justification": "Advocated an inclusive, multilingual civic nation rooted in egalitarianism.", "status": "unverified" },
-        "loyalty": { "score": 0.4, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Paired anti-colonial nationalism with world-government and non-aligned solidarity.", "status": "unverified" },
-        "state": { "score": 0.8, "source_text": "Marx, Gandhi and Socialism (Four-Pillar State)", "year": 1963, "justification": "Proposed dividing state power across village, district, province, and centre.", "status": "unverified" },
-        "economy": { "score": 0.8, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Supported socialised industry, land redistribution, and caps on inequality.", "status": "unverified" },
-        "caste": { "score": 0.9, "source_text": "The Caste System", "year": 1964, "justification": "Identified caste as India's primary barrier to socialism and urged its destruction.", "status": "unverified" },
-        "public_life": { "score": 0.6, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Relied on secular democratic ethics while engaging cultural myths critically.", "status": "unverified" },
-        "method": { "score": 0.7, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Championed peaceful civil disobedience alongside parliamentary opposition.", "status": "unverified" },
-        "liberty": { "score": -0.5, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Defended civil liberties and free dissent against state authoritarianism.", "status": "unverified" },
-        "social_change": { "score": 0.8, "source_text": "The Caste System", "year": 1964, "justification": "Called for simultaneous social, linguistic, and gender revolutions.", "status": "unverified" }
+        "nationhood": { "score": -0.6, "source_text": "Wheel of History", "year": 1955, "source_url": null, "justification": "Advocated an inclusive, multilingual civic nation rooted in egalitarianism.", "status": "unverified" },
+        "loyalty": { "score": 0.4, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "source_url": null, "justification": "Paired anti-colonial nationalism with world-government and non-aligned solidarity.", "status": "unverified" },
+        "state": { "score": 0.8, "source_text": "Marx, Gandhi and Socialism (Four-Pillar State)", "year": 1963, "source_url": null, "justification": "Proposed dividing state power across village, district, province, and centre.", "status": "unverified" },
+        "economy": { "score": 0.8, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "source_url": null, "justification": "Supported socialised industry, land redistribution, and caps on inequality.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "The Caste System", "year": 1964, "source_url": null, "justification": "Identified caste as India's primary barrier to socialism and urged its destruction.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "source_url": null, "justification": "Relied on secular democratic ethics while engaging cultural myths critically.", "status": "unverified" },
+        "method": { "score": 0.7, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "source_url": null, "justification": "Championed peaceful civil disobedience alongside parliamentary opposition.", "status": "unverified" },
+        "liberty": { "score": -0.5, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "source_url": null, "justification": "Defended civil liberties and free dissent against state authoritarianism.", "status": "unverified" },
+        "social_change": { "score": 0.8, "source_text": "The Caste System", "year": 1964, "source_url": null, "justification": "Called for simultaneous social, linguistic, and gender revolutions.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "source_url": null, "justification": "Defended minority security and pluralist equality.", "status": "unverified" },
+        "language": { "score": 0.6, "source_text": "Language speeches (Angrezi Hatao)", "year": 1958, "source_url": null, "justification": "Championed Indian regional languages over English elitism.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Advocated small-unit technology without a systematic ecological doctrine.", "status": "unverified" }
       }
     },
     {
       "id": "periyar",
       "name": "Periyar (E. V. Ramasamy)",
+      "category": "historical",
       "summary": "Rationalist and Self-Respect leader who challenged caste, religious orthodoxy, and patriarchal tradition through uncompromising reason.",
       "axes": {
-        "nationhood": { "score": -0.4, "source_text": "Kudi Arasu writings", "year": 1938, "justification": "Rejected pan-Indian cultural nationalism in favour of self-respect and regional civic dignity.", "status": "unverified" },
-        "loyalty": { "score": 0.3, "source_text": "Self-Respect Movement writings", "year": 1931, "justification": "Valued universal human rationalism above sacred national boundaries.", "status": "unverified" },
-        "state": { "score": 0.6, "source_text": "Kudi Arasu writings", "year": 1944, "justification": "Opposed centralised New Delhi authority and demanded regional autonomy.", "status": "unverified" },
-        "economy": { "score": 0.5, "source_text": "Kudi Arasu writings", "year": 1932, "justification": "Sympathised with socialist redistribution while treating caste as the root hierarchy.", "status": "unverified" },
-        "caste": { "score": 1.0, "source_text": "Self-Respect Movement writings", "year": 1928, "justification": "Demanded complete annihilation of caste and rejection of Brahmanical hierarchy.", "status": "unverified" },
-        "public_life": { "score": 1.0, "source_text": "Why Were Women Enslaved? / Kudi Arasu", "year": 1942, "justification": "Advocated militant atheism and rationalist inquiry in all public affairs.", "status": "unverified" },
-        "method": { "score": 0.6, "source_text": "Anti-Hindi & Self-Respect agitations", "year": 1938, "justification": "Relied on mass agitation, burning texts/effigies, and direct social defiance.", "status": "unverified" },
-        "liberty": { "score": -0.7, "source_text": "Self-Respect Movement writings", "year": 1929, "justification": "Championed personal self-respect, women's autonomy, and freedom from custom.", "status": "unverified" },
-        "social_change": { "score": 1.0, "source_text": "Why Were Women Enslaved?", "year": 1942, "justification": "Urged total dismantling of inherited patriarchal and religious traditions.", "status": "unverified" }
+        "nationhood": { "score": -0.4, "source_text": "Kudi Arasu writings", "year": 1938, "source_url": null, "justification": "Rejected pan-Indian cultural nationalism in favour of self-respect and regional civic dignity.", "status": "unverified" },
+        "loyalty": { "score": 0.3, "source_text": "Self-Respect Movement writings", "year": 1931, "source_url": null, "justification": "Valued universal human rationalism above sacred national boundaries.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "Kudi Arasu writings", "year": 1944, "source_url": null, "justification": "Opposed centralised New Delhi authority and demanded regional autonomy.", "status": "unverified" },
+        "economy": { "score": 0.5, "source_text": "Kudi Arasu writings", "year": 1932, "source_url": null, "justification": "Sympathised with socialist redistribution while treating caste as the root hierarchy.", "status": "unverified" },
+        "caste": { "score": 1.0, "source_text": "Self-Respect Movement writings", "year": 1928, "source_url": null, "justification": "Demanded complete annihilation of caste and rejection of Brahmanical hierarchy.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Why Were Women Enslaved? / Kudi Arasu", "year": 1942, "source_url": null, "justification": "Advocated militant atheism and rationalist inquiry in all public affairs.", "status": "unverified" },
+        "method": { "score": 0.6, "source_text": "Anti-Hindi & Self-Respect agitations", "year": 1938, "source_url": null, "justification": "Relied on mass agitation and direct social defiance.", "status": "unverified" },
+        "liberty": { "score": -0.7, "source_text": "Self-Respect Movement writings", "year": 1929, "source_url": null, "justification": "Championed personal self-respect, women's autonomy, and freedom from custom.", "status": "unverified" },
+        "social_change": { "score": 1.0, "source_text": "Why Were Women Enslaved?", "year": 1942, "source_url": null, "justification": "Urged total dismantling of inherited patriarchal and religious traditions.", "status": "unverified" },
+        "minority_rights": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on caste and Dravidian self-respect rather than personal-law codification.", "status": "unverified" },
+        "language": { "score": 1.0, "source_text": "Kudi Arasu (Anti-Hindi Agitation)", "year": 1938, "source_url": null, "justification": "Led fierce resistance against Hindi imposition in favour of Tamil autonomy.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not write systematically on ecological limits.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "nehru",
+      "name": "Jawaharlal Nehru",
+      "category": "historical",
+      "summary": "Architect of India's secular parliamentary republic, mixed socialist planning, and non-aligned internationalism.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": "The Discovery of India", "year": 1946, "source_url": null, "justification": "Defined India by composite civic unity and constitutional democracy.", "status": "unverified" },
+        "loyalty": { "score": 0.5, "source_text": "Glimpses of World History", "year": 1934, "source_url": null, "justification": "Paired anti-colonial nationalism with internationalism and non-alignment.", "status": "unverified" },
+        "state": { "score": -0.6, "source_text": "First Five-Year Plan & Planning Commission", "year": 1951, "source_url": null, "justification": "Relied on centralised national planning while supporting panchayati raj.", "status": "unverified" },
+        "economy": { "score": 0.6, "source_text": "Avadi Congress Resolution", "year": 1955, "source_url": null, "justification": "Built a mixed economy with public-sector commanding heights.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "The Discovery of India", "year": 1946, "source_url": null, "justification": "Opposed caste inequality through legal reform and modernisation.", "status": "unverified" },
+        "public_life": { "score": 0.9, "source_text": "The Discovery of India (Scientific Temper)", "year": 1946, "source_url": null, "justification": "Championed scientific temper and secular separation of state and religion.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Letters to Chief Ministers", "year": 1952, "source_url": null, "justification": "Committed to parliamentary democracy and constitutional procedure.", "status": "unverified" },
+        "liberty": { "score": -0.6, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Defended fundamental rights while allowing reasonable restrictions.", "status": "unverified" },
+        "social_change": { "score": 0.7, "source_text": "Hindu Code Bill Parliamentary Debates", "year": 1951, "source_url": null, "justification": "Pushed legal reform of personal and family laws for gender equality.", "status": "unverified" },
+        "minority_rights": { "score": 0.5, "source_text": "Constituent Assembly & Chief Ministers Letters", "year": 1949, "source_url": null, "justification": "Insisted majorities carry special responsibility to protect minority security.", "status": "unverified" },
+        "language": { "score": 0.5, "source_text": "Official Languages Act Assurances", "year": 1963, "source_url": null, "justification": "Assured non-Hindi states that English would continue alongside Hindi.", "status": "unverified" },
+        "development": { "score": -0.8, "source_text": "Bhakra-Nangal Dam Inauguration Speech", "year": 1954, "source_url": null, "justification": "Prioritised heavy industry, dams, and rapid industrial modernisation.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "indira_gandhi",
+      "name": "Indira Gandhi",
+      "category": "historical",
+      "summary": "Centralising populist prime minister who nationalised banks, declared the 1975 Emergency, and championed state-led socialism.",
+      "axes": {
+        "nationhood": { "score": -0.5, "source_text": "42nd Constitutional Amendment (Secularism)", "year": 1976, "source_url": null, "justification": "Enshrined 'Secular' and 'Socialist' in the Preamble while appealing to national unity.", "status": "unverified" },
+        "loyalty": { "score": -0.6, "source_text": "Independence Day Addresses", "year": 1971, "source_url": null, "justification": "Emphasised strong national sovereignty and strategic autonomy.", "status": "unverified" },
+        "state": { "score": -0.9, "source_text": "Centralisation & Emergency Governance", "year": 1975, "source_url": null, "justification": "Concentrated executive and party power in New Delhi.", "status": "unverified" },
+        "economy": { "score": 0.8, "source_text": "Bank Nationalisation Ordinance", "year": 1969, "source_url": null, "justification": "Nationalised major banks and coal/insurance sectors under Garibi Hatao.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Relied on anti-poverty welfare coalitions rather than a distinct caste-annihilation doctrine.", "status": "unverified" },
+        "public_life": { "score": 0.5, "source_text": "Parliamentary Speeches on Secularism", "year": 1976, "source_url": null, "justification": "Maintained secular state framing in public policy.", "status": "unverified" },
+        "method": { "score": 0.5, "source_text": "Proclamation of Emergency", "year": 1975, "source_url": null, "justification": "Suspended normal constitutional liberties during the 1975–77 Emergency.", "status": "unverified" },
+        "liberty": { "score": 0.8, "source_text": "Maintenance of Internal Security Act / Emergency", "year": 1975, "source_url": null, "justification": "Prioritised state authority and executive order over civil liberties.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "Abolition of Privy Purses", "year": 1971, "source_url": null, "justification": "Dismantled feudal princely privileges while maintaining social continuity.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Minority Welfare Speeches", "year": 1976, "source_url": null, "justification": "Supported minority educational and security assurances.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Continued the three-language and Official Languages compromise.", "status": "unverified" },
+        "development": { "score": 0.4, "source_text": "UN Stockholm Conference Address", "year": 1972, "source_url": null, "justification": "Linked poverty eradication with environmental protection and Wildlife Act.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "vajpayee",
+      "name": "Atal Bihari Vajpayee",
+      "category": "historical",
+      "summary": "Parliamentary statesman who led the BJP's first coalition governments, combining cultural nationalism with market liberalisation.",
+      "axes": {
+        "nationhood": { "score": 0.4, "source_text": "Parliamentary Addresses", "year": 1998, "source_url": null, "justification": "Blended cultural nationalism with coalition constitutionalism.", "status": "unverified" },
+        "loyalty": { "score": -0.6, "source_text": "Pokhran-II Statement in Parliament", "year": 1998, "source_url": null, "justification": "Asserted national security and nuclear sovereignty.", "status": "unverified" },
+        "state": { "score": -0.2, "source_text": "NDA Coalition Governance", "year": 1999, "source_url": null, "justification": "Balanced central authority with regional coalition federalism.", "status": "unverified" },
+        "economy": { "score": -0.6, "source_text": "NDA Disinvestment & Telecom Reforms", "year": 2000, "source_url": null, "justification": "Expanded privatisation, highways, and market liberalisation.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on coalition consensus rather than caste doctrine.", "status": "unverified" },
+        "public_life": { "score": -0.3, "source_text": "Four Decades in Parliament", "year": 1996, "source_url": null, "justification": "Drew on moderate cultural-religious ethics within secular governance.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Four Decades in Parliament", "year": 1996, "source_url": null, "justification": "Deeply committed to parliamentary debate and constitutional norms.", "status": "unverified" },
+        "liberty": { "score": -0.3, "source_text": "Emergency-era Opposition Speeches", "year": 1977, "source_url": null, "justification": "Defended democratic civil liberties against authoritarianism.", "status": "unverified" },
+        "social_change": { "score": -0.3, "source_text": "Public Speeches", "year": 1999, "source_url": null, "justification": "Favoured gradual, consensus-based social evolution.", "status": "unverified" },
+        "minority_rights": { "score": -0.6, "source_text": "BJP Manifesto & Parliamentary Speeches", "year": 1998, "source_url": null, "justification": "Supported Uniform Civil Code in principle while deferring it for coalition consensus.", "status": "unverified" },
+        "language": { "score": -0.5, "source_text": "UN General Assembly Address in Hindi", "year": 1977, "source_url": null, "justification": "Promoted Hindi on national and international platforms.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Pursued Golden Quadrilateral infrastructure alongside nuclear/growth policy.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "deendayal_upadhyaya",
+      "name": "Deendayal Upadhyaya",
+      "category": "historical",
+      "summary": "Philosopher of Integral Humanism who grounded Indian politics in indigenous dharma, national unity, and decentralised Swadeshi economics.",
+      "axes": {
+        "nationhood": { "score": 0.9, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Defined nationhood through shared indigenous culture and dharma (Chiti).", "status": "unverified" },
+        "loyalty": { "score": -0.8, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Placed national integrity and cultural sovereignty first.", "status": "unverified" },
+        "state": { "score": -0.3, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Favoured strong national unity paired with local community self-reliance.", "status": "unverified" },
+        "economy": { "score": 0.0, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Critiqued both Western capitalism and state socialism in favour of Swadeshi.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Urged social harmony without advocating radical scriptural rejection.", "status": "unverified" },
+        "public_life": { "score": -0.8, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Rooted public life in dharmic moral order.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Bharatiya Jana Sangh Presidential Addresses", "year": 1967, "source_url": null, "justification": "Worked through electoral and constitutional party politics.", "status": "unverified" },
+        "liberty": { "score": 0.6, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Subordinated atomised individualism to family, society, and dharma.", "status": "unverified" },
+        "social_change": { "score": -0.6, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Called for adapting institutions in continuity with indigenous tradition.", "status": "unverified" },
+        "minority_rights": { "score": -0.7, "source_text": "Integral Humanism", "year": 1965, "source_url": null, "justification": "Favoured uniform national law over group-specific exemptions.", "status": "unverified" },
+        "language": { "score": -0.6, "source_text": "Bharatiya Jana Sangh Policy Statements", "year": 1965, "source_url": null, "justification": "Advocated replacing English with Hindi and indigenous languages.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Urged appropriate scale technology without a modern ecological-limits framework.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "azad",
+      "name": "Maulana Abul Kalam Azad",
+      "category": "historical",
+      "summary": "Scholar and Congress president who championed composite Hindu-Muslim nationalism, pluralist ethics, and minority educational rights.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Ramgarh Congress Presidential Address", "year": 1940, "source_url": null, "justification": "Championed composite civic nationalism uniting all faiths in one indivisible nation.", "status": "unverified" },
+        "loyalty": { "score": 0.3, "source_text": "India Wins Freedom", "year": 1959, "source_url": null, "justification": "Combined Indian patriotism with universalist anti-colonial solidarity.", "status": "unverified" },
+        "state": { "score": -0.2, "source_text": "India Wins Freedom (Cabinet Mission Plan)", "year": 1946, "source_url": null, "justification": "Supported federal autonomy for provinces to preserve unity.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on education and constitutional unity rather than property doctrine.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "Speeches on Social Equality", "year": 1948, "source_url": null, "justification": "Supported legal abolition of untouchability and equal citizenship.", "status": "unverified" },
+        "public_life": { "score": -0.7, "source_text": "India Wins Freedom / Al-Hilal", "year": 1959, "source_url": null, "justification": "Anchored public ethics in spiritual pluralism and religious conscience.", "status": "unverified" },
+        "method": { "score": -0.7, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Committed to constitutional republic and parliamentary institutions.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Defended freedom of conscience and cultural expression.", "status": "unverified" },
+        "social_change": { "score": 0.2, "source_text": "Education Ministry Addresses", "year": 1948, "source_url": null, "justification": "Promoted modern scientific education alongside cultural heritage.", "status": "unverified" },
+        "minority_rights": { "score": 0.8, "source_text": "Constituent Assembly Debates", "year": 1949, "source_url": null, "justification": "Strongest defender of constitutional cultural and educational protections for minorities.", "status": "unverified" },
+        "language": { "score": 0.6, "source_text": "Education Ministry Speeches", "year": 1948, "source_url": null, "justification": "Advocated Hindustani and multilingual respect over Sanskritised imposition.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not formulate a position on ecological limits vs. growth.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "jp",
+      "name": "Jayaprakash Narayan",
+      "category": "historical",
+      "summary": "Socialist and Sarvodaya leader who moved from Marxism to Gandhian decentralisation and led the 1974 Total Revolution.",
+      "axes": {
+        "nationhood": { "score": -0.6, "source_text": "Swaraj for the People", "year": 1961, "source_url": null, "justification": "Rooted the republic in participatory civic democracy.", "status": "unverified" },
+        "loyalty": { "score": 0.3, "source_text": "A Plea for Reconstruction of Indian Polity", "year": 1959, "source_url": null, "justification": "Valued global peace and Gandhian universalism.", "status": "unverified" },
+        "state": { "score": 0.9, "source_text": "A Plea for Reconstruction of Indian Polity", "year": 1959, "source_url": null, "justification": "Advocated radical communitarian decentralisation from gram sabha upwards.", "status": "unverified" },
+        "economy": { "score": 0.6, "source_text": "Why Socialism?", "year": 1936, "source_url": null, "justification": "Combined socialist redistribution with Bhoodan/Sarvodaya trusteeship.", "status": "unverified" },
+        "caste": { "score": 0.6, "source_text": "Total Revolution Speeches", "year": 1974, "source_url": null, "justification": "Called for dismantling caste hierarchy as part of Sampoorna Kranti.", "status": "unverified" },
+        "public_life": { "score": -0.4, "source_text": "Swaraj for the People", "year": 1961, "source_url": null, "justification": "Emphasised Gandhian moral politics over pure statism.", "status": "unverified" },
+        "method": { "score": 0.8, "source_text": "Total Revolution Movement", "year": 1974, "source_url": null, "justification": "Mobilised mass extra-parliamentary satyagraha against authoritarianism.", "status": "unverified" },
+        "liberty": { "score": -0.8, "source_text": "Prison Diary", "year": 1975, "source_url": null, "justification": "Defended civil liberties and press freedom during the Emergency.", "status": "unverified" },
+        "social_change": { "score": 0.7, "source_text": "Total Revolution Speeches", "year": 1974, "source_url": null, "justification": "Demanded comprehensive social, cultural, and political transformation.", "status": "unverified" },
+        "minority_rights": { "score": 0.5, "source_text": "Speeches on Communal Harmony", "year": 1964, "source_url": null, "justification": "Protected minority security and pluralist dialogue.", "status": "unverified" },
+        "language": { "score": 0.5, "source_text": "Swaraj for the People", "year": 1961, "source_url": null, "justification": "Supported regional languages and local self-governance.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Sympathetic to small-scale rural economy without formal ecological-limits doctrine.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "kanshi_ram",
+      "name": "Kanshi Ram",
+      "category": "historical",
+      "summary": "Strategist of Bahujan empowerment who built independent Dalit-Bahujan electoral power to challenge upper-caste hegemony.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "The Chamcha Age", "year": 1982, "source_url": null, "justification": "Framed democracy around equal Bahujan citizenship and constitutional rights.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "justification": "Focused on domestic social transformation rather than foreign affairs.", "status": "unverified" },
+        "state": { "score": -0.4, "source_text": "BSP Founding Speeches", "year": 1984, "source_url": null, "justification": "Sought control of state power to enforce protective and affirmative policies.", "status": "unverified" },
+        "economy": { "score": 0.5, "source_text": "The Chamcha Age", "year": 1982, "source_url": null, "justification": "Backed state-led redistribution and public-sector job reservations.", "status": "unverified" },
+        "caste": { "score": 1.0, "source_text": "BSP Founding Speeches", "year": 1984, "source_url": null, "justification": "Dedicated his movement to annihilating Brahmanical caste hierarchy.", "status": "unverified" },
+        "public_life": { "score": 0.7, "source_text": "Ambedkarite Movement Addresses", "year": 1984, "source_url": null, "justification": "Followed Ambedkarite rationalism against caste-based religious orthodoxy.", "status": "unverified" },
+        "method": { "score": -0.7, "source_text": "The Chamcha Age", "year": 1982, "source_url": null, "justification": "Prioritised electoral mobilisation and constitutional capture of power.", "status": "unverified" },
+        "liberty": { "score": -0.5, "source_text": "BSP Speeches", "year": 1984, "source_url": null, "justification": "Championed dignity and rights for oppressed communities.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "The Chamcha Age", "year": 1982, "source_url": null, "justification": "Demanded rapid overturning of inherited social hierarchy.", "status": "unverified" },
+        "minority_rights": { "score": 0.8, "source_text": "BSP Coalition Speeches", "year": 1993, "source_url": null, "justification": "Built Dalit-OBC-minority solidarity and defended minority protections.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not make language policy a central plank.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not publish on ecological limits vs. growth.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "manmohan_singh",
+      "name": "Manmohan Singh",
+      "category": "historical",
+      "summary": "Economist and two-term prime minister who ushered in India's 1991 market liberalisation alongside rights-based welfare.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "Independence Day Address", "year": 2005, "source_url": null, "justification": "Upheld pluralist, constitutional civic nationalism.", "status": "unverified" },
+        "loyalty": { "score": 0.4, "source_text": "US-India Civil Nuclear Deal / Foreign Policy Speeches", "year": 2008, "source_url": null, "justification": "Pursued global economic integration and multilateral cooperation.", "status": "unverified" },
+        "state": { "score": -0.3, "source_text": "National Development Council Addresses", "year": 2006, "source_url": null, "justification": "Balanced central welfare architecture with cooperative federalism.", "status": "unverified" },
+        "economy": { "score": -0.7, "source_text": "1991 Union Budget Speech", "year": 1991, "source_url": null, "justification": "Dismantled the Licence Raj and opened India to private enterprise and global trade.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Implemented OBC educational quotas without authoring a distinct caste theory.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Parliamentary Speeches", "year": 2004, "source_url": null, "justification": "Maintained strict secular governance.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Parliamentary Addresses", "year": 2009, "source_url": null, "justification": "Strictly institutional, technocratic, and constitutional.", "status": "unverified" },
+        "liberty": { "score": -0.5, "source_text": "Right to Information Act", "year": 2005, "source_url": null, "justification": "Expanded citizen transparency and rights-based legislation.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "UPA Governance Record", "year": 2006, "source_url": null, "justification": "Supported gradual, legislative social reform.", "status": "unverified" },
+        "minority_rights": { "score": 0.6, "source_text": "PM's New 15-Point Programme / NDC Speech", "year": 2006, "source_url": null, "justification": "Advocated targeted minority welfare and institutional protection.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Maintained status-quo multilingual policy.", "status": "unverified" },
+        "development": { "score": -0.6, "source_text": "1991 Union Budget Speech", "year": 1991, "source_url": null, "justification": "Prioritised high GDP growth to fund poverty reduction.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "rajagopalachari",
+      "name": "C. Rajagopalachari",
+      "category": "historical",
+      "summary": "Founder of the Swatantra Party who championed classical economic liberalism, individual enterprise, and conservative social ethics.",
+      "axes": {
+        "nationhood": { "score": -0.3, "source_text": "Swarajya Articles", "year": 1959, "source_url": null, "justification": "Defended constitutional civic order rooted in traditional moral restraint.", "status": "unverified" },
+        "loyalty": { "score": -0.3, "source_text": "Swarajya Articles", "year": 1962, "source_url": null, "justification": "Favoured pragmatic national defence with international cooperation.", "status": "unverified" },
+        "state": { "score": 0.5, "source_text": "Swatantra Party Founding Principles", "year": 1959, "source_url": null, "justification": "Opposed central planning and bloated state bureaucracy.", "status": "unverified" },
+        "economy": { "score": -1.0, "source_text": "Swatantra Party Manifesto (Permit-Quota Raj critique)", "year": 1959, "source_url": null, "justification": "India's foremost defender of private property, free markets, and minimal state intervention.", "status": "unverified" },
+        "caste": { "score": -0.3, "source_text": "Temple Entry & Social Speeches", "year": 1938, "source_url": null, "justification": "Supported temple entry and reform of untouchability within traditional society.", "status": "unverified" },
+        "public_life": { "score": -0.7, "source_text": "Mahabharata / Ramayana & Swarajya writings", "year": 1958, "source_url": null, "justification": "Drew public ethics from religious classics and dharma.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Constituent Assembly & Swarajya", "year": 1959, "source_url": null, "justification": "Strictly constitutional and parliamentary.", "status": "unverified" },
+        "liberty": { "score": -0.7, "source_text": "Swatantra Party Founding Principles", "year": 1959, "source_url": null, "justification": "Defended individual property, speech, and freedom from state control.", "status": "unverified" },
+        "social_change": { "score": -0.7, "source_text": "Swarajya Articles", "year": 1959, "source_url": null, "justification": "Skeptical of state-led social engineering; preferred traditional continuity.", "status": "unverified" },
+        "minority_rights": { "score": 0.3, "source_text": "CR Formula / Minority Assurances", "year": 1944, "source_url": null, "justification": "Sought negotiated constitutional guarantees for minorities.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Anti-Hindi Imposition Speeches", "year": 1965, "source_url": null, "justification": "Opposed forcing Hindi on non-Hindi states and defended English.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Critiqued state megaprojects on fiscal rather than ecological grounds.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "mookerjee",
+      "name": "Syama Prasad Mookerjee",
+      "category": "historical",
+      "summary": "Founder of the Bharatiya Jana Sangh who combined cultural nationalism with parliamentary opposition and strong national integration.",
+      "axes": {
+        "nationhood": { "score": 0.7, "source_text": "Bharatiya Jana Sangh Founding Address", "year": 1951, "source_url": null, "justification": "Advocated Bharatiya cultural nationalism alongside equal civic rights.", "status": "unverified" },
+        "loyalty": { "score": -0.8, "source_text": "Parliamentary Speeches on Kashmir", "year": 1952, "source_url": null, "justification": "Prioritised territorial sovereignty and full national integration.", "status": "unverified" },
+        "state": { "score": -0.6, "source_text": "Parliamentary Speeches on Article 370", "year": 1952, "source_url": null, "justification": "Opposed asymmetric special status for Jammu & Kashmir; favoured uniform Union authority.", "status": "unverified" },
+        "economy": { "score": -0.4, "source_text": "Bharatiya Jana Sangh Manifesto", "year": 1951, "source_url": null, "justification": "Supported private enterprise alongside selective nationalisation of defence.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Supported Hindu social unity without a distinct caste-annihilation text.", "status": "unverified" },
+        "public_life": { "score": -0.4, "source_text": "BJS Founding Address", "year": 1951, "source_url": null, "justification": "Valued cultural-religious heritage in public life.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Parliamentary Debates", "year": 1952, "source_url": null, "justification": "Operated primarily as a constitutional parliamentarian.", "status": "unverified" },
+        "liberty": { "score": -0.3, "source_text": "Preventive Detention Act Debate", "year": 1950, "source_url": null, "justification": "Opposed Nehru's preventive detention curbs on civil liberties.", "status": "unverified" },
+        "social_change": { "score": -0.4, "source_text": "BJS Founding Address", "year": 1951, "source_url": null, "justification": "Favoured preserving cultural continuity.", "status": "unverified" },
+        "minority_rights": { "score": -0.7, "source_text": "Parliamentary Speeches", "year": 1952, "source_url": null, "justification": "Advocated uniform national law without separate community privileges.", "status": "unverified" },
+        "language": { "score": -0.5, "source_text": "BJS Policy Statements", "year": 1951, "source_url": null, "justification": "Supported Hindi as the national link language.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not formulate a systematic ecological position.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "ems_namboodiripad",
+      "name": "E. M. S. Namboodiripad",
+      "category": "historical",
+      "summary": "Marxist theorist and Kerala's first chief minister who pioneered democratic communism, land reform, and panchayat decentralisation.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "The National Question in Kerala", "year": 1952, "source_url": null, "justification": "Viewed India as a multinational civic federation of linguistic peoples.", "status": "unverified" },
+        "loyalty": { "score": 0.6, "source_text": "Collected Marxist Writings", "year": 1964, "source_url": null, "justification": "Committed to international working-class solidarity.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "Administrative Reforms Committee Report (Kerala)", "year": 1958, "source_url": null, "justification": "Pioneered democratic decentralisation to panchayats and state federalism.", "status": "unverified" },
+        "economy": { "score": 0.9, "source_text": "Kerala Agrarian Relations Bill", "year": 1957, "source_url": null, "justification": "Implemented sweeping land reform and socialist public ownership.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": "Kerala: Yesterday, Today and Tomorrow", "year": 1967, "source_url": null, "justification": "Linked anti-caste struggles to agrarian class emancipation.", "status": "unverified" },
+        "public_life": { "score": 0.9, "source_text": "Marxism and Secularism Writings", "year": 1970, "source_url": null, "justification": "Advocated strict materialist secularism.", "status": "unverified" },
+        "method": { "score": 0.2, "source_text": "Peaceful Transition Debates", "year": 1957, "source_url": null, "justification": "Combined elected parliamentary governance with mass worker-peasant mobilisation.", "status": "unverified" },
+        "liberty": { "score": 0.2, "source_text": "Kerala Education Bill Debates", "year": 1957, "source_url": null, "justification": "Prioritised socialised public goals over private institutional autonomy.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Kerala: Yesterday, Today and Tomorrow", "year": 1967, "source_url": null, "justification": "Dismantled feudal landlordism and caste-based social customs.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Speeches on Secularism & Minorities", "year": 1987, "source_url": null, "justification": "Defended minority safety while advocating gradual personal-law reform.", "status": "unverified" },
+        "language": { "score": 0.9, "source_text": "The National Question in Kerala", "year": 1952, "source_url": null, "justification": "Championed full linguistic states and mother-tongue autonomy.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on agrarian and industrial redistribution.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "modi",
+      "name": "Narendra Modi",
+      "category": "contemporary",
+      "summary": "Prime Minister since 2014 combining cultural nationalism, centralised national integration, infrastructure-led growth, and uniform law.",
+      "axes": {
+        "nationhood": { "score": 0.7, "source_text": "Ayodhya Ram Mandir Pran Pratishtha Address (Jan 22, 2024)", "year": 2024, "source_url": null, "justification": "Framed national renewal around civilisational and cultural heritage.", "status": "unverified" },
+        "loyalty": { "score": -0.9, "source_text": "Independence Day Red Fort Address (Aug 15, 2023)", "year": 2023, "source_url": null, "justification": "Prioritised national sovereignty and 'Nation First' positioning.", "status": "unverified" },
+        "state": { "score": -0.7, "source_text": "One Nation, One Election & GST Policy Actions", "year": 2024, "source_url": null, "justification": "Advocated uniform national frameworks and strong central coordination.", "status": "unverified" },
+        "economy": { "score": -0.5, "source_text": "Make in India & Corporate Tax Reform Actions", "year": 2019, "source_url": null, "justification": "Promoted private enterprise and ease of business alongside targeted welfare.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Emphasises 'four castes' (poor, youth, women, farmers) rather than a formal caste-theory text.", "status": "unverified" },
+        "public_life": { "score": -0.6, "source_text": "Kashi Vishwanath & Ayodhya Addresses", "year": 2024, "source_url": null, "justification": "Integrated Hindu religious-cultural symbolism into public state ceremonies.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Lok Sabha Addresses (2014–2024)", "year": 2024, "source_url": null, "justification": "Operates through parliamentary majorities and constitutional amendments.", "status": "unverified" },
+        "liberty": { "score": 0.6, "source_text": "Article 370 Abrogation & Security Speeches (Aug 2019)", "year": 2019, "source_url": null, "justification": "Prioritised national security and state integration over regional/individual exemptions.", "status": "unverified" },
+        "social_change": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Combines traditional cultural revival with selective modernising reforms.", "status": "unverified" },
+        "minority_rights": { "score": -0.9, "source_text": "Bhopal Speech on Uniform Civil Code (June 27, 2023)", "year": 2023, "source_url": null, "justification": "Called for a single Uniform Civil Code across all citizens.", "status": "unverified" },
+        "language": { "score": -0.5, "source_text": "National Education Policy & Hindi Diwas Addresses", "year": 2020, "source_url": null, "justification": "Promoted Indian languages with Hindi as a unifying link.", "status": "unverified" },
+        "development": { "score": -0.7, "source_text": "PM Gati Shakti & Viksit Bharat Addresses", "year": 2023, "source_url": null, "justification": "Prioritised rapid infrastructure and industrial growth alongside solar/green targets.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "yogi_adityanath",
+      "name": "Yogi Adityanath",
+      "category": "contemporary",
+      "summary": "Uttar Pradesh Chief Minister since 2017 advocating Hindutva cultural nationalism, strict law-and-order state authority, and uniform law.",
+      "axes": {
+        "nationhood": { "score": 0.9, "source_text": "UP Assembly & Public Addresses (2022–2024)", "year": 2024, "source_url": null, "justification": "Defined national identity explicitly through Hindutva cultural heritage.", "status": "unverified" },
+        "loyalty": { "score": -0.9, "source_text": "Public Speeches on National Security", "year": 2023, "source_url": null, "justification": "Asserted uncompromising national allegiance.", "status": "unverified" },
+        "state": { "score": -0.7, "source_text": "UP Governance & Administrative Actions", "year": 2022, "source_url": null, "justification": "Favoured strong centralised executive command.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Promotes state-backed investor summits without a distinct economic doctrine.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Appeals to Hindu unity without advocating caste annihilation.", "status": "unverified" },
+        "public_life": { "score": -0.9, "source_text": "Gorakhnath Math & CM Addresses", "year": 2024, "source_url": null, "justification": "Explicitly blends religious-spiritual leadership with political governance.", "status": "unverified" },
+        "method": { "score": -0.4, "source_text": "UP Legislative Assembly Speeches", "year": 2022, "source_url": null, "justification": "Governs through elected legislative majorities and executive orders.", "status": "unverified" },
+        "liberty": { "score": 0.9, "source_text": "UP Assembly Law-and-Order Speeches", "year": 2022, "source_url": null, "justification": "Prioritised strict state policing and public order over individual protest rights.", "status": "unverified" },
+        "social_change": { "score": -0.6, "source_text": "Public Interviews & Speeches", "year": 2023, "source_url": null, "justification": "Emphasised preserving traditional religious and social order.", "status": "unverified" },
+        "minority_rights": { "score": -0.9, "source_text": "Public Statements Supporting UCC (2023)", "year": 2023, "source_url": null, "justification": "Strongly backed Uniform Civil Code and opposed group-specific personal laws.", "status": "unverified" },
+        "language": { "score": -0.6, "source_text": "UP Official Language Speeches", "year": 2022, "source_url": null, "justification": "Promoted Hindi and Sanskrit heritage in administration and education.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on expressways and industrial investment without an ecological-limits stance.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "rahul_gandhi",
+      "name": "Rahul Gandhi",
+      "category": "contemporary",
+      "summary": "Leader of the Opposition in the Lok Sabha focusing on constitutional civic nationalism, a nationwide caste census, and federal pluralism.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": "Lok Sabha Speeches on the Constitution (July 2024)", "year": 2024, "source_url": null, "justification": "Defined India as a constitutional union of citizens and states.", "status": "unverified" },
+        "loyalty": { "score": 0.2, "source_text": "Cambridge & Chatham House Lectures (March 2023)", "year": 2023, "source_url": null, "justification": "Combined Indian democratic interests with global liberal solidarity.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "Lok Sabha Union of States Speech (Feb 2022)", "year": 2022, "source_url": null, "justification": "Argued India is a negotiation among states, opposing centralisation.", "status": "unverified" },
+        "economy": { "score": 0.6, "source_text": "Nyay Patra & Wealth-Survey Speeches (April 2024)", "year": 2024, "source_url": null, "justification": "Advocated economic redistribution and welfare guarantees.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": "Lok Sabha & Patna Caste Census Speeches (2024)", "year": 2024, "source_url": null, "justification": "Made nationwide caste census and breaking the 50% quota cap central to dismantling hierarchy.", "status": "unverified" },
+        "public_life": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Combines secular constitutionalism with personal temple/spiritual visits.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Lok Sabha & Bharat Jodo Yatra Speeches (2022–2024)", "year": 2024, "source_url": null, "justification": "Relies on constitutional institutions alongside peaceful mass yatras.", "status": "unverified" },
+        "liberty": { "score": -0.6, "source_text": "Press & Parliamentary Speeches on Dissent (2023)", "year": 2023, "source_url": null, "justification": "Defended free expression and opposition rights against state curbs.", "status": "unverified" },
+        "social_change": { "score": 0.7, "source_text": "Social Justice & Women's Quota Speeches (2024)", "year": 2024, "source_url": null, "justification": "Pushed structural institutional reform for marginalised groups.", "status": "unverified" },
+        "minority_rights": { "score": 0.7, "source_text": "Lok Sabha Minority Rights Interventions (2024)", "year": 2024, "source_url": null, "justification": "Defended constitutional safeguards for religious and linguistic minorities.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Tamil Nadu & Bharat Jodo Yatra Speeches (2022)", "year": 2022, "source_url": null, "justification": "Opposed imposing Hindi and defended equal status for all regional languages.", "status": "unverified" },
+        "development": { "score": 0.4, "source_text": "Niyamgiri & Adivasi Land Rights Speeches", "year": 2024, "source_url": null, "justification": "Emphasised tribal consent and environmental protection over extractive projects.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "shashi_tharoor",
+      "name": "Shashi Tharoor",
+      "category": "contemporary",
+      "summary": "MP and author defending civic nationalism, individual liberty, pluralist Hinduism, and market-friendly constitutional liberalism.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": "The Battle of Belonging", "year": 2020, "source_url": null, "justification": "Explicitly contrasted civic constitutional nationalism against ethno-religious nationalism.", "status": "unverified" },
+        "loyalty": { "score": 0.7, "source_text": "Pax Indica", "year": 2012, "source_url": null, "justification": "Championed multilateralism and cosmopolitan global engagement.", "status": "unverified" },
+        "state": { "score": 0.4, "source_text": "Lok Sabha Federalism Debates (2019–2024)", "year": 2023, "source_url": null, "justification": "Defended state fiscal and legislative autonomy.", "status": "unverified" },
+        "economy": { "score": -0.5, "source_text": "Parliamentary Economic Debates", "year": 2022, "source_url": null, "justification": "Supported private enterprise and open markets with social safety nets.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Opposes caste discrimination without a dedicated book-length doctrine.", "status": "unverified" },
+        "public_life": { "score": 0.5, "source_text": "Why I Am a Hindu", "year": 2018, "source_url": null, "justification": "Advocated pluralist, non-majoritarian secularism in state policy.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Lok Sabha CAA Debate Speech (Dec 2019)", "year": 2019, "source_url": null, "justification": "Strictly committed to parliamentary and judicial constitutionalism.", "status": "unverified" },
+        "liberty": { "score": -0.9, "source_text": "Private Member's Bill on Section 377 (2015)", "year": 2015, "source_url": null, "justification": "Championed individual privacy, free speech, and minority conscience.", "status": "unverified" },
+        "social_change": { "score": 0.6, "source_text": "Why I Am a Hindu", "year": 2018, "source_url": null, "justification": "Supported progressive social and legal reform.", "status": "unverified" },
+        "minority_rights": { "score": 0.6, "source_text": "Lok Sabha CAA Speech (Dec 2019)", "year": 2019, "source_url": null, "justification": "Defended constitutional protections for minorities against majoritarian laws.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Parliamentary Language Debates (2019–2023)", "year": 2022, "source_url": null, "justification": "Opposed Hindi imposition and defended multilingual federalism.", "status": "unverified" },
+        "development": { "score": -0.2, "source_text": "Columns on Climate & Development (2021)", "year": 2021, "source_url": null, "justification": "Balanced economic growth with climate commitments.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "mayawati",
+      "name": "Mayawati",
+      "category": "contemporary",
+      "summary": "Four-time Uttar Pradesh Chief Minister and BSP leader advancing Ambedkarite social justice, Dalit empowerment, and minority safeguards.",
+      "axes": {
+        "nationhood": { "score": -0.6, "source_text": "BSP Rally Addresses (2019–2024)", "year": 2024, "source_url": null, "justification": "Grounded citizenship in Ambedkar's constitutional equality.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "justification": "Focuses on domestic Bahujan politics rather than internationalism.", "status": "unverified" },
+        "state": { "score": -0.3, "source_text": "UP Governance Record (2007–2012)", "year": 2012, "source_url": null, "justification": "Used firm state administration to enforce law and welfare.", "status": "unverified" },
+        "economy": { "score": 0.5, "source_text": "BSP Manifestos & Speeches (2019–2024)", "year": 2024, "source_url": null, "justification": "Supported public-sector quotas and state welfare for the poor.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "Ambedkarite BSP Speeches (2007–2024)", "year": 2024, "source_url": null, "justification": "Centred politics on dismantling upper-caste dominance.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "BSP Speeches on Secularism (2023)", "year": 2023, "source_url": null, "justification": "Upheld Ambedkarite secular public policy.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "BSP Electoral Statements (2024)", "year": 2024, "source_url": null, "justification": "Committed to constitutional electoral politics.", "status": "unverified" },
+        "liberty": { "score": -0.2, "source_text": "UP Administration & Speeches", "year": 2011, "source_url": null, "justification": "Balanced civil rights with strict policing.", "status": "unverified" },
+        "social_change": { "score": 0.8, "source_text": "BSP Social Justice Speeches (2024)", "year": 2024, "source_url": null, "justification": "Advocated structural transformation of caste and gender relations.", "status": "unverified" },
+        "minority_rights": { "score": 0.7, "source_text": "BSP Statement on Uniform Civil Code (June 2023)", "year": 2023, "source_url": null, "justification": "Opposed forcing a uniform civil code without minority consensus.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Does not campaign on a distinct language-policy axis.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No systematic ecological-limits vs. growth statement.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "mk_stalin",
+      "name": "M. K. Stalin",
+      "category": "contemporary",
+      "summary": "Tamil Nadu Chief Minister and DMK leader championing state autonomy, rationalist social justice, and resistance to Hindi imposition.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "TN Legislative Assembly Speeches (2021–2024)", "year": 2024, "source_url": null, "justification": "Defined India as a federal, pluralist civic union.", "status": "unverified" },
+        "loyalty": { "score": 0.2, "source_text": "Public Speeches on Pluralism (2023)", "year": 2023, "source_url": null, "justification": "Combined federal loyalty with global Tamil diaspora ties.", "status": "unverified" },
+        "state": { "score": 0.9, "source_text": "TN Assembly State Autonomy Resolution & Panel (April 2025)", "year": 2025, "source_url": null, "justification": "Led formal legislative push for state autonomy and federal decentralisation.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Combines welfare schemes with industrial investment.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": "Social Justice Day & Periyar Speeches (2021–2024)", "year": 2024, "source_url": null, "justification": "Advocated Periyarist social justice, reservations, and dismantling caste hierarchy.", "status": "unverified" },
+        "public_life": { "score": 0.8, "source_text": "Dravidian Model Speeches (2022–2024)", "year": 2024, "source_url": null, "justification": "Upheld rationalist secularism in state governance.", "status": "unverified" },
+        "method": { "score": -0.7, "source_text": "TN Assembly Proceedings (2021–2025)", "year": 2025, "source_url": null, "justification": "Operates through legislative resolutions, courts, and elections.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "Speeches on Press & Dissent (2023)", "year": 2023, "source_url": null, "justification": "Supported civil liberties and regional democratic dissent.", "status": "unverified" },
+        "social_change": { "score": 0.8, "source_text": "Dravidian Model Social Reform Speeches (2023)", "year": 2023, "source_url": null, "justification": "Promoted progressive gender and anti-caste reform.", "status": "unverified" },
+        "minority_rights": { "score": 0.7, "source_text": "TN Assembly Resolutions Against CAA/UCC (2021–2023)", "year": 2023, "source_url": null, "justification": "Defended minority rights and opposed unilateral UCC.", "status": "unverified" },
+        "language": { "score": 1.0, "source_text": "Two-Language Policy & NEP Opposition Speeches (2022–2025)", "year": 2025, "source_url": null, "justification": "Uncompromisingly defended Tamil-English two-language autonomy against Hindi imposition.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Balances manufacturing growth with green-energy targets.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "kejriwal",
+      "name": "Arvind Kejriwal",
+      "category": "contemporary",
+      "summary": "AAP convener who entered politics via the 2011 anti-corruption movement and focuses on urban public services, decentralisation, and welfare.",
+      "axes": {
+        "nationhood": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Combines constitutional rhetoric with Hindu cultural outreach.", "status": "unverified" },
+        "loyalty": { "score": -0.4, "source_text": "Independence Day & Delhi Assembly Speeches (2020–2023)", "year": 2023, "source_url": null, "justification": "Emphasises pragmatic nationalism focused on domestic governance.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "Swaraj (2012) & Mohalla Sabha Policy", "year": 2012, "source_url": null, "justification": "Advocated citizen Mohalla Sabhas and Delhi statehood.", "status": "unverified" },
+        "economy": { "score": 0.0, "source_text": "Delhi Model Budget Speeches (2015–2023)", "year": 2023, "source_url": null, "justification": "Pairs free public utilities/schools with pro-business tax compliance.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on class-neutral public services rather than caste-system theory.", "status": "unverified" },
+        "public_life": { "score": -0.2, "source_text": "Public Speeches (2020–2024)", "year": 2024, "source_url": null, "justification": "Blends secular service delivery with personal religious symbolism.", "status": "unverified" },
+        "method": { "score": 0.5, "source_text": "India Against Corruption Ramlila Maidan Speeches (2011)", "year": 2011, "source_url": null, "justification": "Emerged from mass extra-parliamentary street agitation before entering elections.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "Swaraj", "year": 2012, "source_url": null, "justification": "Emphasised citizen empowerment and transparency.", "status": "unverified" },
+        "social_change": { "score": 0.4, "source_text": "Delhi Education & Governance Speeches (2022)", "year": 2022, "source_url": null, "justification": "Focused on institutional and public-service reform.", "status": "unverified" },
+        "minority_rights": { "score": -0.3, "source_text": "AAP Statement on UCC in Principle (June 2023)", "year": 2023, "source_url": null, "justification": "Supported UCC in principle subject to broad consultation.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No major national language-policy stance.", "status": "unverified" },
+        "development": { "score": 0.3, "source_text": "Delhi EV & Clean Air Policy Actions (2020–2023)", "year": 2023, "source_url": null, "justification": "Prioritised urban pollution controls and electric transport.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "owaisi",
+      "name": "Asaduddin Owaisi",
+      "category": "contemporary",
+      "summary": "AIMIM president and Hyderabad MP defending minority constitutional protections, personal law autonomy, and federal pluralism.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Lok Sabha Constitutional Debates (2019–2024)", "year": 2024, "source_url": null, "justification": "Grounds citizenship strictly in the Constitution and Article 14/29.", "status": "unverified" },
+        "loyalty": { "score": -0.3, "source_text": "Lok Sabha Foreign Policy Interventions (2021–2024)", "year": 2024, "source_url": null, "justification": "Asserts Indian Muslims' equal patriotic belonging alongside global solidarity.", "status": "unverified" },
+        "state": { "score": 0.5, "source_text": "Lok Sabha Federalism Debates (2019–2024)", "year": 2024, "source_url": null, "justification": "Opposes central overreach over state subjects.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on civil rights and minority welfare rather than property doctrine.", "status": "unverified" },
+        "caste": { "score": 0.6, "source_text": "Jai Bhim–Jai Mim Speeches (2018–2024)", "year": 2024, "source_url": null, "justification": "Advocated Dalit-Muslim anti-caste political solidarity.", "status": "unverified" },
+        "public_life": { "score": -0.5, "source_text": "Public Speeches on Religious Identity (2019–2024)", "year": 2024, "source_url": null, "justification": "Defends visible religious identity and community ethics in democratic politics.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Lok Sabha Triple Talaq & CAA Debates (2019)", "year": 2019, "source_url": null, "justification": "Relies strictly on parliamentary debate, courts, and constitutional text.", "status": "unverified" },
+        "liberty": { "score": -0.6, "source_text": "Lok Sabha UAPA Opposition Speech (2019)", "year": 2019, "source_url": null, "justification": "Opposed preventive detention and broad security laws infringing individual rights.", "status": "unverified" },
+        "social_change": { "score": -0.3, "source_text": "Lok Sabha Personal Law Debates (2019–2023)", "year": 2023, "source_url": null, "justification": "Opposed state-imposed changes to traditional community personal laws.", "status": "unverified" },
+        "minority_rights": { "score": 1.0, "source_text": "Lok Sabha & Public Speeches Against UCC (2023–2024)", "year": 2024, "source_url": null, "justification": "Strongest parliamentary defender of group-specific minority and personal-law protections.", "status": "unverified" },
+        "language": { "score": 0.6, "source_text": "Speeches on Urdu & Regional Languages (2022)", "year": 2022, "source_url": null, "justification": "Defended Urdu and regional linguistic diversity against homogenisation.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No systematic ecological-limits vs. growth stance.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "pinarayi_vijayan",
+      "name": "Pinarayi Vijayan",
+      "category": "contemporary",
+      "summary": "Kerala Chief Minister and CPI(M) leader combining Marxist socialisation, fiscal federalism, rationalist secularism, and social reform.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Kerala Assembly CAA Resolution Speech (Dec 2019)", "year": 2019, "source_url": null, "justification": "Defended secular civic citizenship regardless of religion.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Balances national constitutionalism with communist internationalism.", "status": "unverified" },
+        "state": { "score": 0.8, "source_text": "Kerala Fiscal Federalism Protest & Speeches (2024)", "year": 2024, "source_url": null, "justification": "Challenged New Delhi over state borrowing limits and federal autonomy.", "status": "unverified" },
+        "economy": { "score": 0.9, "source_text": "CPI(M) Party Congress & Kerala Policy Speeches (2022)", "year": 2022, "source_url": null, "justification": "Advocated public-sector expansion, cooperatives, and socialist welfare.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": "Renaissance Wall / Sabarimala Equality Speech (Jan 2019)", "year": 2019, "source_url": null, "justification": "Linked anti-caste renaissance values to egalitarian reform.", "status": "unverified" },
+        "public_life": { "score": 0.9, "source_text": "Kerala Assembly & CPI(M) Speeches (2018–2024)", "year": 2024, "source_url": null, "justification": "Committed to strict rationalist secularism in public governance.", "status": "unverified" },
+        "method": { "score": 0.2, "source_text": "CPI(M) Governance & Mass Agitations (2024)", "year": 2024, "source_url": null, "justification": "Combines elected state governance with organised mass protests.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "Kerala Assembly Speeches on Rights (2021)", "year": 2021, "source_url": null, "justification": "Defended individual equality in temple entry and social life.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Sabarimala Women's Entry & Renaissance Wall (2019)", "year": 2019, "source_url": null, "justification": "Enforced constitutional gender reform over religious custom.", "status": "unverified" },
+        "minority_rights": { "score": 0.7, "source_text": "Kerala Assembly Anti-UCC Resolution (Aug 2023)", "year": 2023, "source_url": null, "justification": "Passed assembly resolution opposing unilateral Uniform Civil Code.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": "Malayalam & Anti-Imposition Speeches (2022)", "year": 2022, "source_url": null, "justification": "Defended Malayalam and regional linguistic equality.", "status": "unverified" },
+        "development": { "score": -0.3, "source_text": "KIIFB & Kerala Infrastructure Speeches (2021–2023)", "year": 2023, "source_url": null, "justification": "Pushed state-led infrastructure alongside coastal/climate resilience.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "mamata_banerjee",
+      "name": "Mamata Banerjee",
+      "category": "contemporary",
+      "summary": "West Bengal Chief Minister and TMC founder known for street-level mobilisation, regional federalism, and minority-welfare populism.",
+      "axes": {
+        "nationhood": { "score": -0.6, "source_text": "Martyrs' Day Rally Addresses (2021–2024)", "year": 2024, "source_url": null, "justification": "Championed pluralist civic unity across communities.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "justification": "Focuses on domestic federal politics.", "status": "unverified" },
+        "state": { "score": 0.8, "source_text": "WB Assembly & Federalism Speeches (2021–2024)", "year": 2024, "source_url": null, "justification": "Fiercely opposed centralisation and central agency overreach in states.", "status": "unverified" },
+        "economy": { "score": 0.4, "source_text": "Lakshmir Bhandar & Kanyashree Welfare Policies", "year": 2021, "source_url": null, "justification": "Prioritised direct cash-transfer welfare alongside state industrial outreach.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Relies on broad welfare coalitions rather than caste theory.", "status": "unverified" },
+        "public_life": { "score": -0.3, "source_text": "Durga Puja & Interfaith Public Addresses", "year": 2023, "source_url": null, "justification": "Engages publicly with religious festivals across all faiths.", "status": "unverified" },
+        "method": { "score": 0.6, "source_text": "Singur/Nandigram Agitations & Street Rallies (2007–2024)", "year": 2024, "source_url": null, "justification": "Built political power through mass street dharnas and agitations.", "status": "unverified" },
+        "liberty": { "score": 0.3, "source_text": "WB Governance Record", "year": 2022, "source_url": null, "justification": "Combines anti-centre dissent with firm state policing.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "Kanyashree Girl-Child Welfare Programme", "year": 2013, "source_url": null, "justification": "Used welfare incentives to advance women's education.", "status": "unverified" },
+        "minority_rights": { "score": 0.8, "source_text": "Speeches Opposing CAA & NRC (2019–2024)", "year": 2024, "source_url": null, "justification": "Consistently defended minority protections and opposed NRC/CAA.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": "Bengali Language & Cultural Speeches (2022)", "year": 2022, "source_url": null, "justification": "Championed Bengali pride and opposed Hindi imposition.", "status": "unverified" },
+        "development": { "score": 0.3, "source_text": "Singur Land-Acquisition Opposition (2007)", "year": 2007, "source_url": null, "justification": "Opposed forced farmland acquisition for heavy industry.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "nitish_kumar",
+      "name": "Nitish Kumar",
+      "category": "contemporary",
+      "summary": "Bihar Chief Minister and JD(U) leader known for OBC/EBC social engineering, Bihar caste survey, and coalition pragmatism.",
+      "axes": {
+        "nationhood": { "score": -0.4, "source_text": "Bihar Assembly Speeches (2022–2024)", "year": 2024, "source_url": null, "justification": "Maintained pluralist civic rhetoric across shifting alliances.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "justification": "Focuses on Bihar governance and domestic coalitions.", "status": "unverified" },
+        "state": { "score": 0.4, "source_text": "Special Category Status Demands for Bihar", "year": 2023, "source_url": null, "justification": "Advocated stronger fiscal support for backward states.", "status": "unverified" },
+        "economy": { "score": 0.4, "source_text": "Bihar Welfare & Prohibition Policies", "year": 2023, "source_url": null, "justification": "Relied on state-led welfare and public infrastructure.", "status": "unverified" },
+        "caste": { "score": 0.7, "source_text": "Bihar Caste Survey Release (Oct 2023)", "year": 2023, "source_url": null, "justification": "Conducted India's first state-level caste survey to expand OBC/EBC quotas.", "status": "unverified" },
+        "public_life": { "score": 0.3, "source_text": "Public Speeches on Secularism (2023)", "year": 2023, "source_url": null, "justification": "Maintained secular administrative framing.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Bihar Assembly Proceedings (2005–2024)", "year": 2024, "source_url": null, "justification": "Strictly institutional and parliamentary.", "status": "unverified" },
+        "liberty": { "score": 0.3, "source_text": "Bihar Liquor Prohibition Act (2016)", "year": 2016, "source_url": null, "justification": "Imposed state prohibition for social order.", "status": "unverified" },
+        "social_change": { "score": 0.5, "source_text": "Bihar Women's Reservation in Panchayats (2006)", "year": 2006, "source_url": null, "justification": "Enacted 50% women's quota in local bodies and girls' cycle scheme.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Statements on UCC Consultation (2023)", "year": 2023, "source_url": null, "justification": "Urged broad consensus before any Uniform Civil Code.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No major national language-imposition dispute.", "status": "unverified" },
+        "development": { "score": 0.3, "source_text": "Jal-Jeevan-Hariyali Mission (2019)", "year": 2019, "source_url": null, "justification": "Combined state infrastructure with water-conservation and tree-planting drives.", "status": "unverified" }
       }
     }
   ],
@@ -157,13 +632,16 @@
       "axes": {
         "nationhood": { "score": -0.9, "source_text": null, "year": null, "justification": "Defines the political community by equal citizenship under law.", "status": "unverified" },
         "loyalty": { "score": 0.3, "source_text": null, "year": null, "justification": "Balances constitutional patriotism with universal human rights.", "status": "unverified" },
-        "state": { "score": 0.1, "source_text": null, "year": null, "justification": "Supports federalism and checks on central power without dismantling the state.", "status": "unverified" },
+        "state": { "score": 0.1, "source_text": null, "year": null, "justification": "Supports federalism and checks on central power.", "status": "unverified" },
         "economy": { "score": -0.6, "source_text": null, "year": null, "justification": "Protects private property and market exchange with targeted regulation.", "status": "unverified" },
         "caste": { "score": 0.3, "source_text": null, "year": null, "justification": "Opposes caste discrimination through legal equality and social reform.", "status": "unverified" },
         "public_life": { "score": 0.7, "source_text": null, "year": null, "justification": "Separates state policy from religious doctrine.", "status": "unverified" },
         "method": { "score": -0.9, "source_text": null, "year": null, "justification": "Commits to courts, elections, and constitutional procedure.", "status": "unverified" },
         "liberty": { "score": -0.9, "source_text": null, "year": null, "justification": "Treats individual rights and free conscience as primary.", "status": "unverified" },
-        "social_change": { "score": 0.5, "source_text": null, "year": null, "justification": "Supports gradual, rights-based social reform.", "status": "unverified" }
+        "social_change": { "score": 0.5, "source_text": null, "year": null, "justification": "Supports gradual, rights-based social reform.", "status": "unverified" },
+        "minority_rights": { "score": -0.4, "source_text": null, "year": null, "justification": "Favours equal individual rights under law while protecting conscience.", "status": "unverified" },
+        "language": { "score": 0.5, "source_text": null, "year": null, "justification": "Supports linguistic pluralism and freedom from central imposition.", "status": "unverified" },
+        "development": { "score": -0.3, "source_text": null, "year": null, "justification": "Favours market-led growth with environmental regulation.", "status": "unverified" }
       }
     },
     {
@@ -179,7 +657,10 @@
         "public_life": { "score": 0.8, "source_text": null, "year": null, "justification": "Favours secular, rationalist public policy.", "status": "unverified" },
         "method": { "score": 0.3, "source_text": null, "year": null, "justification": "Uses both democratic institutions and mass extra-parliamentary struggle.", "status": "unverified" },
         "liberty": { "score": 0.2, "source_text": null, "year": null, "justification": "Balances civil rights with collective economic duties.", "status": "unverified" },
-        "social_change": { "score": 0.8, "source_text": null, "year": null, "justification": "Pushes structural transformation of social and economic order.", "status": "unverified" }
+        "social_change": { "score": 0.8, "source_text": null, "year": null, "justification": "Pushes structural transformation of social and economic order.", "status": "unverified" },
+        "minority_rights": { "score": 0.3, "source_text": null, "year": null, "justification": "Defends minority security and equal rights against majoritarianism.", "status": "unverified" },
+        "language": { "score": 0.6, "source_text": null, "year": null, "justification": "Supports mother-tongue federalism and linguistic equality.", "status": "unverified" },
+        "development": { "score": 0.3, "source_text": null, "year": null, "justification": "Subordinates private extraction to public-interest ecological limits.", "status": "unverified" }
       }
     },
     {
@@ -195,7 +676,10 @@
         "public_life": { "score": -0.6, "source_text": null, "year": null, "justification": "Draws moral continuity from religious and cultural traditions.", "status": "unverified" },
         "method": { "score": -0.8, "source_text": null, "year": null, "justification": "Insists on lawful, constitutional channels for change.", "status": "unverified" },
         "liberty": { "score": 0.4, "source_text": null, "year": null, "justification": "Weighs social order and community duty heavily against individual claims.", "status": "unverified" },
-        "social_change": { "score": -0.8, "source_text": null, "year": null, "justification": "Preserves tested customs and distrusts rapid social engineering.", "status": "unverified" }
+        "social_change": { "score": -0.8, "source_text": null, "year": null, "justification": "Preserves tested customs and distrusts rapid social engineering.", "status": "unverified" },
+        "minority_rights": { "score": -0.5, "source_text": null, "year": null, "justification": "Favours a common legal order over group exemptions.", "status": "unverified" },
+        "language": { "score": -0.4, "source_text": null, "year": null, "justification": "Values a shared national administrative medium.", "status": "unverified" },
+        "development": { "score": -0.5, "source_text": null, "year": null, "justification": "Prioritises orderly economic growth and enterprise.", "status": "unverified" }
       }
     },
     {
@@ -211,7 +695,10 @@
         "public_life": { "score": -0.4, "source_text": null, "year": null, "justification": "Values civilisational ethics in public life.", "status": "unverified" },
         "method": { "score": -0.2, "source_text": null, "year": null, "justification": "Operates within constitutional politics while valuing mass mobilisation.", "status": "unverified" },
         "liberty": { "score": 0.7, "source_text": null, "year": null, "justification": "Prioritises collective national strength over individual autonomy.", "status": "unverified" },
-        "social_change": { "score": -0.3, "source_text": null, "year": null, "justification": "Reforms divisive practices while defending core cultural traditions.", "status": "unverified" }
+        "social_change": { "score": -0.3, "source_text": null, "year": null, "justification": "Reforms divisive practices while defending core cultural traditions.", "status": "unverified" },
+        "minority_rights": { "score": -0.9, "source_text": null, "year": null, "justification": "Advocates a Uniform Civil Code without group-specific exemptions.", "status": "unverified" },
+        "language": { "score": -0.8, "source_text": null, "year": null, "justification": "Promotes a common national link language for unity.", "status": "unverified" },
+        "development": { "score": -0.7, "source_text": null, "justification": "Prioritises rapid national infrastructure and industrial strength.", "status": "unverified" }
       }
     },
     {
@@ -227,7 +714,10 @@
         "public_life": { "score": -0.9, "source_text": null, "year": null, "justification": "Insists that spiritual ethics must anchor public action.", "status": "unverified" },
         "method": { "score": 0.8, "source_text": null, "year": null, "justification": "Relies on non-violent satyagraha and civil disobedience against unjust laws.", "status": "unverified" },
         "liberty": { "score": 0.2, "source_text": null, "year": null, "justification": "Balances conscience with community duty and self-restraint.", "status": "unverified" },
-        "social_change": { "score": -0.1, "source_text": null, "year": null, "justification": "Seeks moral reform from within inherited traditions.", "status": "unverified" }
+        "social_change": { "score": -0.1, "source_text": null, "year": null, "justification": "Seeks moral reform from within inherited traditions.", "status": "unverified" },
+        "minority_rights": { "score": 0.6, "source_text": null, "year": null, "justification": "Guarantees cultural and religious protections for minorities.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": null, "year": null, "justification": "Champions mother-tongue education and Hindustani.", "status": "unverified" },
+        "development": { "score": 0.9, "source_text": null, "year": null, "justification": "Places strict ecological and moral limits on industrialism.", "status": "unverified" }
       }
     }
   ]
