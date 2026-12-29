@@ -26,7 +26,7 @@ export function ResultPage({
     let active = true;
     let objectUrl: string | null = null;
 
-    const siteUrl = window.location.host || 'which-political-figure.vercel.app';
+    const siteUrl = window.location.host || 'polcompassind.vercel.app';
     generateShareCardBlob(result, siteUrl)
       .then((blob) => {
         if (!active) return;
@@ -47,7 +47,7 @@ export function ResultPage({
     setDownloading(true);
     setDownloadError(null);
     try {
-      const siteUrl = window.location.host || 'which-political-figure.vercel.app';
+      const siteUrl = window.location.host || 'polcompassind.vercel.app';
       const blob = await generateShareCardBlob(result, siteUrl);
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
