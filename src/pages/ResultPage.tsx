@@ -88,7 +88,7 @@ export function ResultPage({
   const [sharing, setSharing] = useState(false);
   const [shareNote, setShareNote] = useState<string | null>(null);
 
-  const siteHost = window.location.host || 'polcompassind.vercel.app';
+  const siteHost = window.location.host || 'polcompassindia.vercel.app';
   const siteUrl = window.location.origin || `https://${siteHost}`;
 
   useEffect(() => {
