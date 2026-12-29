@@ -117,14 +117,52 @@ export function App() {
   return (
     <div className="shell">
       <header className="site-header">
-        <div className="site-header-top">
-          <button
-            type="button"
-            className="site-brand"
-            onClick={() => setRoute('home')}
-          >
-            Which Political Figure Are You?
-          </button>
+        <button
+          type="button"
+          className="site-brand"
+          onClick={() => setRoute('home')}
+        >
+          Which Political Figure Are You?
+        </button>
+
+        <div className="header-right">
+          <nav className="site-nav" aria-label="Primary">
+            <button
+              type="button"
+              className={`nav-link ${route === 'test' || route === 'result' ? 'active' : ''}`}
+              onClick={handleNavTakeTest}
+            >
+              Take the test
+            </button>
+            <button
+              type="button"
+              className={`nav-link ${route === 'thinkers' ? 'active' : ''}`}
+              onClick={() => {
+                setSelectedThinkerId(null);
+                setRoute('thinkers');
+              }}
+            >
+              Thinkers
+            </button>
+            <button
+              type="button"
+              className={`nav-link ${route === 'ideologies' ? 'active' : ''}`}
+              onClick={() => {
+                setSelectedIdeologyId(null);
+                setRoute('ideologies');
+              }}
+            >
+              Ideologies
+            </button>
+            <button
+              type="button"
+              className={`nav-link ${route === 'method' ? 'active' : ''}`}
+              onClick={() => setRoute('method')}
+            >
+              Method
+            </button>
+          </nav>
+
           <button
             type="button"
             className="theme-toggle"
@@ -136,46 +174,9 @@ export function App() {
             {theme === 'light' ? 'Dark' : 'Light'}
           </button>
         </div>
-
-        <nav className="site-nav" aria-label="Primary">
-          <button
-            type="button"
-            className={`nav-link ${route === 'test' || route === 'result' ? 'active' : ''}`}
-            onClick={handleNavTakeTest}
-          >
-            Take the test
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${route === 'thinkers' ? 'active' : ''}`}
-            onClick={() => {
-              setSelectedThinkerId(null);
-              setRoute('thinkers');
-            }}
-          >
-            Thinkers
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${route === 'ideologies' ? 'active' : ''}`}
-            onClick={() => {
-              setSelectedIdeologyId(null);
-              setRoute('ideologies');
-            }}
-          >
-            Ideologies
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${route === 'method' ? 'active' : ''}`}
-            onClick={() => setRoute('method')}
-          >
-            Method
-          </button>
-        </nav>
       </header>
 
-      <main>
+      <main className={route === 'home' ? undefined : 'reading-col'}>
         {route === 'home' && (
           <HomePage
             hasSavedProgress={answeredCount > 0}
