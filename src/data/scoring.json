@@ -1,0 +1,234 @@
+{
+  "config": {
+    "similarityExponentK": 4,
+    "minThinkerCodedAxes": 6,
+    "mixedThreshold": {
+      "maxAbsMean": 0.22,
+      "minNearZeroAxes": 6,
+      "nearZeroBand": 0.25
+    }
+  },
+  "axes": [
+    { "id": "nationhood", "name": "Nationhood", "left": "Civic", "right": "Cultural" },
+    { "id": "loyalty", "name": "Loyalty", "left": "Nationalist", "right": "Cosmopolitan" },
+    { "id": "state", "name": "State", "left": "Centralised", "right": "Decentralised" },
+    { "id": "economy", "name": "Economy", "left": "Private property", "right": "Socialisation" },
+    { "id": "caste", "name": "Caste", "left": "Reform", "right": "Annihilation" },
+    { "id": "public_life", "name": "Public life", "left": "Religious ethics", "right": "Rationalist secularism" },
+    { "id": "method", "name": "Method", "left": "Constitutional", "right": "Extra-constitutional" },
+    { "id": "liberty", "name": "Liberty", "left": "Individual rights", "right": "Community or state authority" },
+    { "id": "social_change", "name": "Social change", "left": "Preserve tradition", "right": "Reform it" }
+  ],
+  "thinkers": [
+    {
+      "id": "ambedkar",
+      "name": "B. R. Ambedkar",
+      "summary": "Constitutionalist jurist and social revolutionary who argued that political democracy cannot survive without social democracy and the annihilation of caste.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": "Pakistan, or the Partition of India / Constituent Assembly Debates", "year": 1948, "justification": "Advocated civic, constitutional nationhood grounded in liberty, equality, and fraternity.", "status": "unverified" },
+        "loyalty": { "score": -0.3, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Prioritised building a unified Indian republic while drawing on global democratic thought.", "status": "unverified" },
+        "state": { "score": -0.8, "source_text": "Constituent Assembly Debates", "year": 1948, "justification": "Favoured a strong Union centre to protect minorities from local caste dominance.", "status": "unverified" },
+        "economy": { "score": 0.7, "source_text": "States and Minorities", "year": 1947, "justification": "Proposed state socialism in key industries and land alongside constitutional safeguards.", "status": "unverified" },
+        "caste": { "score": 1.0, "source_text": "Annihilation of Caste", "year": 1936, "justification": "Argued caste cannot be reformed from within and must be completely dismantled.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Annihilation of Caste", "year": 1936, "justification": "Critiqued scriptural authority with reason, while later embracing civic Buddhist ethics.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Grammar of Anarchy (Constituent Assembly speech)", "year": 1949, "justification": "Urged strict adherence to constitutional methods once democratic institutions exist.", "status": "unverified" },
+        "liberty": { "score": -0.8, "source_text": "States and Minorities", "year": 1947, "justification": "Placed fundamental individual rights and minority protections at the core of the state.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Annihilation of Caste", "year": 1936, "justification": "Insisted on root-and-branch social transformation over preserving inherited custom.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "gandhi",
+      "name": "M. K. Gandhi",
+      "summary": "Moral theorist and mass leader who rooted politics in spiritual self-discipline, village self-rule, and non-violent civil resistance.",
+      "axes": {
+        "nationhood": { "score": 0.1, "source_text": "Hind Swaraj", "year": 1909, "justification": "Blended civilisational ethics with inclusive pluralism across religious communities.", "status": "unverified" },
+        "loyalty": { "score": 0.2, "source_text": "Young India", "year": 1925, "justification": "Viewed Indian swaraj as a step toward universal human fellowship.", "status": "unverified" },
+        "state": { "score": 0.9, "source_text": "Hind Swaraj / Harijan", "year": 1946, "justification": "Advocated decentralised oceanic circles of self-governing village republics.", "status": "unverified" },
+        "economy": { "score": 0.2, "source_text": "Harijan (Trusteeship writings)", "year": 1942, "justification": "Rejected both laissez-faire capitalism and state expropriation in favour of trusteeship.", "status": "unverified" },
+        "caste": { "score": -0.5, "source_text": "Harijan", "year": 1933, "justification": "Fought untouchability intensely while seeking to reform rather than abolish varna.", "status": "unverified" },
+        "public_life": { "score": -0.9, "source_text": "Hind Swaraj", "year": 1909, "justification": "Held that politics cannot be separated from religious and moral duty.", "status": "unverified" },
+        "method": { "score": 0.8, "source_text": "Hind Swaraj / Satyagraha campaigns", "year": 1930, "justification": "Centred non-violent civil disobedience and breaking unjust laws.", "status": "unverified" },
+        "liberty": { "score": 0.2, "source_text": "Hind Swaraj", "year": 1909, "justification": "Emphasised moral duties and community restraint alongside conscience.", "status": "unverified" },
+        "social_change": { "score": -0.2, "source_text": "Hind Swaraj", "year": 1909, "justification": "Sought moral renewal within tradition while opposing specific abuses like untouchability.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "tagore",
+      "name": "Rabindranath Tagore",
+      "summary": "Poet and philosopher who warned against aggressive nationalism and defended creative freedom, cultural openness, and social self-reliance.",
+      "axes": {
+        "nationhood": { "score": -0.4, "source_text": "Nationalism", "year": 1917, "justification": "Distrusted the nation-state model; valued society and human fellowship over political nationalism.", "status": "unverified" },
+        "loyalty": { "score": 0.9, "source_text": "Nationalism", "year": 1917, "justification": "Championed cosmopolitan universalism against narrow patriotic idolatry.", "status": "unverified" },
+        "state": { "score": 0.7, "source_text": "Swadeshi Samaj", "year": 1904, "justification": "Favoured society-led rural reconstruction over a bureaucratic central state.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "justification": "Supported rural cooperatives but did not formulate a systematic property doctrine.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "Sadhana / Essays on society", "year": null, "justification": "Critiqued caste rigidity and exclusion as barriers to human unity.", "status": "unverified" },
+        "public_life": { "score": -0.3, "source_text": "The Religion of Man", "year": 1931, "justification": "Grounded public ethics in a universal humanist spirituality rather than dogma or pure materialism.", "status": "unverified" },
+        "method": { "score": -0.4, "source_text": "The Cult of the Charkha", "year": 1925, "justification": "Sceptical of mass coercion and boycotts; preferred education and constructive work.", "status": "unverified" },
+        "liberty": { "score": -0.9, "source_text": "Nationalism", "year": 1917, "justification": "Defended individual creative conscience against both state and crowd conformity.", "status": "unverified" },
+        "social_change": { "score": 0.4, "source_text": "Swadeshi Samaj", "year": 1904, "justification": "Advocated critical renewal of social life open to global exchange.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "bhagat_singh",
+      "name": "Bhagat Singh",
+      "summary": "Revolutionary socialist who combined anti-colonial militancy with atheism, rationalism, and a vision of a classless, casteless society.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "HSRA Manifesto / Prison Writings", "year": 1929, "justification": "Defined the republic by equal citizenship and workers' emancipation, not religion or heritage.", "status": "unverified" },
+        "loyalty": { "score": 0.5, "source_text": "Prison Notebooks", "year": 1930, "justification": "Linked national liberation to international socialist solidarity.", "status": "unverified" },
+        "state": { "score": -0.4, "source_text": "To Young Political Workers", "year": 1931, "justification": "Envisioned a planned socialist republic led by a revolutionary vanguard and workers' state.", "status": "unverified" },
+        "economy": { "score": 1.0, "source_text": "To Young Political Workers", "year": 1931, "justification": "Called for the abolition of private capital and full socialisation of production.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "Problem of Untouchability (Kirti)", "year": 1928, "justification": "Urged total rejection of caste hierarchy and united struggle by the oppressed.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Why I Am an Atheist", "year": 1930, "justification": "Advocated uncompromising rationalism and complete separation of religion from public life.", "status": "unverified" },
+        "method": { "score": 1.0, "source_text": "Philosophy of the Bomb / Assembly statement", "year": 1929, "justification": "Held that revolutionary extra-constitutional struggle was necessary to overthrow colonial and class rule.", "status": "unverified" },
+        "liberty": { "score": null, "source_text": null, "year": null, "justification": "Defended freedom of thought and dissent while prioritising collective class emancipation.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Why I Am an Atheist", "year": 1930, "justification": "Demanded radical break from inherited religious and social orthodoxy.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "patel",
+      "name": "Vallabhbhai Patel",
+      "summary": "Pragmatic nationalist and state-builder who prioritised territorial unity, administrative stability, and constitutional order.",
+      "axes": {
+        "nationhood": { "score": -0.2, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Emphasised secular civic unity while expecting minorities to integrate into the national mainstream.", "status": "unverified" },
+        "loyalty": { "score": -0.8, "source_text": "Speeches on National Integration", "year": 1948, "justification": "Placed national consolidation and sovereignty above abstract internationalism.", "status": "unverified" },
+        "state": { "score": -0.9, "source_text": "Constituent Assembly Debates (All-India Services)", "year": 1949, "justification": "Built a strong central state and unified administrative services to prevent fragmentation.", "status": "unverified" },
+        "economy": { "score": -0.6, "source_text": "Speeches to Business & Constituent Assembly", "year": 1949, "justification": "Protected private property and encouraged industrial enterprise for national growth.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "justification": "Supported legal abolition of untouchability without making caste annihilation his central programme.", "status": "unverified" },
+        "public_life": { "score": -0.3, "source_text": "Speeches on Somnath / Secularism", "year": 1947, "justification": "Maintained a secular state while remaining sympathetic to traditional religious sentiment.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Insisted on lawful, disciplined administration once independence was won.", "status": "unverified" },
+        "liberty": { "score": 0.6, "source_text": "Constituent Assembly Debates", "year": 1949, "justification": "Willing to limit individual liberties for public order and state security.", "status": "unverified" },
+        "social_change": { "score": -0.5, "source_text": null, "year": null, "justification": "Favoured gradual, orderly reform over disruptive social upheaval.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "savarkar",
+      "name": "V. D. Savarkar",
+      "summary": "Theorist of Hindutva who defined nationhood through shared ancestral territory, blood, and culture, paired with modernist social reform.",
+      "axes": {
+        "nationhood": { "score": 1.0, "source_text": "Essentials of Hindutva", "year": 1923, "justification": "Defined the nation around shared cultural, ancestral, and sacred-land ties (Hindutva).", "status": "unverified" },
+        "loyalty": { "score": -0.9, "source_text": "Essentials of Hindutva", "year": 1923, "justification": "Demanded undivided allegiance to the nation as both fatherland and holyland.", "status": "unverified" },
+        "state": { "score": -0.7, "source_text": "Hindu Rashtra Darshan", "year": 1937, "justification": "Favoured a strong, militarised, centralised state to defend national unity.", "status": "unverified" },
+        "economy": { "score": null, "source_text": null, "year": null, "justification": "Focused primarily on cultural nationalism and industrialisation rather than property doctrine.", "status": "unverified" },
+        "caste": { "score": 0.5, "source_text": "Ratnagiri Social Reform Essays", "year": 1930, "justification": "Opposed caste restrictions and untouchability to consolidate Hindu unity.", "status": "unverified" },
+        "public_life": { "score": 0.5, "source_text": "Science and Rationalism essays", "year": 1934, "justification": "Combined cultural-religious identity with strong rationalist critique of superstition.", "status": "unverified" },
+        "method": { "score": 0.4, "source_text": "The Indian War of Independence", "year": 1909, "justification": "Endorsed revolutionary armed struggle against colonial rule in his early career.", "status": "unverified" },
+        "liberty": { "score": 0.7, "source_text": "Hindu Rashtra Darshan", "year": 1937, "justification": "Subordinated individual claims to national strength and collective cohesion.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "Ratnagiri Social Reform Essays", "year": 1930, "justification": "Pushed modernist reform of Hindu customs while preserving civilisational identity.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "lohia",
+      "name": "Ram Manohar Lohia",
+      "summary": "Democratic socialist who blended anti-caste radicalism, decentralised four-pillar governance, and non-violent civil disobedience.",
+      "axes": {
+        "nationhood": { "score": -0.6, "source_text": "Wheel of History", "year": 1955, "justification": "Advocated an inclusive, multilingual civic nation rooted in egalitarianism.", "status": "unverified" },
+        "loyalty": { "score": 0.4, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Paired anti-colonial nationalism with world-government and non-aligned solidarity.", "status": "unverified" },
+        "state": { "score": 0.8, "source_text": "Marx, Gandhi and Socialism (Four-Pillar State)", "year": 1963, "justification": "Proposed dividing state power across village, district, province, and centre.", "status": "unverified" },
+        "economy": { "score": 0.8, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Supported socialised industry, land redistribution, and caps on inequality.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "The Caste System", "year": 1964, "justification": "Identified caste as India's primary barrier to socialism and urged its destruction.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Relied on secular democratic ethics while engaging cultural myths critically.", "status": "unverified" },
+        "method": { "score": 0.7, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Championed peaceful civil disobedience alongside parliamentary opposition.", "status": "unverified" },
+        "liberty": { "score": -0.5, "source_text": "Marx, Gandhi and Socialism", "year": 1963, "justification": "Defended civil liberties and free dissent against state authoritarianism.", "status": "unverified" },
+        "social_change": { "score": 0.8, "source_text": "The Caste System", "year": 1964, "justification": "Called for simultaneous social, linguistic, and gender revolutions.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "periyar",
+      "name": "Periyar (E. V. Ramasamy)",
+      "summary": "Rationalist and Self-Respect leader who challenged caste, religious orthodoxy, and patriarchal tradition through uncompromising reason.",
+      "axes": {
+        "nationhood": { "score": -0.4, "source_text": "Kudi Arasu writings", "year": 1938, "justification": "Rejected pan-Indian cultural nationalism in favour of self-respect and regional civic dignity.", "status": "unverified" },
+        "loyalty": { "score": 0.3, "source_text": "Self-Respect Movement writings", "year": 1931, "justification": "Valued universal human rationalism above sacred national boundaries.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "Kudi Arasu writings", "year": 1944, "justification": "Opposed centralised New Delhi authority and demanded regional autonomy.", "status": "unverified" },
+        "economy": { "score": 0.5, "source_text": "Kudi Arasu writings", "year": 1932, "justification": "Sympathised with socialist redistribution while treating caste as the root hierarchy.", "status": "unverified" },
+        "caste": { "score": 1.0, "source_text": "Self-Respect Movement writings", "year": 1928, "justification": "Demanded complete annihilation of caste and rejection of Brahmanical hierarchy.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Why Were Women Enslaved? / Kudi Arasu", "year": 1942, "justification": "Advocated militant atheism and rationalist inquiry in all public affairs.", "status": "unverified" },
+        "method": { "score": 0.6, "source_text": "Anti-Hindi & Self-Respect agitations", "year": 1938, "justification": "Relied on mass agitation, burning texts/effigies, and direct social defiance.", "status": "unverified" },
+        "liberty": { "score": -0.7, "source_text": "Self-Respect Movement writings", "year": 1929, "justification": "Championed personal self-respect, women's autonomy, and freedom from custom.", "status": "unverified" },
+        "social_change": { "score": 1.0, "source_text": "Why Were Women Enslaved?", "year": 1942, "justification": "Urged total dismantling of inherited patriarchal and religious traditions.", "status": "unverified" }
+      }
+    }
+  ],
+  "ideologies": [
+    {
+      "id": "liberal",
+      "name": "Liberal",
+      "summary": "Prioritises constitutional rule, individual rights, civic equality, and a pluralist market-friendly democracy.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": null, "year": null, "justification": "Defines the political community by equal citizenship under law.", "status": "unverified" },
+        "loyalty": { "score": 0.3, "source_text": null, "year": null, "justification": "Balances constitutional patriotism with universal human rights.", "status": "unverified" },
+        "state": { "score": 0.1, "source_text": null, "year": null, "justification": "Supports federalism and checks on central power without dismantling the state.", "status": "unverified" },
+        "economy": { "score": -0.6, "source_text": null, "year": null, "justification": "Protects private property and market exchange with targeted regulation.", "status": "unverified" },
+        "caste": { "score": 0.3, "source_text": null, "year": null, "justification": "Opposes caste discrimination through legal equality and social reform.", "status": "unverified" },
+        "public_life": { "score": 0.7, "source_text": null, "year": null, "justification": "Separates state policy from religious doctrine.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": null, "year": null, "justification": "Commits to courts, elections, and constitutional procedure.", "status": "unverified" },
+        "liberty": { "score": -0.9, "source_text": null, "year": null, "justification": "Treats individual rights and free conscience as primary.", "status": "unverified" },
+        "social_change": { "score": 0.5, "source_text": null, "year": null, "justification": "Supports gradual, rights-based social reform.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "socialist",
+      "name": "Socialist",
+      "summary": "Seeks economic and social equality through public ownership, redistribution, and dismantling inherited hierarchies.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": null, "year": null, "justification": "Grounds solidarity in shared citizenship and class equality rather than heritage.", "status": "unverified" },
+        "loyalty": { "score": 0.6, "source_text": null, "year": null, "justification": "Emphasises international solidarity among working people.", "status": "unverified" },
+        "state": { "score": -0.2, "source_text": null, "year": null, "justification": "Combines public planning with varying degrees of local democracy.", "status": "unverified" },
+        "economy": { "score": 0.9, "source_text": null, "year": null, "justification": "Advocates socialisation of key resources and limits on private wealth.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": null, "year": null, "justification": "Views caste abolition as inseparable from economic emancipation.", "status": "unverified" },
+        "public_life": { "score": 0.8, "source_text": null, "year": null, "justification": "Favours secular, rationalist public policy.", "status": "unverified" },
+        "method": { "score": 0.3, "source_text": null, "year": null, "justification": "Uses both democratic institutions and mass extra-parliamentary struggle.", "status": "unverified" },
+        "liberty": { "score": 0.2, "source_text": null, "year": null, "justification": "Balances civil rights with collective economic duties.", "status": "unverified" },
+        "social_change": { "score": 0.8, "source_text": null, "year": null, "justification": "Pushes structural transformation of social and economic order.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "conservative",
+      "name": "Conservative",
+      "summary": "Values institutional continuity, social order, private property, and cautious evolution of inherited customs.",
+      "axes": {
+        "nationhood": { "score": 0.3, "source_text": null, "year": null, "justification": "Respects historical continuity alongside constitutional loyalty.", "status": "unverified" },
+        "loyalty": { "score": -0.7, "source_text": null, "year": null, "justification": "Prioritises national duty and sovereignty over cosmopolitanism.", "status": "unverified" },
+        "state": { "score": -0.4, "source_text": null, "year": null, "justification": "Favours firm central authority for order and stability.", "status": "unverified" },
+        "economy": { "score": -0.8, "source_text": null, "year": null, "justification": "Defends private property and free enterprise as pillars of stability.", "status": "unverified" },
+        "caste": { "score": -0.6, "source_text": null, "year": null, "justification": "Prefers gradual social reform over dismantling traditional structures.", "status": "unverified" },
+        "public_life": { "score": -0.6, "source_text": null, "year": null, "justification": "Draws moral continuity from religious and cultural traditions.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": null, "year": null, "justification": "Insists on lawful, constitutional channels for change.", "status": "unverified" },
+        "liberty": { "score": 0.4, "source_text": null, "year": null, "justification": "Weighs social order and community duty heavily against individual claims.", "status": "unverified" },
+        "social_change": { "score": -0.8, "source_text": null, "year": null, "justification": "Preserves tested customs and distrusts rapid social engineering.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "cultural_nationalist",
+      "name": "Cultural nationalist",
+      "summary": "Defines the nation through shared cultural and civilisational identity, backed by a strong, cohesive state.",
+      "axes": {
+        "nationhood": { "score": 0.9, "source_text": null, "year": null, "justification": "Grounds nationhood in shared cultural and historical heritage.", "status": "unverified" },
+        "loyalty": { "score": -0.9, "source_text": null, "year": null, "justification": "Places national allegiance above cosmopolitan commitments.", "status": "unverified" },
+        "state": { "score": -0.7, "source_text": null, "year": null, "justification": "Advocates a strong, unified central state.", "status": "unverified" },
+        "economy": { "score": -0.2, "source_text": null, "year": null, "justification": "Supports national enterprise with selective state direction.", "status": "unverified" },
+        "caste": { "score": 0.2, "source_text": null, "year": null, "justification": "Seeks to overcome caste divisions to strengthen national cohesion.", "status": "unverified" },
+        "public_life": { "score": -0.4, "source_text": null, "year": null, "justification": "Values civilisational ethics in public life.", "status": "unverified" },
+        "method": { "score": -0.2, "source_text": null, "year": null, "justification": "Operates within constitutional politics while valuing mass mobilisation.", "status": "unverified" },
+        "liberty": { "score": 0.7, "source_text": null, "year": null, "justification": "Prioritises collective national strength over individual autonomy.", "status": "unverified" },
+        "social_change": { "score": -0.3, "source_text": null, "year": null, "justification": "Reforms divisive practices while defending core cultural traditions.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "gandhian",
+      "name": "Gandhian",
+      "summary": "Centres moral politics, decentralised village self-rule, trusteeship, and non-violent civil disobedience.",
+      "axes": {
+        "nationhood": { "score": 0.0, "source_text": null, "year": null, "justification": "Combines civilisational roots with pluralist civic fellowship.", "status": "unverified" },
+        "loyalty": { "score": 0.2, "source_text": null, "year": null, "justification": "Sees national self-rule as compatible with universal human service.", "status": "unverified" },
+        "state": { "score": 0.9, "source_text": null, "year": null, "justification": "Advocates radical decentralisation to local village communities.", "status": "unverified" },
+        "economy": { "score": 0.2, "source_text": null, "year": null, "justification": "Favours trusteeship, small-scale craft, and limits on industrial concentration.", "status": "unverified" },
+        "caste": { "score": -0.4, "source_text": null, "year": null, "justification": "Rejects untouchability while favouring moral reform of social roles.", "status": "unverified" },
+        "public_life": { "score": -0.9, "source_text": null, "year": null, "justification": "Insists that spiritual ethics must anchor public action.", "status": "unverified" },
+        "method": { "score": 0.8, "source_text": null, "year": null, "justification": "Relies on non-violent satyagraha and civil disobedience against unjust laws.", "status": "unverified" },
+        "liberty": { "score": 0.2, "source_text": null, "year": null, "justification": "Balances conscience with community duty and self-restraint.", "status": "unverified" },
+        "social_change": { "score": -0.1, "source_text": null, "year": null, "justification": "Seeks moral reform from within inherited traditions.", "status": "unverified" }
+      }
+    }
+  ]
+}

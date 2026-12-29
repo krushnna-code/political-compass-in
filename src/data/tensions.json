@@ -1,0 +1,62 @@
+[
+  {
+    "id": "civic_religious",
+    "a": { "axis": "nationhood", "side": "left", "minMag": 0.25 },
+    "b": { "axis": "public_life", "side": "left", "minMag": 0.25 },
+    "text": "You favour a civic republic open to all, yet want spiritual ethics to anchor public life."
+  },
+  {
+    "id": "cultural_rationalist",
+    "a": { "axis": "nationhood", "side": "right", "minMag": 0.25 },
+    "b": { "axis": "public_life", "side": "right", "minMag": 0.25 },
+    "text": "You value shared cultural roots, yet insist public policy follow reason rather than faith."
+  },
+  {
+    "id": "socialist_decentralised",
+    "a": { "axis": "economy", "side": "right", "minMag": 0.25 },
+    "b": { "axis": "state", "side": "right", "minMag": 0.25 },
+    "text": "You want key resources socialised, yet distrust concentrated central state power."
+  },
+  {
+    "id": "socialist_libertarian",
+    "a": { "axis": "economy", "side": "right", "minMag": 0.25 },
+    "b": { "axis": "liberty", "side": "left", "minMag": 0.25 },
+    "text": "You favour economic redistribution, yet guard individual rights tightly against state reach."
+  },
+  {
+    "id": "market_anticaste",
+    "a": { "axis": "economy", "side": "left", "minMag": 0.25 },
+    "b": { "axis": "caste", "side": "right", "minMag": 0.25 },
+    "text": "You defend private enterprise, yet demand a complete dismantling of inherited caste hierarchy."
+  },
+  {
+    "id": "local_anticaste",
+    "a": { "axis": "state", "side": "right", "minMag": 0.25 },
+    "b": { "axis": "caste", "side": "right", "minMag": 0.25 },
+    "text": "You trust local self-rule over the centre, yet seek to uproot hierarchies that often thrive locally."
+  },
+  {
+    "id": "constitutional_radical",
+    "a": { "axis": "method", "side": "left", "minMag": 0.25 },
+    "b": { "axis": "social_change", "side": "right", "minMag": 0.25 },
+    "text": "You seek deep social transformation, yet insist change must stay strictly within constitutional bounds."
+  },
+  {
+    "id": "direct_traditional",
+    "a": { "axis": "method", "side": "right", "minMag": 0.25 },
+    "b": { "axis": "social_change", "side": "left", "minMag": 0.25 },
+    "text": "You are willing to break unjust laws directly, yet remain cautious about uprooting inherited custom."
+  },
+  {
+    "id": "cosmopolitan_central",
+    "a": { "axis": "loyalty", "side": "right", "minMag": 0.25 },
+    "b": { "axis": "state", "side": "left", "minMag": 0.25 },
+    "text": "Your moral horizon is global, yet you rely on a strong national centre to deliver fairness."
+  },
+  {
+    "id": "nationalist_rights",
+    "a": { "axis": "loyalty", "side": "left", "minMag": 0.25 },
+    "b": { "axis": "liberty", "side": "left", "minMag": 0.25 },
+    "text": "You put national duty first, yet refuse to let collective goals override individual conscience."
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "q01",
+    "axis": "social_change",
+    "direction": -1,
+    "text": "Long-standing customs carry tested wisdom and should be changed only with great caution."
+  },
+  {
+    "id": "q02",
+    "axis": "caste",
+    "direction": 1,
+    "text": "True equality is impossible unless caste as an institution is completely abolished."
+  },
+  {
+    "id": "q03",
+    "axis": "state",
+    "direction": -1,
+    "text": "A strong central government is needed to hold a diverse country together and deliver fairness."
+  },
+  {
+    "id": "q04",
+    "axis": "public_life",
+    "direction": 1,
+    "text": "Public policy and civic debate should rely on reason and evidence rather than faith."
+  },
+  {
+    "id": "q05",
+    "axis": "nationhood",
+    "direction": -1,
+    "text": "Equal citizenship under a shared constitution matters more to a country's unity than a common heritage."
+  },
+  {
+    "id": "q06",
+    "axis": "liberty",
+    "direction": 1,
+    "text": "Society may restrict individual freedoms when necessary to protect social order and collective duties."
+  },
+  {
+    "id": "q07",
+    "axis": "economy",
+    "direction": 1,
+    "text": "Key industries, land, and natural resources should be publicly or collectively owned."
+  },
+  {
+    "id": "q08",
+    "axis": "method",
+    "direction": -1,
+    "text": "Lasting political change should come through elections, courts, and lawful institutions."
+  },
+  {
+    "id": "q09",
+    "axis": "loyalty",
+    "direction": 1,
+    "text": "Human solidarity across borders should carry more weight than national allegiance."
+  },
+  {
+    "id": "q10",
+    "axis": "caste",
+    "direction": -1,
+    "text": "Caste discrimination can be ended by reforming social attitudes without dismantling the whole system."
+  },
+  {
+    "id": "q11",
+    "axis": "nationhood",
+    "direction": 1,
+    "text": "A nation endures only when its people share a deep cultural and historical identity."
+  },
+  {
+    "id": "q12",
+    "axis": "liberty",
+    "direction": -1,
+    "text": "An individual's fundamental rights must not be overridden for the sake of group harmony or state goals."
+  },
+  {
+    "id": "q13",
+    "axis": "economy",
+    "direction": -1,
+    "text": "Protecting private property and free enterprise is essential for prosperity and personal independence."
+  },
+  {
+    "id": "q14",
+    "axis": "social_change",
+    "direction": 1,
+    "text": "Inherited social practices should be actively challenged whenever they limit freedom or equality."
+  },
+  {
+    "id": "q15",
+    "axis": "state",
+    "direction": 1,
+    "text": "Local communities and village assemblies should hold real power over their own affairs."
+  },
+  {
+    "id": "q16",
+    "axis": "method",
+    "direction": 1,
+    "text": "When laws protect injustice, citizens are right to break them through direct action or civil disobedience."
+  },
+  {
+    "id": "q17",
+    "axis": "public_life",
+    "direction": -1,
+    "text": "Moral values drawn from religious traditions should guide public life and politics."
+  },
+  {
+    "id": "q18",
+    "axis": "loyalty",
+    "direction": -1,
+    "text": "A citizen's primary political duty is to their own nation before any global cause."
+  },
+  {
+    "id": "q19",
+    "axis": "nationhood",
+    "direction": -1,
+    "text": "Anyone who commits to the country's laws and democratic life belongs fully, regardless of background."
+  },
+  {
+    "id": "q20",
+    "axis": "economy",
+    "direction": 1,
+    "text": "Reducing deep economic inequality requires limits on private wealth and corporate power."
+  },
+  {
+    "id": "q21",
+    "axis": "caste",
+    "direction": 1,
+    "text": "Religious and social scriptures that justify hierarchy must be rejected rather than reinterpreted."
+  },
+  {
+    "id": "q22",
+    "axis": "state",
+    "direction": 1,
+    "text": "Concentrating authority in a national capital weakens democracy and local responsibility."
+  },
+  {
+    "id": "q23",
+    "axis": "public_life",
+    "direction": -1,
+    "text": "A politics stripped of spiritual ethics becomes narrow and self-serving."
+  },
+  {
+    "id": "q24",
+    "axis": "method",
+    "direction": -1,
+    "text": "Bypassing constitutional rules for a good cause sets a dangerous precedent."
+  },
+  {
+    "id": "q25",
+    "axis": "liberty",
+    "direction": -1,
+    "text": "Free expression and personal conscience should be protected even when they offend the majority."
+  },
+  {
+    "id": "q26",
+    "axis": "loyalty",
+    "direction": 1,
+    "text": "National borders are secondary when judging questions of justice and human dignity."
+  },
+  {
+    "id": "q27",
+    "axis": "social_change",
+    "direction": -1,
+    "text": "Rapid social reform often uproots communities faster than new institutions can replace them."
+  }
+]
