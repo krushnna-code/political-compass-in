@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AXES, ScoringResult } from '../lib/scoring';
+import { AXES, FigureMatch, ScoringResult } from '../lib/scoring';
 import { generateShareCardBlob } from '../lib/shareCard';
 
 interface ResultPageProps {
@@ -7,6 +7,73 @@ interface ResultPageProps {
   onRetake: () => void;
   onOpenThinker: (id: string) => void;
   onOpenIdeology: (id: string) => void;
+}
+
+function formatPole(score: number, left: string, right: string): string {
+  if (Math.abs(score) < 0.15) return 'Balanced (0)';
+  return score < 0
+    ? `${left} (${score.toFixed(2)})`
+    : `${right} (+${score.toFixed(2)})`;
+}
+
+function WhyThisMatch({
+  label,
+  match,
+  onOpenThinker,
+}: {
+  label: string;
+  match: FigureMatch;
+  onOpenThinker: (id: string) => void;
+}) {
+  return (
+    <div className="match-card">
+      <div className="kicker">{label}</div>
+      <h2 className="match-name">{match.name}</h2>
+      <p className="small muted" style={{ margin: '0.25rem 0 1rem' }}>
+        Average gap {match.avgGap.toFixed(2)} across {match.comparedAxes} axes in
+        common.{' '}
+        <button
+          type="button"
+          className="btn-ghost"
+          style={{ padding: 0, color: 'var(--action)' }}
+          onClick={() => onOpenThinker(match.id)}
+        >
+          Read profile &rarr;
+        </button>
+      </p>
+
+      <div className="why-grid">
+        <div>
+          <div className="fact-label">3 Closest Agreements</div>
+          <ul className="why-list">
+            {match.agreements.map((c) => (
+              <li key={c.axisId}>
+                <strong>{c.axisName}</strong>
+                <span className="small muted">
+                  You: {formatPole(c.userScore, c.left, c.right)} &middot;{' '}
+                  {match.name}: {formatPole(c.figureScore, c.left, c.right)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <div className="fact-label">2 Sharpest Disagreements</div>
+          <ul className="why-list">
+            {match.disagreements.map((c) => (
+              <li key={c.axisId}>
+                <strong>{c.axisName}</strong>
+                <span className="small muted">
+                  You: {formatPole(c.userScore, c.left, c.right)} &middot;{' '}
+                  {match.name}: {formatPole(c.figureScore, c.left, c.right)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 export function ResultPage({
@@ -18,82 +85,147 @@ export function ResultPage({
   const [showBreakdown, setShowBreakdown] = useState(false);
   const [showCardPreview, setShowCardPreview] = useState(false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [downloading, setDownloading] = useState(false);
-  const [downloadError, setDownloadError] = useState<string | null>(null);
+  const [sharing, setSharing] = useState(false);
+  const [shareNote, setShareNote] = useState<string | null>(null);
+
+  const siteHost = window.location.host || 'polcompassind.vercel.app';
+  const siteUrl = window.location.origin || `https://${siteHost}`;
 
   useEffect(() => {
     if (!showCardPreview) return;
     let active = true;
     let objectUrl: string | null = null;
 
-    const siteUrl = window.location.host || 'polcompassind.vercel.app';
-    generateShareCardBlob(result, siteUrl)
+    generateShareCardBlob(result, siteHost)
       .then((blob) => {
         if (!active) return;
         objectUrl = URL.createObjectURL(blob);
         setPreviewUrl(objectUrl);
       })
       .catch(() => {
-        if (active) setDownloadError('Could not render card preview.');
+        if (active) setShareNote('Could not render card preview.');
       });
 
     return () => {
       active = false;
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [showCardPreview, result]);
+  }, [showCardPreview, result, siteHost]);
 
-  const handleDownloadCard = async () => {
-    setDownloading(true);
-    setDownloadError(null);
+  const buildShareText = () => {
+    if (result.isMixed) {
+      return `My political profile came back Mixed across 12 axes. See where you stand:`;
+    }
+    const hist = result.nearestHistorical?.name ?? 'Mixed';
+    const cont = result.nearestContemporary?.name ?? 'Mixed';
+    const topTradition = result.ideologyMix[0];
+    return `Nearest historical: ${hist} | Nearest contemporary: ${cont} | Top tradition: ${topTradition.name} (${Math.round(topTradition.percentage)}%).`;
+  };
+
+  const triggerDownload = (blob: Blob) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'which-political-figure.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadOnly = async () => {
+    setSharing(true);
+    setShareNote(null);
     try {
-      const siteUrl = window.location.host || 'polcompassind.vercel.app';
-      const blob = await generateShareCardBlob(result, siteUrl);
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'which-political-figure.png';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      const blob = await generateShareCardBlob(result, siteHost);
+      triggerDownload(blob);
     } catch {
-      setDownloadError('Could not generate the PNG share card in this browser.');
+      setShareNote('Could not generate the PNG share card in this browser.');
     } finally {
-      setDownloading(false);
+      setSharing(false);
+    }
+  };
+
+  const handleShareOnX = async () => {
+    setSharing(true);
+    setShareNote(null);
+    try {
+      const blob = await generateShareCardBlob(result, siteHost);
+      const file = new File([blob], 'which-political-figure.png', {
+        type: 'image/png',
+      });
+      const text = buildShareText();
+
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof navigator.canShare === 'function' &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share({
+          title: 'Which Political Figure Are You?',
+          text,
+          url: siteUrl,
+          files: [file],
+        });
+        setShareNote('Shared via your device share sheet.');
+      } else {
+        triggerDownload(blob);
+        const intentUrl = new URL('https://twitter.com/intent/tweet');
+        intentUrl.searchParams.set('text', text);
+        intentUrl.searchParams.set('url', siteUrl);
+        window.open(intentUrl.toString(), '_blank', 'noopener,noreferrer');
+        setShareNote(
+          'Your 1080 × 1350 PNG has been downloaded. Please attach the downloaded image to the X post.'
+        );
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name !== 'AbortError') {
+        setShareNote('Could not complete sharing. Try downloading the PNG.');
+      }
+    } finally {
+      setSharing(false);
     }
   };
 
   return (
     <section aria-labelledby="result-heading">
-      <div className="kicker">Nearest Thinker</div>
-      {result.isMixed || !result.nearestThinker ? (
+      {result.isMixed ? (
         <>
+          <div className="kicker">Position Profile</div>
           <h1 id="result-heading" className="result-thinker">
             Mixed
           </h1>
           <p className="muted">
-            Most of your axis scores sit near the centre, so no single thinker
-            stands out as a close match.
+            Most of your axis scores sit near the centre (or fewer than 8 axes
+            were answered), so no single historical or contemporary figure is a
+            close match.
           </p>
         </>
       ) : (
         <>
-          <h1 id="result-heading" className="result-thinker">
-            {result.nearestThinker.name}
+          <div className="kicker">Your Closest Matches</div>
+          <h1 id="result-heading" style={{ marginBottom: '1.25rem' }}>
+            {result.nearestHistorical?.name ?? 'Mixed'} &amp;{' '}
+            {result.nearestContemporary?.name ?? 'Mixed'}
           </h1>
-          <p className="muted">
-            Average gap of {result.nearestThinker.avgGap.toFixed(2)} across{' '}
-            {result.nearestThinker.comparedAxes} coded axes.{' '}
-            <button
-              type="button"
-              className="btn-ghost"
-              style={{ padding: 0, color: 'var(--action)' }}
-              onClick={() => onOpenThinker(result.nearestThinker!.id)}
-            >
-              Read profile →
-            </button>
-          </p>
+
+          <div className="dual-matches">
+            {result.nearestHistorical && (
+              <WhyThisMatch
+                label="Nearest Historical"
+                match={result.nearestHistorical}
+                onOpenThinker={onOpenThinker}
+              />
+            )}
+            {result.nearestContemporary && (
+              <WhyThisMatch
+                label="Nearest Contemporary"
+                match={result.nearestContemporary}
+                onOpenThinker={onOpenThinker}
+              />
+            )}
+          </div>
         </>
       )}
 
@@ -101,10 +233,18 @@ export function ResultPage({
         <button
           type="button"
           className="btn-primary"
-          onClick={handleDownloadCard}
-          disabled={downloading}
+          onClick={handleShareOnX}
+          disabled={sharing}
         >
-          {downloading ? 'Preparing PNG…' : 'Download share card (1080 × 1350)'}
+          {sharing ? 'Preparing…' : 'Share on X'}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleDownloadOnly}
+          disabled={sharing}
+        >
+          Download PNG
         </button>
         <button
           type="button"
@@ -112,16 +252,16 @@ export function ResultPage({
           onClick={() => setShowCardPreview((v) => !v)}
           aria-expanded={showCardPreview}
         >
-          {showCardPreview ? 'Hide card preview' : 'Preview card'}
+          {showCardPreview ? 'Hide preview' : 'Preview card'}
         </button>
         <button type="button" className="btn-secondary" onClick={onRetake}>
           Retake test
         </button>
       </div>
 
-      {downloadError && (
-        <p className="small muted" style={{ marginTop: '0.5rem' }}>
-          {downloadError}
+      {shareNote && (
+        <p className="small share-note" role="status">
+          {shareNote}
         </p>
       )}
 
@@ -156,7 +296,7 @@ export function ResultPage({
                   style={{
                     padding: 0,
                     color: 'var(--ink)',
-                    fontWeight: 500,
+                    fontWeight: 600,
                     textDecoration: 'underline',
                     textDecorationColor: 'var(--rule)',
                     textUnderlineOffset: '3px',
@@ -190,46 +330,19 @@ export function ResultPage({
           onClick={() => setShowBreakdown((v) => !v)}
           aria-expanded={showBreakdown}
         >
-          {showBreakdown ? 'Hide 9-axis breakdown' : 'Show 9-axis breakdown'}
+          {showBreakdown ? 'Hide 12-axis breakdown' : 'Show 12-axis breakdown'}
         </button>
 
         {showBreakdown && (
           <div style={{ marginTop: '1.5rem' }}>
-            {result.thinkerDistances.length > 0 && (
-              <div style={{ marginBottom: '2rem' }}>
-                <h3>Closest thinkers</h3>
-                <ul className="runner-up-list">
-                  {result.thinkerDistances.slice(0, 4).map((t) => (
-                    <li key={t.id} className="runner-up-item">
-                      <button
-                        type="button"
-                        className="btn-ghost"
-                        style={{ padding: 0, color: 'var(--ink)', fontWeight: 500 }}
-                        onClick={() => onOpenThinker(t.id)}
-                      >
-                        {t.name}
-                      </button>
-                      <span className="muted small">
-                        Avg gap {t.avgGap.toFixed(2)} ({t.comparedAxes} axes)
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <h3>Your 9 axes</h3>
+            <h3>Your 12 axes</h3>
             {AXES.map((axis) => {
               const score = result.axisScores[axis.id];
               const pct = score !== null ? ((score + 1) / 2) * 100 : 50;
               const leaning =
                 score === null
                   ? 'Skipped'
-                  : Math.abs(score) < 0.15
-                    ? 'Balanced (0)'
-                    : score < 0
-                      ? `${axis.left} (${score.toFixed(2)})`
-                      : `${axis.right} (+${score.toFixed(2)})`;
+                  : formatPole(score, axis.left, axis.right);
 
               return (
                 <div key={axis.id} className="axis-row">

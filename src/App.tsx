@@ -2,17 +2,24 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   AnswerValue,
   computeResults,
+  getStatementsForMode,
   IDEOLOGIES,
-  STATEMENTS,
+  shuffleStatements,
+  Statement,
+  TestMode,
   THINKERS,
 } from './lib/scoring';
 import {
   clearTestProgress,
   loadAnswers,
   loadCurrentIndex,
+  loadStatementOrder,
+  loadTestMode,
   loadTheme,
   saveAnswers,
   saveCurrentIndex,
+  saveStatementOrder,
+  saveTestMode,
   saveTheme,
   ThemeMode,
 } from './lib/storage';
@@ -24,13 +31,29 @@ import { TestPage } from './pages/TestPage';
 
 type Route = 'home' | 'test' | 'result' | 'thinkers' | 'ideologies' | 'method';
 
+function resolveOrderedStatements(mode: TestMode, savedOrder: string[]): Statement[] {
+  const pool = getStatementsForMode(mode);
+  if (savedOrder.length === pool.length) {
+    const map = new Map(pool.map((s) => [s.id, s]));
+    const ordered = savedOrder
+      .map((id) => map.get(id))
+      .filter((s): s is Statement => Boolean(s));
+    if (ordered.length === pool.length) return ordered;
+  }
+  return shuffleStatements(pool);
+}
+
 export function App() {
   const [route, setRoute] = useState<Route>('home');
+  const [mode, setMode] = useState<TestMode>(() => loadTestMode());
   const [answers, setAnswers] = useState<Record<string, AnswerValue>>(() =>
     loadAnswers()
   );
+  const [orderedStatements, setOrderedStatements] = useState<Statement[]>(() =>
+    resolveOrderedStatements(loadTestMode(), loadStatementOrder())
+  );
   const [currentIndex, setCurrentIndex] = useState<number>(() =>
-    Math.min(loadCurrentIndex(), STATEMENTS.length - 1)
+    Math.min(loadCurrentIndex(), Math.max(0, getStatementsForMode(loadTestMode()).length - 1))
   );
   const [selectedThinkerId, setSelectedThinkerId] = useState<string | null>(
     null
@@ -45,14 +68,37 @@ export function App() {
     saveTheme(theme);
   }, [theme]);
 
-  const answeredCount = useMemo(() => Object.keys(answers).length, [answers]);
-  const isTestComplete = answeredCount >= STATEMENTS.length;
-  const result = useMemo(() => computeResults(answers), [answers]);
+  const answeredCount = useMemo(
+    () => orderedStatements.filter((s) => answers[s.id] !== undefined).length,
+    [orderedStatements, answers]
+  );
+  const isTestComplete =
+    orderedStatements.length > 0 && answeredCount >= orderedStatements.length;
+  const result = useMemo(
+    () => computeResults(answers, mode),
+    [answers, mode]
+  );
 
-  const handleStartFresh = () => {
+  const handleChangeMode = (nextMode: TestMode) => {
+    setMode(nextMode);
+    saveTestMode(nextMode);
+    const shuffled = shuffleStatements(getStatementsForMode(nextMode));
+    setOrderedStatements(shuffled);
+    saveStatementOrder(shuffled.map((s) => s.id));
+    setCurrentIndex(0);
+    saveCurrentIndex(0);
+  };
+
+  const handleStartFresh = (targetMode: TestMode = mode) => {
     clearTestProgress();
+    setMode(targetMode);
+    saveTestMode(targetMode);
+    const shuffled = shuffleStatements(getStatementsForMode(targetMode));
+    setOrderedStatements(shuffled);
+    saveStatementOrder(shuffled.map((s) => s.id));
     setAnswers({});
     setCurrentIndex(0);
+    saveCurrentIndex(0);
     setRoute('test');
   };
 
@@ -65,12 +111,12 @@ export function App() {
   };
 
   const advanceOrFinish = (nextAnswers: Record<string, AnswerValue>) => {
-    if (currentIndex + 1 < STATEMENTS.length) {
+    if (currentIndex + 1 < orderedStatements.length) {
       const nextIdx = currentIndex + 1;
       setCurrentIndex(nextIdx);
       saveCurrentIndex(nextIdx);
     } else {
-      saveCurrentIndex(STATEMENTS.length - 1);
+      saveCurrentIndex(Math.max(0, orderedStatements.length - 1));
       setRoute('result');
     }
     saveAnswers(nextAnswers);
@@ -142,7 +188,7 @@ export function App() {
                 setRoute('thinkers');
               }}
             >
-              Thinkers
+              Figures
             </button>
             <button
               type="button"
@@ -179,9 +225,11 @@ export function App() {
       <main className={route === 'home' ? undefined : 'reading-col'}>
         {route === 'home' && (
           <HomePage
+            mode={mode}
+            onChangeMode={handleChangeMode}
             hasSavedProgress={answeredCount > 0}
             answeredCount={answeredCount}
-            totalCount={STATEMENTS.length}
+            totalCount={orderedStatements.length}
             onStart={handleStartFresh}
             onResume={handleResume}
             onViewResult={() => setRoute('result')}
@@ -190,6 +238,7 @@ export function App() {
 
         {route === 'test' && (
           <TestPage
+            statements={orderedStatements}
             currentIndex={currentIndex}
             answers={answers}
             onAnswer={handleAnswer}
@@ -201,7 +250,7 @@ export function App() {
         {route === 'result' && (
           <ResultPage
             result={result}
-            onRetake={handleStartFresh}
+            onRetake={() => handleStartFresh(mode)}
             onOpenThinker={handleOpenThinker}
             onOpenIdeology={handleOpenIdeology}
           />
@@ -209,11 +258,12 @@ export function App() {
 
         {route === 'thinkers' && (
           <ProfileIndexPage
-            title="Thinkers"
-            intro="Eight figures in modern Indian political thought, coded across nine axes from primary texts."
+            title="Figures"
+            intro="Thirty historical thinkers and contemporary Indian political figures, coded across twelve axes from primary sources."
             entries={THINKERS}
             selectedId={selectedThinkerId}
             onSelect={setSelectedThinkerId}
+            grouped
           />
         )}
 

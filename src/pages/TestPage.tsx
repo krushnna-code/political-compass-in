@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
-import { AnswerValue, STATEMENTS } from '../lib/scoring';
+import { AnswerValue, Statement } from '../lib/scoring';
 
 interface TestPageProps {
+  statements: Statement[];
   currentIndex: number;
   answers: Record<string, AnswerValue>;
   onAnswer: (statementId: string, value: AnswerValue) => void;
@@ -10,15 +11,16 @@ interface TestPageProps {
 }
 
 export function TestPage({
+  statements,
   currentIndex,
   answers,
   onAnswer,
   onBack,
   onSkip,
 }: TestPageProps) {
-  const statement = STATEMENTS[currentIndex];
-  const total = STATEMENTS.length;
-  const progressPct = ((currentIndex + 1) / total) * 100;
+  const statement = statements[currentIndex];
+  const total = statements.length;
+  const progressPct = total > 0 ? ((currentIndex + 1) / total) * 100 : 0;
   const currentAnswer = statement ? answers[statement.id] : undefined;
 
   useEffect(() => {
@@ -112,14 +114,14 @@ export function TestPage({
           onClick={onBack}
           disabled={currentIndex === 0}
         >
-          ← Back
+          &larr; Back
         </button>
         <button
           type="button"
           className="btn-ghost"
           onClick={() => onSkip(statement.id)}
         >
-          Skip →
+          Skip &rarr;
         </button>
       </div>
     </section>

@@ -7,65 +7,64 @@ export function MethodPage() {
     <section aria-labelledby="method-title">
       <h1 id="method-title">Method</h1>
       <p className="lead">
-        How Which Political Figure Are You? scores your answers, compares them against
-        historical thinkers and traditions, and handles uncertainty.
+        How Which Political Figure Are You? scores your answers across 12
+        axes, matches historical and contemporary figures, and protects your
+        privacy.
       </p>
 
       <div className="rule-top">
-        <h2>1. Statements and Axes</h2>
+        <h2>1. Quick &amp; Deep Modes (12 Axes)</h2>
         <p>
-          The questionnaire contains 27 plain-English statements across 9
-          political axes, with 3 statements per axis. Each axis runs from{' '}
-          <code>-1</code> (first pole) to <code>+1</code> (second pole), and
-          every axis includes statements worded toward both poles.
+          You can choose <strong>Quick</strong> (24 statements, 2 per axis) or{' '}
+          <strong>Deep</strong> (48 statements, 4 per axis). Every axis runs
+          from <code>-1</code> to <code>+1</code> and includes an equal number
+          of statements worded toward each pole, presented in shuffled order.
         </p>
         <p>
           <strong>Agree</strong> and <strong>Disagree</strong> score{' '}
           <code>+1</code> or <code>-1</code> depending on statement direction.{' '}
           <strong>It depends</strong> scores <code>0</code>.{' '}
-          <strong>Skip</strong> is excluded from the axis average. Each axis
-          score is the arithmetic mean of the statements you answered on that
-          axis.
+          <strong>Skip</strong> is excluded from the axis average.
         </p>
       </div>
 
       <div className="rule-top">
-        <h2>2. Nearest Thinker</h2>
+        <h2>2. Historical &amp; Contemporary Matches</h2>
         <p>
-          Each thinker is coded only on axes where their writings express a
-          clear position; axes without a clear position are left as{' '}
-          <code>null</code>. A thinker must have at least{' '}
-          {minThinkerCodedAxes} coded axes to be eligible. Your nearest thinker is
-          the one with the smallest average absolute gap across the axes where
-          both you and the thinker have scores.
+          Each figure is coded only where a real primary source exists;
+          uncertain axes are left as <code>null</code>. A figure must share at
+          least <strong>{minThinkerCodedAxes} of 12 axes</strong> with your
+          answered axes to qualify. Your result reports both your nearest
+          historical figure and your nearest contemporary figure, along with{' '}
+          <strong>Why this match</strong> (your 3 closest agreements and 2
+          sharpest disagreements).
         </p>
         <p>
-          If most of your axis scores sit close to <code>0</code> (or fewer than{' '}
+          If most of your axis scores sit near <code>0</code> (or fewer than{' '}
           {minThinkerCodedAxes} axes are answered), the result reports{' '}
-          <strong>Mixed</strong> and no nearest thinker.
+          <strong>Mixed</strong>.
         </p>
       </div>
 
       <div className="rule-top">
         <h2>3. Tradition Mix</h2>
         <p>
-          To show a blend across five traditions (Liberal, Socialist,
-          Conservative, Cultural nationalist, and Gandhian), similarity on each
-          axis is computed as <code>(1 - gap / 2)^k</code> with{' '}
+          Similarity across the five traditions (Liberal, Socialist,
+          Conservative, Cultural nationalist, and Gandhian) is computed on each
+          axis as <code>(1 - gap / 2)^k</code> with{' '}
           <code>k = {similarityExponentK}</code>, averaged across compared axes,
-          and normalised to 100%. This measures how closely your answers
-          resemble each tradition&mdash;it is not a party label or endorsement.
+          and normalised to 100%.
         </p>
       </div>
 
       <div className="rule-top">
         <h2>4. Sources, Privacy, and Limitations</h2>
         <p>
-          Thinker and ideology codings are stored in an editable JSON file with
-          source text titles, years, and short justifications. Entries marked{' '}
-          <code>unverified</code> are awaiting final editorial verification.
-          Summarising complex thinkers onto 9 numerical axes inevitably
-          simplifies historical context and evolution over time.
+          Historical figures are coded from primary books, speeches, and
+          debates; living figures are coded from their own speeches, writings,
+          interviews, or official actions. Entries marked{' '}
+          <code>unverified</code> are provisional until their direct links and
+          dates are reviewed.
         </p>
         <p>
           <strong>Privacy:</strong> There are no accounts, analytics, or

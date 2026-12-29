@@ -1,13 +1,19 @@
+import { TestMode } from '../lib/scoring';
+
 interface HomePageProps {
+  mode: TestMode;
+  onChangeMode: (mode: TestMode) => void;
   hasSavedProgress: boolean;
   answeredCount: number;
   totalCount: number;
-  onStart: () => void;
+  onStart: (mode: TestMode) => void;
   onResume: () => void;
   onViewResult: () => void;
 }
 
 export function HomePage({
+  mode,
+  onChangeMode,
   hasSavedProgress,
   answeredCount,
   totalCount,
@@ -15,20 +21,39 @@ export function HomePage({
   onResume,
   onViewResult,
 }: HomePageProps) {
-  const isComplete = answeredCount >= totalCount;
+  const isComplete = answeredCount >= totalCount && totalCount > 0;
 
   return (
     <section aria-labelledby="home-title">
       <div className="hero-grid">
         <div>
-          <div className="kicker">27 Statements &bull; 9 Axes</div>
+          <div className="kicker">12 Axes &bull; 30 Figures</div>
           <h1 id="home-title" className="hero-title">
             Which Political Figure Are You?
           </h1>
           <p className="lead">
-            Answer twenty-seven plain-English statements to see how closely your
-            positions resemble major Indian thinkers and political traditions.
+            Answer plain-English statements to find your closest historical
+            thinker, contemporary Indian figure, and political tradition mix.
           </p>
+
+          <div className="mode-selector" role="group" aria-label="Test length">
+            <button
+              type="button"
+              className={`mode-btn ${mode === 'quick' ? 'active' : ''}`}
+              onClick={() => onChangeMode('quick')}
+            >
+              <strong>Quick &middot; 24</strong>
+              <span className="small">2 per axis (~3 min)</span>
+            </button>
+            <button
+              type="button"
+              className={`mode-btn ${mode === 'deep' ? 'active' : ''}`}
+              onClick={() => onChangeMode('deep')}
+            >
+              <strong>Deep &middot; 48</strong>
+              <span className="small">4 per axis (~6 min)</span>
+            </button>
+          </div>
 
           <div className="actions-row">
             {isComplete ? (
@@ -43,9 +68,9 @@ export function HomePage({
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={onStart}
+                  onClick={() => onStart(mode)}
                 >
-                  Start over
+                  Start {mode} test over
                 </button>
               </>
             ) : hasSavedProgress && answeredCount > 0 ? (
@@ -55,26 +80,29 @@ export function HomePage({
                   className="btn-primary"
                   onClick={onResume}
                 >
-                  Resume test ({answeredCount}/{totalCount}) &rarr;
+                  Resume ({answeredCount}/{totalCount}) &rarr;
                 </button>
                 <button
                   type="button"
                   className="btn-secondary"
-                  onClick={onStart}
+                  onClick={() => onStart(mode)}
                 >
-                  Start over
+                  Start {mode} test
                 </button>
               </>
             ) : (
-              <button type="button" className="btn-primary" onClick={onStart}>
-                Take the test &rarr;
+              <button
+                type="button"
+                className="btn-primary"
+                onClick={() => onStart(mode)}
+              >
+                Take the {mode} test ({mode === 'quick' ? '24' : '48'}) &rarr;
               </button>
             )}
           </div>
 
           <p className="muted small" style={{ marginTop: '1.125rem' }}>
-            Takes a few minutes. No login or tracking &mdash; answers stay on
-            your device.
+            No login or tracking &mdash; answers stay on your device.
           </p>
         </div>
 
@@ -85,15 +113,7 @@ export function HomePage({
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
           >
-            {/* Hard offset shadow */}
-            <rect
-              x="28"
-              y="28"
-              width="228"
-              height="228"
-              fill="var(--ink)"
-            />
-            {/* Main card */}
+            <rect x="28" y="28" width="228" height="228" fill="var(--ink)" />
             <rect
               x="18"
               y="18"
@@ -103,7 +123,6 @@ export function HomePage({
               stroke="var(--ink)"
               strokeWidth="4"
             />
-            {/* Top header bar */}
             <rect
               x="18"
               y="18"
@@ -121,7 +140,6 @@ export function HomePage({
               stroke="#141518"
               strokeWidth="4"
             />
-            {/* Compass / 9-axis emblem */}
             <circle
               cx="132"
               cy="148"
@@ -146,7 +164,6 @@ export function HomePage({
               stroke="var(--ink)"
               strokeWidth="3"
             />
-            {/* Compass needle */}
             <polygon
               points="132,96 150,148 132,138 114,148"
               fill="var(--action)"
@@ -176,17 +193,16 @@ export function HomePage({
       <div className="editorial-facts" aria-label="Overview">
         <div>
           <div className="fact-label">Axes</div>
-          <div className="fact-value">9 dimensions</div>
+          <div className="fact-value">12 dimensions</div>
           <div className="small muted">
-            From nationhood and caste to liberty, state power, and method.
+            Includes minority rights, language policy, and ecological limits.
           </div>
         </div>
         <div>
-          <div className="fact-label">Thinkers</div>
-          <div className="fact-value">8 figures</div>
+          <div className="fact-label">Figures</div>
+          <div className="fact-value">30 profiles</div>
           <div className="small muted">
-            Ambedkar, Gandhi, Tagore, Bhagat Singh, Patel, Savarkar, Lohia,
-            Periyar.
+            19 historical thinkers and 11 contemporary Indian political figures.
           </div>
         </div>
         <div>

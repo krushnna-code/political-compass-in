@@ -6,6 +6,7 @@ interface ProfileIndexPageProps {
   entries: ProfileEntry[];
   selectedId: string | null;
   onSelect: (id: string | null) => void;
+  grouped?: boolean;
 }
 
 export function ProfileIndexPage({
@@ -14,6 +15,7 @@ export function ProfileIndexPage({
   entries,
   selectedId,
   onSelect,
+  grouped = false,
 }: ProfileIndexPageProps) {
   const selected = entries.find((e) => e.id === selectedId) ?? null;
 
@@ -32,15 +34,20 @@ export function ProfileIndexPage({
           onClick={() => onSelect(null)}
           style={{ marginBottom: '1rem' }}
         >
-          ← All {title.toLowerCase()}
+          &larr; All {title.toLowerCase()}
         </button>
 
+        {selected.category && (
+          <div className="kicker" style={{ display: 'inline-block', marginBottom: '0.75rem' }}>
+            {selected.category}
+          </div>
+        )}
         <h1 id="profile-title">{selected.name}</h1>
         <p className="lead">{selected.summary}</p>
         <p className="small muted">
           Coded on {codedCount} of {AXES.length} axes. Entries marked{' '}
           <code>unverified</code> are provisional editorial codings awaiting
-          primary-source verification.
+          primary-link verification.
         </p>
 
         <div className="rule-top">
@@ -75,7 +82,11 @@ export function ProfileIndexPage({
                       <span className="muted">Not coded (null)</span>
                     )}
                   </strong>
-                  <span className="status-tag">{coding.status}</span>
+                  <span
+                    className={`status-tag ${coding.status === 'verified' ? 'verified' : ''}`}
+                  >
+                    {coding.status}
+                  </span>
                 </div>
 
                 {score !== null && (
@@ -88,10 +99,23 @@ export function ProfileIndexPage({
                 <p style={{ margin: '0.375rem 0 0.25rem' }}>
                   {coding.justification}
                 </p>
-                {(coding.source_text || coding.year) && (
+                {(coding.source_text || coding.year || coding.source_url) && (
                   <p className="small muted" style={{ margin: 0 }}>
                     Source: {coding.source_text ?? 'General corpus'}
                     {coding.year ? ` (${coding.year})` : ''}
+                    {coding.source_url && (
+                      <>
+                        {' '}
+                        &middot;{' '}
+                        <a
+                          href={coding.source_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Link
+                        </a>
+                      </>
+                    )}
                   </p>
                 )}
               </div>
@@ -102,46 +126,77 @@ export function ProfileIndexPage({
     );
   }
 
+  const renderList = (items: ProfileEntry[]) => (
+    <ul className="index-list">
+      {items.map((entry) => {
+        const codedCount = AXES.filter(
+          (a) =>
+            entry.axes[a.id]?.score !== null &&
+            entry.axes[a.id]?.score !== undefined
+        ).length;
+        const verifiedCount = AXES.filter(
+          (a) => entry.axes[a.id]?.status === 'verified'
+        ).length;
+
+        return (
+          <li key={entry.id} className="index-item">
+            <button
+              type="button"
+              className="index-btn"
+              onClick={() => onSelect(entry.id)}
+            >
+              <div>
+                <div className="index-title">{entry.name}</div>
+                <div className="small muted" style={{ marginTop: '0.25rem' }}>
+                  {entry.summary}
+                </div>
+                <div className="small muted" style={{ marginTop: '0.35rem' }}>
+                  {codedCount}/{AXES.length} axes coded &middot;{' '}
+                  {verifiedCount > 0
+                    ? `${verifiedCount} verified`
+                    : 'unverified'}
+                </div>
+              </div>
+              <span
+                className="small"
+                style={{ color: 'var(--action)', whiteSpace: 'nowrap' }}
+              >
+                Read &rarr;
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ul>
+  );
+
+  if (grouped) {
+    const historical = entries.filter((e) => e.category === 'historical');
+    const contemporary = entries.filter((e) => e.category === 'contemporary');
+
+    return (
+      <section aria-labelledby="index-title">
+        <h1 id="index-title">{title}</h1>
+        <p className="lead">{intro}</p>
+
+        <div className="rule-top">
+          <h2>Historical Figures ({historical.length})</h2>
+          {renderList(historical)}
+        </div>
+
+        <div className="rule-top">
+          <h2>Contemporary Figures ({contemporary.length})</h2>
+          {renderList(contemporary)}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="index-title">
       <h1 id="index-title">{title}</h1>
       <p className="lead">{intro}</p>
-
-      <ul className="index-list">
-        {entries.map((entry) => {
-          const codedCount = AXES.filter(
-            (a) =>
-              entry.axes[a.id]?.score !== null &&
-              entry.axes[a.id]?.score !== undefined
-          ).length;
-
-          return (
-            <li key={entry.id} className="index-item">
-              <button
-                type="button"
-                className="index-btn"
-                onClick={() => onSelect(entry.id)}
-              >
-                <div>
-                  <div className="index-title">{entry.name}</div>
-                  <div className="small muted" style={{ marginTop: '0.25rem' }}>
-                    {entry.summary}
-                  </div>
-                  <div className="small muted" style={{ marginTop: '0.35rem' }}>
-                    {codedCount}/9 axes coded
-                  </div>
-                </div>
-                <span
-                  className="small"
-                  style={{ color: 'var(--action)', whiteSpace: 'nowrap' }}
-                >
-                  Read →
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {renderList(entries)}
     </section>
   );
 }
