@@ -1,7 +1,9 @@
-import { AnswerValue } from './scoring';
+import { AnswerValue, TestMode } from './scoring';
 
-const ANSWERS_KEY = 'pnp_answers_v1';
-const INDEX_KEY = 'pnp_current_index_v1';
+const ANSWERS_KEY = 'pnp_answers_v2';
+const INDEX_KEY = 'pnp_current_index_v2';
+const MODE_KEY = 'pnp_mode_v2';
+const ORDER_KEY = 'pnp_order_v2';
 const THEME_KEY = 'pnp_theme_v1';
 
 export type ThemeMode = 'light' | 'dark';
@@ -20,7 +22,7 @@ export function saveAnswers(answers: Record<string, AnswerValue>): void {
   try {
     localStorage.setItem(ANSWERS_KEY, JSON.stringify(answers));
   } catch {
-    // Ignore storage quota errors
+    // Ignore
   }
 }
 
@@ -39,7 +41,42 @@ export function saveCurrentIndex(index: number): void {
   try {
     localStorage.setItem(INDEX_KEY, String(index));
   } catch {
-    // Ignore storage quota errors
+    // Ignore
+  }
+}
+
+export function loadTestMode(): TestMode {
+  try {
+    const raw = localStorage.getItem(MODE_KEY);
+    return raw === 'quick' || raw === 'deep' ? raw : 'quick';
+  } catch {
+    return 'quick';
+  }
+}
+
+export function saveTestMode(mode: TestMode): void {
+  try {
+    localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    // Ignore
+  }
+}
+
+export function loadStatementOrder(): string[] {
+  try {
+    const raw = localStorage.getItem(ORDER_KEY);
+    if (!raw) return [];
+    return JSON.parse(raw) as string[];
+  } catch {
+    return [];
+  }
+}
+
+export function saveStatementOrder(order: string[]): void {
+  try {
+    localStorage.setItem(ORDER_KEY, JSON.stringify(order));
+  } catch {
+    // Ignore
   }
 }
 
@@ -47,8 +84,9 @@ export function clearTestProgress(): void {
   try {
     localStorage.removeItem(ANSWERS_KEY);
     localStorage.removeItem(INDEX_KEY);
+    localStorage.removeItem(ORDER_KEY);
   } catch {
-    // Ignore storage errors
+    // Ignore
   }
 }
 

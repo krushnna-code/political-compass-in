@@ -3,80 +3,112 @@ import {
   AnswerValue,
   AXES,
   computeResults,
+  QUICK_STATEMENTS,
   STATEMENTS,
   THINKERS,
 } from './scoring';
 
-function makeUniformAnswers(value: AnswerValue): Record<string, AnswerValue> {
+function makeUniformAnswers(
+  value: AnswerValue,
+  list = STATEMENTS
+): Record<string, AnswerValue> {
   const answers: Record<string, AnswerValue> = {};
-  for (const s of STATEMENTS) {
+  for (const s of list) {
     answers[s.id] = value;
   }
   return answers;
 }
 
-describe('Position, Not Person scoring engine', () => {
-  it('has 27 statements, 3 per axis, with at least one -1 and one +1 direction per axis', () => {
-    expect(STATEMENTS).toHaveLength(27);
+function makePoleAlignedAnswers(
+  targetPole: 1 | -1,
+  list = STATEMENTS
+): Record<string, AnswerValue> {
+  const answers: Record<string, AnswerValue> = {};
+  for (const s of list) {
+    answers[s.id] = s.direction === targetPole ? 'agree' : 'disagree';
+  }
+  return answers;
+}
+
+describe('12-axis scoring engine', () => {
+  it('has 48 Deep statements (4 per axis) and 24 Quick statements (2 per axis), balanced on both poles', () => {
+    expect(AXES).toHaveLength(12);
+    expect(STATEMENTS).toHaveLength(48);
+    expect(QUICK_STATEMENTS).toHaveLength(24);
+
     for (const axis of AXES) {
-      const forAxis = STATEMENTS.filter((s) => s.axis === axis.id);
-      expect(forAxis).toHaveLength(3);
-      expect(forAxis.some((s) => s.direction === 1)).toBe(true);
-      expect(forAxis.some((s) => s.direction === -1)).toBe(true);
+      const deepAxis = STATEMENTS.filter((s) => s.axis === axis.id);
+      const quickAxis = QUICK_STATEMENTS.filter((s) => s.axis === axis.id);
+      expect(deepAxis).toHaveLength(4);
+      expect(quickAxis).toHaveLength(2);
+      expect(deepAxis.filter((s) => s.direction === 1)).toHaveLength(2);
+      expect(deepAxis.filter((s) => s.direction === -1)).toHaveLength(2);
+      expect(quickAxis.filter((s) => s.direction === 1)).toHaveLength(1);
+      expect(quickAxis.filter((s) => s.direction === -1)).toHaveLength(1);
     }
   });
 
-  it('every thinker has at least 6 coded axes', () => {
+  it('includes 30 figures (no Umar Khalid), each with at least 8 coded axes', () => {
+    expect(THINKERS).toHaveLength(30);
+    expect(
+      THINKERS.some((t) => t.name.toLowerCase().includes('umar khalid'))
+    ).toBe(false);
+
     for (const thinker of THINKERS) {
       const coded = AXES.filter(
         (a) =>
           thinker.axes[a.id]?.score !== null &&
           thinker.axes[a.id]?.score !== undefined
       );
-      expect(coded.length).toBeGreaterThanOrEqual(6);
+      expect(coded.length).toBeGreaterThanOrEqual(8);
     }
   });
 
-  it('handles all-agree input deterministically', () => {
-    const res = computeResults(makeUniformAnswers('agree'));
-    expect(res.isMixed).toBe(false);
-    expect(res.nearestThinker).not.toBeNull();
-    const totalPct = res.ideologyMix.reduce((s, i) => s + i.percentage, 0);
-    expect(totalPct).toBeCloseTo(100, 5);
-    expect(res.tension.length).toBeGreaterThan(10);
+  it('keeps Patel social_change as null and Bhagat Singh method off Philosophy of the Bomb', () => {
+    const patel = THINKERS.find((t) => t.id === 'patel')!;
+    expect(patel.axes.social_change.score).toBeNull();
+
+    const bhagat = THINKERS.find((t) => t.id === 'bhagat_singh')!;
+    expect(bhagat.axes.method.source_text).not.toContain('Philosophy of the Bomb');
   });
 
-  it('handles all-disagree input as exact opposite of all-agree on every axis', () => {
-    const agreeRes = computeResults(makeUniformAnswers('agree'));
-    const disagreeRes = computeResults(makeUniformAnswers('disagree'));
-
-    expect(disagreeRes.isMixed).toBe(false);
-    expect(disagreeRes.nearestThinker).not.toBeNull();
-
-    for (const axis of AXES) {
-      const a = agreeRes.axisScores[axis.id];
-      const d = disagreeRes.axisScores[axis.id];
-      expect(a).not.toBeNull();
-      expect(d).not.toBeNull();
-      expect(a! + d!).toBeCloseTo(0, 6);
+  it('all-agree, all-disagree, and all-depends cancel symmetrically to 0 and report Mixed', () => {
+    for (const value of ['agree', 'disagree', 'depends'] as const) {
+      const res = computeResults(makeUniformAnswers(value), 'deep');
+      for (const axis of AXES) {
+        expect(res.axisScores[axis.id]).toBe(0);
+      }
+      expect(res.isMixed).toBe(true);
+      expect(res.nearestHistorical).toBeNull();
+      expect(res.nearestContemporary).toBeNull();
     }
-
-    const totalPct = disagreeRes.ideologyMix.reduce(
-      (s, i) => s + i.percentage,
-      0
-    );
-    expect(totalPct).toBeCloseTo(100, 5);
   });
 
-  it('handles all-depends input as 0 on all axes and Mixed with no nearest thinker', () => {
-    const res = computeResults(makeUniformAnswers('depends'));
-    for (const axis of AXES) {
-      expect(res.axisScores[axis.id]).toBe(0);
-    }
-    expect(res.isMixed).toBe(true);
-    expect(res.nearestThinker).toBeNull();
+  it('returns nearest historical and contemporary figures with 3 agreements and 2 disagreements for pole-aligned inputs (Quick & Deep)', () => {
+    for (const mode of ['quick', 'deep'] as const) {
+      const list = mode === 'quick' ? QUICK_STATEMENTS : STATEMENTS;
+      const posRes = computeResults(makePoleAlignedAnswers(1, list), mode);
+      const negRes = computeResults(makePoleAlignedAnswers(-1, list), mode);
 
-    const totalPct = res.ideologyMix.reduce((s, i) => s + i.percentage, 0);
-    expect(totalPct).toBeCloseTo(100, 5);
+      for (const res of [posRes, negRes]) {
+        expect(res.isMixed).toBe(false);
+        expect(res.nearestHistorical).not.toBeNull();
+        expect(res.nearestContemporary).not.toBeNull();
+        expect(res.nearestHistorical!.comparedAxes).toBeGreaterThanOrEqual(8);
+        expect(res.nearestContemporary!.comparedAxes).toBeGreaterThanOrEqual(8);
+        expect(res.nearestHistorical!.agreements).toHaveLength(3);
+        expect(res.nearestHistorical!.disagreements).toHaveLength(2);
+        expect(res.nearestContemporary!.agreements).toHaveLength(3);
+        expect(res.nearestContemporary!.disagreements).toHaveLength(2);
+
+        const totalPct = res.ideologyMix.reduce((s, i) => s + i.percentage, 0);
+        expect(totalPct).toBeCloseTo(100, 5);
+      }
+
+      for (const axis of AXES) {
+        expect(posRes.axisScores[axis.id]).toBe(1);
+        expect(negRes.axisScores[axis.id]).toBe(-1);
+      }
+    }
   });
 });

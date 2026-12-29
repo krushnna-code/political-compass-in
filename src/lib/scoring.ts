@@ -11,14 +11,20 @@ export type AxisId =
   | 'public_life'
   | 'method'
   | 'liberty'
-  | 'social_change';
+  | 'social_change'
+  | 'minority_rights'
+  | 'language'
+  | 'development';
 
 export type AnswerValue = 'agree' | 'disagree' | 'depends' | 'skip';
+export type TestMode = 'quick' | 'deep';
+export type FigureCategory = 'historical' | 'contemporary';
 
 export interface Statement {
   id: string;
   axis: AxisId;
   direction: 1 | -1;
+  quick: boolean;
   text: string;
 }
 
@@ -33,6 +39,7 @@ export interface AxisCoding {
   score: number | null;
   source_text: string | null;
   year: number | null;
+  source_url?: string | null;
   justification: string;
   status: 'unverified' | 'verified';
 }
@@ -40,26 +47,39 @@ export interface AxisCoding {
 export interface ProfileEntry {
   id: string;
   name: string;
+  category?: FigureCategory;
   summary: string;
   axes: Record<AxisId, AxisCoding>;
+}
+
+export interface AxisComparison {
+  axisId: AxisId;
+  axisName: string;
+  left: string;
+  right: string;
+  userScore: number;
+  figureScore: number;
+  gap: number;
+}
+
+export interface FigureMatch {
+  id: string;
+  name: string;
+  category: FigureCategory;
+  avgGap: number;
+  comparedAxes: number;
+  agreements: AxisComparison[];
+  disagreements: AxisComparison[];
 }
 
 export interface ScoringResult {
   axisScores: Record<AxisId, number | null>;
   answeredCounts: Record<AxisId, number>;
   isMixed: boolean;
-  nearestThinker: {
-    id: string;
-    name: string;
-    avgGap: number;
-    comparedAxes: number;
-  } | null;
-  thinkerDistances: Array<{
-    id: string;
-    name: string;
-    avgGap: number;
-    comparedAxes: number;
-  }>;
+  nearestHistorical: FigureMatch | null;
+  nearestContemporary: FigureMatch | null;
+  historicalDistances: FigureMatch[];
+  contemporaryDistances: FigureMatch[];
   ideologyMix: Array<{
     id: string;
     name: string;
@@ -71,6 +91,7 @@ export interface ScoringResult {
 
 export const AXES = scoringData.axes as AxisMeta[];
 export const STATEMENTS = statementsData as Statement[];
+export const QUICK_STATEMENTS = STATEMENTS.filter((s) => s.quick);
 export const THINKERS = scoringData.thinkers as ProfileEntry[];
 export const IDEOLOGIES = scoringData.ideologies as ProfileEntry[];
 
@@ -86,23 +107,35 @@ const TENSIONS = tensionsData as TensionRule[];
 const FALLBACK_TENSION =
   'Your positions balance competing traditions without committing fully to any single orthodoxy.';
 
-/**
- * Compute user's 9-axis scores, nearest thinker, ideology mix, and tension.
- */
-export function computeResults(answers: Record<string, AnswerValue>): ScoringResult {
-  const axisTotals: Record<AxisId, { sum: number; count: number }> = {
-    nationhood: { sum: 0, count: 0 },
-    loyalty: { sum: 0, count: 0 },
-    state: { sum: 0, count: 0 },
-    economy: { sum: 0, count: 0 },
-    caste: { sum: 0, count: 0 },
-    public_life: { sum: 0, count: 0 },
-    method: { sum: 0, count: 0 },
-    liberty: { sum: 0, count: 0 },
-    social_change: { sum: 0, count: 0 },
-  };
+export function getStatementsForMode(mode: TestMode): Statement[] {
+  return mode === 'quick' ? QUICK_STATEMENTS : STATEMENTS;
+}
 
-  for (const stmt of STATEMENTS) {
+export function shuffleStatements(list: Statement[]): Statement[] {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/**
+ * Compute user's 12-axis scores, nearest historical & contemporary figures,
+ * "Why this match" (3 agreements, 2 disagreements), ideology mix, and tension.
+ */
+export function computeResults(
+  answers: Record<string, AnswerValue>,
+  mode: TestMode = 'deep'
+): ScoringResult {
+  const activeStatements = getStatementsForMode(mode);
+
+  const axisTotals = {} as Record<AxisId, { sum: number; count: number }>;
+  for (const axis of AXES) {
+    axisTotals[axis.id] = { sum: 0, count: 0 };
+  }
+
+  for (const stmt of activeStatements) {
     const ans = answers[stmt.id];
     if (!ans || ans === 'skip') continue;
 
@@ -124,12 +157,13 @@ export function computeResults(answers: Record<string, AnswerValue>): ScoringRes
     axisScores[axis.id] = count > 0 ? sum / count : null;
   }
 
-  // Determine "Mixed" when most axes are near 0 (or too few answered)
+  // Determine "Mixed" when most axes are near 0 (or fewer than 8 answered)
   const validScores = AXES.map((a) => axisScores[a.id]).filter(
     (s): s is number => s !== null
   );
   const { maxAbsMean, minNearZeroAxes, nearZeroBand } =
     scoringData.config.mixedThreshold;
+  const minCommon = scoringData.config.minThinkerCodedAxes;
 
   const absMean =
     validScores.length > 0
@@ -140,35 +174,72 @@ export function computeResults(answers: Record<string, AnswerValue>): ScoringRes
   ).length;
 
   const isMixed =
-    validScores.length < scoringData.config.minThinkerCodedAxes ||
+    validScores.length < minCommon ||
     (absMean <= maxAbsMean && nearZeroCount >= minNearZeroAxes);
 
-  // Nearest thinker: smallest average absolute gap on axes where thinker is coded (>= 6)
-  const thinkerDistances = THINKERS.map((thinker) => {
-    let gapSum = 0;
-    let compared = 0;
+  // Build FigureMatch list requiring >= 8 axes in common
+  const allMatches: FigureMatch[] = THINKERS.map((thinker) => {
+    const comparisons: AxisComparison[] = [];
     for (const axis of AXES) {
       const userScore = axisScores[axis.id];
-      const thinkerScore = thinker.axes[axis.id]?.score;
-      if (userScore !== null && thinkerScore !== null && thinkerScore !== undefined) {
-        gapSum += Math.abs(userScore - thinkerScore);
-        compared += 1;
+      const figureScore = thinker.axes[axis.id]?.score;
+      if (
+        userScore !== null &&
+        figureScore !== null &&
+        figureScore !== undefined
+      ) {
+        comparisons.push({
+          axisId: axis.id,
+          axisName: axis.name,
+          left: axis.left,
+          right: axis.right,
+          userScore,
+          figureScore,
+          gap: Math.abs(userScore - figureScore),
+        });
       }
     }
+
+    const comparedAxes = comparisons.length;
+    const avgGap =
+      comparedAxes > 0
+        ? comparisons.reduce((acc, c) => acc + c.gap, 0) / comparedAxes
+        : Infinity;
+
+    const bySmallestGap = [...comparisons].sort((a, b) => a.gap - b.gap);
+    const agreements = bySmallestGap.slice(0, 3);
+    const disagreements = [...comparisons]
+      .sort((a, b) => b.gap - a.gap)
+      .slice(0, 2);
+
     return {
       id: thinker.id,
       name: thinker.name,
-      avgGap: compared > 0 ? gapSum / compared : Infinity,
-      comparedAxes: compared,
+      category: thinker.category ?? 'historical',
+      avgGap,
+      comparedAxes,
+      agreements,
+      disagreements,
     };
   })
-    .filter((t) => t.comparedAxes >= scoringData.config.minThinkerCodedAxes)
+    .filter((m) => m.comparedAxes >= minCommon)
     .sort((a, b) => a.avgGap - b.avgGap);
 
-  const nearestThinker =
-    !isMixed && thinkerDistances.length > 0 ? thinkerDistances[0] : null;
+  const historicalDistances = allMatches.filter(
+    (m) => m.category === 'historical'
+  );
+  const contemporaryDistances = allMatches.filter(
+    (m) => m.category === 'contemporary'
+  );
 
-  // Ideology mix: similarity = (1 - gap / 2) ^ k, normalised to 100%
+  const nearestHistorical =
+    !isMixed && historicalDistances.length > 0 ? historicalDistances[0] : null;
+  const nearestContemporary =
+    !isMixed && contemporaryDistances.length > 0
+      ? contemporaryDistances[0]
+      : null;
+
+  // Ideology mix: similarity = (1 - gap / 2)^k, normalised to 100%
   const k = scoringData.config.similarityExponentK;
   const rawIdeologies = IDEOLOGIES.map((ideology) => {
     let simSum = 0;
@@ -176,7 +247,11 @@ export function computeResults(answers: Record<string, AnswerValue>): ScoringRes
     for (const axis of AXES) {
       const userScore = axisScores[axis.id];
       const idealScore = ideology.axes[axis.id]?.score;
-      if (userScore !== null && idealScore !== null && idealScore !== undefined) {
+      if (
+        userScore !== null &&
+        idealScore !== null &&
+        idealScore !== undefined
+      ) {
         const gap = Math.abs(userScore - idealScore);
         simSum += Math.pow(1 - gap / 2, k);
         compared += 1;
@@ -198,15 +273,16 @@ export function computeResults(answers: Record<string, AnswerValue>): ScoringRes
     }))
     .sort((a, b) => b.percentage - a.percentage);
 
-  // Pick strongest matching hand-written tension pair
   const tension = pickTension(axisScores, isMixed);
 
   return {
     axisScores,
     answeredCounts,
     isMixed,
-    nearestThinker,
-    thinkerDistances,
+    nearestHistorical,
+    nearestContemporary,
+    historicalDistances,
+    contemporaryDistances,
     ideologyMix,
     tension,
   };
