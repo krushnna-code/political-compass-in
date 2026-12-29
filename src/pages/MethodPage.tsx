@@ -21,8 +21,10 @@ export function MethodPage() {
           of statements worded toward each pole, presented in shuffled order.
         </p>
         <p>
-          <strong>Agree</strong> and <strong>Disagree</strong> score{' '}
-          <code>+1</code> or <code>-1</code> depending on statement direction.{' '}
+          <strong>Strongly agree</strong> and <strong>Strongly disagree</strong>{' '}
+          score <code>+1</code> or <code>-1</code>, while <strong>Agree</strong>{' '}
+          and <strong>Disagree</strong> score <code>+0.5</code> or{' '}
+          <code>-0.5</code> depending on statement direction.{' '}
           <strong>It depends</strong> scores <code>0</code>.{' '}
           <strong>Skip</strong> is excluded from the axis average.
         </p>

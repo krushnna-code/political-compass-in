@@ -10,6 +10,14 @@ interface TestPageProps {
   onSkip: (statementId: string) => void;
 }
 
+const OPTIONS: Array<{ value: AnswerValue; label: string; keyHint: string }> = [
+  { value: 'strongly_agree', label: 'Strongly agree', keyHint: '1' },
+  { value: 'agree', label: 'Agree', keyHint: '2' },
+  { value: 'depends', label: 'It depends', keyHint: '3' },
+  { value: 'disagree', label: 'Disagree', keyHint: '4' },
+  { value: 'strongly_disagree', label: 'Strongly disagree', keyHint: '5' },
+];
+
 export function TestPage({
   statements,
   currentIndex,
@@ -33,12 +41,16 @@ export function TestPage({
       ) {
         return;
       }
-      if (e.key === '1' || e.key.toLowerCase() === 'a') {
+      if (e.key === '1') {
+        onAnswer(statement.id, 'strongly_agree');
+      } else if (e.key === '2') {
         onAnswer(statement.id, 'agree');
-      } else if (e.key === '2' || e.key.toLowerCase() === 'i') {
+      } else if (e.key === '3') {
         onAnswer(statement.id, 'depends');
-      } else if (e.key === '3' || e.key.toLowerCase() === 'd') {
+      } else if (e.key === '4') {
         onAnswer(statement.id, 'disagree');
+      } else if (e.key === '5') {
+        onAnswer(statement.id, 'strongly_disagree');
       } else if (e.key.toLowerCase() === 's') {
         onSkip(statement.id);
       } else if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
@@ -71,39 +83,24 @@ export function TestPage({
         <span>
           Statement {currentIndex + 1} of {total}
         </span>
-        <span className="small keyboard-hint-meta">Keys: 1–3, S to skip</span>
+        <span className="small keyboard-hint-meta">Keys: 1–5, S to skip</span>
       </div>
 
       <div key={statement.id} className="statement-stage">
         <h1 className="statement-text">{statement.text}</h1>
 
         <div className="answer-stack" role="group" aria-label="Your response">
-          <button
-            type="button"
-            className={`answer-btn ${currentAnswer === 'agree' ? 'selected' : ''}`}
-            onClick={() => onAnswer(statement.id, 'agree')}
-          >
-            <span>Agree</span>
-            <span className="answer-key-hint">1</span>
-          </button>
-
-          <button
-            type="button"
-            className={`answer-btn ${currentAnswer === 'depends' ? 'selected' : ''}`}
-            onClick={() => onAnswer(statement.id, 'depends')}
-          >
-            <span>It depends</span>
-            <span className="answer-key-hint">2</span>
-          </button>
-
-          <button
-            type="button"
-            className={`answer-btn ${currentAnswer === 'disagree' ? 'selected' : ''}`}
-            onClick={() => onAnswer(statement.id, 'disagree')}
-          >
-            <span>Disagree</span>
-            <span className="answer-key-hint">3</span>
-          </button>
+          {OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              className={`answer-btn ${currentAnswer === opt.value ? 'selected' : ''}`}
+              onClick={() => onAnswer(statement.id, opt.value)}
+            >
+              <span>{opt.label}</span>
+              <span className="answer-key-hint">{opt.keyHint}</span>
+            </button>
+          ))}
         </div>
       </div>
 

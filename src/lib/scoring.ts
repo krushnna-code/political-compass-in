@@ -16,7 +16,13 @@ export type AxisId =
   | 'language'
   | 'development';
 
-export type AnswerValue = 'agree' | 'disagree' | 'depends' | 'skip';
+export type AnswerValue =
+  | 'strongly_agree'
+  | 'agree'
+  | 'depends'
+  | 'disagree'
+  | 'strongly_disagree'
+  | 'skip';
 export type TestMode = 'quick' | 'deep';
 export type FigureCategory = 'historical' | 'contemporary';
 
@@ -140,9 +146,11 @@ export function computeResults(
     if (!ans || ans === 'skip') continue;
 
     let raw = 0;
-    if (ans === 'agree') raw = 1;
-    else if (ans === 'disagree') raw = -1;
+    if (ans === 'strongly_agree') raw = 1;
+    else if (ans === 'agree') raw = 0.5;
     else if (ans === 'depends') raw = 0;
+    else if (ans === 'disagree') raw = -0.5;
+    else if (ans === 'strongly_disagree') raw = -1;
 
     axisTotals[stmt.axis].sum += raw * stmt.direction;
     axisTotals[stmt.axis].count += 1;
