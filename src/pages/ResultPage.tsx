@@ -129,7 +129,10 @@ export function ResultPage({
       return `My political profile came back Mixed across 12 axes. See where you stand:`;
     }
     const topTradition = result.ideologyMix[0];
-    return `My closest match is ${result.nearestFigure.name} (top tradition: ${topTradition.name}, ${Math.round(topTradition.percentage)}%). Which Indian political figure are you?`;
+    const parallel = result.counterpartFigure
+      ? ` (closest ${result.counterpartFigure.category} parallel: ${result.counterpartFigure.name})`
+      : '';
+    return `My closest match is ${result.nearestFigure.name}${parallel} · Top tradition: ${topTradition.name} (${Math.round(topTradition.percentage)}%). Which Indian political figure are you?`;
   };
 
   const triggerDownload = (blob: Blob) => {
@@ -192,6 +195,66 @@ export function ResultPage({
     } catch (err) {
       if (err instanceof Error && err.name !== 'AbortError') {
         setShareNote('Could not complete sharing. Try downloading the PNG.');
+      }
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  const handleShareOnWhatsApp = async () => {
+    setSharing(true);
+    setShareNote(null);
+    try {
+      const blob = await generateShareCardBlob(result, siteHost);
+      triggerDownload(blob);
+      const text = `${buildShareText()} ${siteUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      setShareNote(
+        'Opened WhatsApp with your result. Your 1080 × 1350 PNG was also downloaded so you can attach it.'
+      );
+    } catch {
+      setShareNote('Could not prepare WhatsApp share. Try downloading the PNG.');
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  const handleShareOnInstagram = async () => {
+    setSharing(true);
+    setShareNote(null);
+    try {
+      const blob = await generateShareCardBlob(result, siteHost);
+      const file = new File([blob], 'which-political-figure.png', {
+        type: 'image/png',
+      });
+
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.share === 'function' &&
+        typeof navigator.canShare === 'function' &&
+        navigator.canShare({ files: [file] })
+      ) {
+        await navigator.share({
+          title: 'Which Indian Political Figure Are You?',
+          text: buildShareText(),
+          files: [file],
+        });
+        setShareNote('Choose Instagram from your device share sheet.');
+      } else {
+        triggerDownload(blob);
+        window.open(
+          'https://www.instagram.com/',
+          '_blank',
+          'noopener,noreferrer'
+        );
+        setShareNote(
+          'Your 1080 × 1350 PNG (4:5 Instagram format) has been downloaded. Upload it to your Instagram post or Story.'
+        );
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name !== 'AbortError') {
+        setShareNote('Could not complete Instagram share. Try downloading the PNG.');
       }
     } finally {
       setSharing(false);
@@ -262,6 +325,22 @@ export function ResultPage({
           disabled={sharing}
         >
           {sharing ? 'Preparing…' : 'Share on X'}
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleShareOnWhatsApp}
+          disabled={sharing}
+        >
+          WhatsApp
+        </button>
+        <button
+          type="button"
+          className="btn-secondary"
+          onClick={handleShareOnInstagram}
+          disabled={sharing}
+        >
+          Instagram
         </button>
         <button
           type="button"
