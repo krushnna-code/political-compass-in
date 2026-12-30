@@ -23,6 +23,7 @@ export type AnswerValue =
   | 'disagree'
   | 'strongly_disagree'
   | 'skip';
+
 export type TestMode = 'quick' | 'deep';
 export type FigureCategory = 'historical' | 'contemporary';
 
@@ -72,6 +73,9 @@ export interface FigureMatch {
   id: string;
   name: string;
   category: FigureCategory;
+  summary: string;
+  portrait: string;
+  distance: number;
   avgGap: number;
   comparedAxes: number;
   agreements: AxisComparison[];
@@ -82,10 +86,8 @@ export interface ScoringResult {
   axisScores: Record<AxisId, number | null>;
   answeredCounts: Record<AxisId, number>;
   isMixed: boolean;
-  nearestHistorical: FigureMatch | null;
-  nearestContemporary: FigureMatch | null;
-  historicalDistances: FigureMatch[];
-  contemporaryDistances: FigureMatch[];
+  nearestFigure: FigureMatch | null;
+  figureDistances: FigureMatch[];
   ideologyMix: Array<{
     id: string;
     name: string;
@@ -127,7 +129,7 @@ export function shuffleStatements(list: Statement[]): Statement[] {
 }
 
 /**
- * Compute user's 12-axis scores, nearest historical & contemporary figures,
+ * Compute user's 12-axis scores, single nearest figure (via RMSE distance),
  * "Why this match" (3 agreements, 2 disagreements), ideology mix, and tension.
  */
 export function computeResults(
@@ -185,8 +187,8 @@ export function computeResults(
     validScores.length < minCommon ||
     (absMean <= maxAbsMean && nearZeroCount >= minNearZeroAxes);
 
-  // Build FigureMatch list requiring >= 8 axes in common
-  const allMatches: FigureMatch[] = THINKERS.map((thinker) => {
+  // Build FigureMatch list using RMSE distance so sharp ideological gaps matter more
+  const figureDistances: FigureMatch[] = THINKERS.map((thinker) => {
     const comparisons: AxisComparison[] = [];
     for (const axis of AXES) {
       const userScore = axisScores[axis.id];
@@ -213,6 +215,13 @@ export function computeResults(
       comparedAxes > 0
         ? comparisons.reduce((acc, c) => acc + c.gap, 0) / comparedAxes
         : Infinity;
+    const distance =
+      comparedAxes > 0
+        ? Math.sqrt(
+            comparisons.reduce((acc, c) => acc + c.gap * c.gap, 0) /
+              comparedAxes
+          )
+        : Infinity;
 
     const bySmallestGap = [...comparisons].sort((a, b) => a.gap - b.gap);
     const agreements = bySmallestGap.slice(0, 3);
@@ -224,6 +233,9 @@ export function computeResults(
       id: thinker.id,
       name: thinker.name,
       category: thinker.category ?? 'historical',
+      summary: thinker.summary,
+      portrait: `/portraits/${thinker.id}.jpg`,
+      distance,
       avgGap,
       comparedAxes,
       agreements,
@@ -231,21 +243,10 @@ export function computeResults(
     };
   })
     .filter((m) => m.comparedAxes >= minCommon)
-    .sort((a, b) => a.avgGap - b.avgGap);
+    .sort((a, b) => a.distance - b.distance);
 
-  const historicalDistances = allMatches.filter(
-    (m) => m.category === 'historical'
-  );
-  const contemporaryDistances = allMatches.filter(
-    (m) => m.category === 'contemporary'
-  );
-
-  const nearestHistorical =
-    !isMixed && historicalDistances.length > 0 ? historicalDistances[0] : null;
-  const nearestContemporary =
-    !isMixed && contemporaryDistances.length > 0
-      ? contemporaryDistances[0]
-      : null;
+  const nearestFigure =
+    !isMixed && figureDistances.length > 0 ? figureDistances[0] : null;
 
   // Ideology mix: similarity = (1 - gap / 2)^k, normalised to 100%
   const k = scoringData.config.similarityExponentK;
@@ -287,10 +288,8 @@ export function computeResults(
     axisScores,
     answeredCounts,
     isMixed,
-    nearestHistorical,
-    nearestContemporary,
-    historicalDistances,
-    contemporaryDistances,
+    nearestFigure,
+    figureDistances,
     ideologyMix,
     tension,
   };

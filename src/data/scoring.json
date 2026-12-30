@@ -331,8 +331,8 @@
       "axes": {
         "nationhood": { "score": -0.7, "source_text": "Independence Day Address", "year": 2005, "source_url": null, "justification": "Upheld pluralist, constitutional civic nationalism.", "status": "unverified" },
         "loyalty": { "score": 0.4, "source_text": "US-India Civil Nuclear Deal / Foreign Policy Speeches", "year": 2008, "source_url": null, "justification": "Pursued global economic integration and multilateral cooperation.", "status": "unverified" },
-        "state": { "score": -0.3, "source_text": "National Development Council Addresses", "year": 2006, "source_url": null, "justification": "Balanced central welfare architecture with cooperative federalism.", "status": "unverified" },
-        "economy": { "score": -0.7, "source_text": "1991 Union Budget Speech", "year": 1991, "source_url": null, "justification": "Dismantled the Licence Raj and opened India to private enterprise and global trade.", "status": "unverified" },
+        "state": { "score": -0.5, "source_text": "Planning Commission & UPA Central Schemes", "year": 2006, "source_url": null, "justification": "Relied on central Planning Commission and centrally sponsored welfare programmes.", "status": "unverified" },
+        "economy": { "score": -0.2, "source_text": "1991 Union Budget + UPA Rights-Based Welfare (MGNREGA)", "year": 2005, "source_url": null, "justification": "Combined 1991 market liberalisation with large-scale state welfare guarantees.", "status": "unverified" },
         "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Implemented OBC educational quotas without authoring a distinct caste theory.", "status": "unverified" },
         "public_life": { "score": 0.6, "source_text": "Parliamentary Speeches", "year": 2004, "source_url": null, "justification": "Maintained strict secular governance.", "status": "unverified" },
         "method": { "score": -0.9, "source_text": "Parliamentary Addresses", "year": 2009, "source_url": null, "justification": "Strictly institutional, technocratic, and constitutional.", "status": "unverified" },
@@ -621,6 +621,126 @@
         "minority_rights": { "score": 0.4, "source_text": "Statements on UCC Consultation (2023)", "year": 2023, "source_url": null, "justification": "Urged broad consensus before any Uniform Civil Code.", "status": "unverified" },
         "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No major national language-imposition dispute.", "status": "unverified" },
         "development": { "score": 0.3, "source_text": "Jal-Jeevan-Hariyali Mission (2019)", "year": 2019, "source_url": null, "justification": "Combined state infrastructure with water-conservation and tree-planting drives.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "b_r_shenoy",
+      "name": "B. R. Shenoy",
+      "category": "historical",
+      "summary": "Classical liberal economist who dissented against the Second Five-Year Plan, defending free markets, price signals, and limited government.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "Indian Planning and Economic Development", "year": 1963, "source_url": null, "justification": "Grounds economic freedom in constitutional civic citizenship.", "status": "unverified" },
+        "loyalty": { "score": 0.4, "source_text": "Indian Planning and Economic Development", "year": 1963, "source_url": null, "justification": "Advocated open global trade and currency convertibility over autarky.", "status": "unverified" },
+        "state": { "score": 0.7, "source_text": "Note of Dissent on the Second Five-Year Plan", "year": 1955, "source_url": null, "justification": "Opposed central Planning Commission controls and state monopoly.", "status": "unverified" },
+        "economy": { "score": -1.0, "source_text": "Note of Dissent on the Second Five-Year Plan", "year": 1955, "source_url": null, "justification": "Principled defender of private enterprise, market pricing, and minimal state intervention.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on macroeconomic liberty rather than caste theory.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Indian Planning and Economic Development", "year": 1963, "source_url": null, "justification": "Relied on empirical economic reasoning over ideological dogma.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Note of Dissent on the Second Five-Year Plan", "year": 1955, "source_url": null, "justification": "Strictly institutional, scholarly, and constitutional.", "status": "unverified" },
+        "liberty": { "score": -0.9, "source_text": "Indian Planning and Economic Development", "year": 1963, "source_url": null, "justification": "Treated economic and individual liberty as inseparable.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "Economic Writings", "year": 1963, "source_url": null, "justification": "Favoured market-led modernisation.", "status": "unverified" },
+        "minority_rights": { "score": -0.4, "source_text": "Classical Liberal Principles", "year": 1963, "source_url": null, "justification": "Favoured equal individual rights under general law.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No systematic language-policy text.", "status": "unverified" },
+        "development": { "score": -0.6, "source_text": "Indian Planning and Economic Development", "year": 1963, "source_url": null, "justification": "Prioritised agricultural and market-driven growth over state heavy-industry targets.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "minoo_masani",
+      "name": "Minoo Masani",
+      "category": "historical",
+      "summary": "Swatantra Party co-founder and parliamentarian who championed classical liberalism, individual rights, and free enterprise.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Our India", "year": 1940, "source_url": null, "justification": "Articulated an inclusive, pluralist civic nationalism.", "status": "unverified" },
+        "loyalty": { "score": 0.5, "source_text": "Bliss Was It in That Dawn", "year": 1977, "source_url": null, "justification": "Advocated liberal internationalism and democratic alliances.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "Swatantra Party Founding Principles", "year": 1959, "source_url": null, "justification": "Opposed central planning and over-centralised bureaucracy.", "status": "unverified" },
+        "economy": { "score": -0.9, "source_text": "The Communist Party of India / Swatantra Speeches", "year": 1959, "source_url": null, "justification": "Defended private property, free enterprise, and peasant proprietorship.", "status": "unverified" },
+        "caste": { "score": 0.5, "source_text": "Constituent Assembly Debates", "year": 1948, "source_url": null, "justification": "Backed equal citizenship and legal abolition of caste disabilities.", "status": "unverified" },
+        "public_life": { "score": 0.8, "source_text": "Constituent Assembly Debates", "year": 1948, "source_url": null, "justification": "Advocated secular, rationalist constitutionalism.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "Parliamentary Speeches", "year": 1967, "source_url": null, "justification": "Committed strictly to parliamentary opposition and rule of law.", "status": "unverified" },
+        "liberty": { "score": -1.0, "source_text": "Constituent Assembly Fundamental Rights Sub-Committee", "year": 1947, "source_url": null, "justification": "Fierce defender of individual liberty, free speech, and property rights.", "status": "unverified" },
+        "social_change": { "score": 0.5, "source_text": "Our India", "year": 1940, "source_url": null, "justification": "Supported liberal social reform and modern education.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Constituent Assembly Minorities Sub-Committee", "year": 1947, "source_url": null, "justification": "Defended pluralist minority safeguards alongside equal individual rights.", "status": "unverified" },
+        "language": { "score": 0.5, "source_text": "Parliamentary Language Debates", "year": 1965, "source_url": null, "justification": "Opposed coercive Hindi imposition.", "status": "unverified" },
+        "development": { "score": -0.5, "source_text": "Swatantra Economic Speeches", "year": 1962, "source_url": null, "justification": "Favoured market-led growth and agricultural productivity.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "ng_ranga",
+      "name": "N. G. Ranga",
+      "category": "historical",
+      "summary": "Peasant leader and Swatantra Party president who defended small-farmer property rights against state collectivisation.",
+      "axes": {
+        "nationhood": { "score": -0.5, "source_text": "Credo of World Peasantry", "year": 1957, "source_url": null, "justification": "Rooted civic democracy in rural and agrarian citizenship.", "status": "unverified" },
+        "loyalty": { "score": -0.2, "source_text": "Credo of World Peasantry", "year": 1957, "source_url": null, "justification": "Balanced national independence with global peasant solidarity.", "status": "unverified" },
+        "state": { "score": 0.8, "source_text": "Credo of World Peasantry", "year": 1957, "source_url": null, "justification": "Opposed centralisation in favour of village and farmer autonomy.", "status": "unverified" },
+        "economy": { "score": -0.8, "source_text": "Nagpur Resolution Dissent / Swatantra Speeches", "year": 1959, "source_url": null, "justification": "Fought Nehru's cooperative farming to protect private peasant landholdings.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "Kisan Movement Speeches", "year": 1938, "source_url": null, "justification": "Supported anti-untouchability and backward-class uplift.", "status": "unverified" },
+        "public_life": { "score": 0.2, "source_text": "Parliamentary Speeches", "year": 1959, "source_url": null, "justification": "Practised pragmatic secularism.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Parliamentary & Kisan Speeches", "year": 1959, "source_url": null, "justification": "Combined peasant mobilisation with parliamentary advocacy.", "status": "unverified" },
+        "liberty": { "score": -0.7, "source_text": "Swatantra Party Speeches", "year": 1959, "source_url": null, "justification": "Defended peasant property and personal autonomy from state control.", "status": "unverified" },
+        "social_change": { "score": 0.2, "source_text": "Credo of World Peasantry", "year": 1957, "source_url": null, "justification": "Supported gradual rural reform.", "status": "unverified" },
+        "minority_rights": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on agrarian issues rather than personal-law codification.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Andhra Linguistic State Movement", "year": 1953, "source_url": null, "justification": "Championed linguistic states and Telugu autonomy.", "status": "unverified" },
+        "development": { "score": 0.2, "source_text": "Credo of World Peasantry", "year": 1957, "source_url": null, "justification": "Balanced agricultural growth with rural ecological sustainability.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "arun_shourie",
+      "name": "Arun Shourie",
+      "category": "contemporary",
+      "summary": "Author, journalist, and former Disinvestment Minister combining aggressive free-market privatisation with uniform law and institutional critique.",
+      "axes": {
+        "nationhood": { "score": 0.4, "source_text": "Worshipping False Gods / Public Lectures", "year": 1997, "source_url": null, "justification": "Combined cultural-civilisational pride with constitutional critique.", "status": "unverified" },
+        "loyalty": { "score": -0.7, "source_text": "Self-Reliance & National Security Columns", "year": 2002, "source_url": null, "justification": "Prioritised strong national defence and strategic autonomy.", "status": "unverified" },
+        "state": { "score": -0.4, "source_text": "Governance and the Sclerosis That Has Set In", "year": 2004, "source_url": null, "justification": "Advocated lean, decisive administration without bloated bureaucracy.", "status": "unverified" },
+        "economy": { "score": -0.9, "source_text": "Union Disinvestment Ministry Record (2001–2004)", "year": 2003, "source_url": null, "justification": "Led India's most decisive privatisation of state-owned enterprises.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "Worshipping False Gods", "year": 1997, "source_url": null, "justification": "Opposed caste discrimination while critiquing caste-based political mobilisation.", "status": "unverified" },
+        "public_life": { "score": 0.3, "source_text": "The World of Fatwas / Public Lectures", "year": 1995, "source_url": null, "justification": "Critiqued religious orthodoxy with textual rationalism.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Anita Gets Bail / Parliamentary Record", "year": 2018, "source_url": null, "justification": "Relied on investigative journalism, courts, and parliamentary reform.", "status": "unverified" },
+        "liberty": { "score": -0.6, "source_text": "Indian Express Emergency & Press Freedom Columns", "year": 1979, "source_url": null, "justification": "Defended press freedom and individual enterprise against state overreach.", "status": "unverified" },
+        "social_change": { "score": 0.3, "source_text": "Public Writings", "year": 2004, "source_url": null, "justification": "Favoured institutional and legal modernisation.", "status": "unverified" },
+        "minority_rights": { "score": -0.8, "source_text": "A Secular Agenda", "year": 1993, "source_url": null, "justification": "Strongly advocated a Uniform Civil Code over separate personal laws.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Did not make language imposition a primary focus.", "status": "unverified" },
+        "development": { "score": -0.7, "source_text": "Disinvestment & Infrastructure Speeches", "year": 2003, "source_url": null, "justification": "Prioritised rapid industrial modernisation and competitiveness.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "subhas_chandra_bose",
+      "name": "Subhas Chandra Bose",
+      "category": "historical",
+      "summary": "Revolutionary nationalist leader of the INA who combined militant anti-colonialism with centralised socialist planning and secular unity.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Azad Hind Radio Broadcasts", "year": 1943, "source_url": null, "justification": "Built a strictly secular, composite nationalist movement across all faiths.", "status": "unverified" },
+        "loyalty": { "score": -0.8, "source_text": "The Indian Struggle", "year": 1935, "justification": "Placed total national liberation above all external alliances.", "status": "unverified" },
+        "state": { "score": -0.9, "source_text": "The Indian Struggle", "year": 1935, "source_url": null, "justification": "Advocated a strong, disciplined central state for rapid nation-building.", "status": "unverified" },
+        "economy": { "score": 0.8, "source_text": "Haripura Congress Presidential Address", "year": 1938, "source_url": null, "justification": "Initiated the National Planning Committee for state-led socialist industrialisation.", "status": "unverified" },
+        "caste": { "score": 0.7, "source_text": "Azad Hind Fauj Orders", "year": 1943, "source_url": null, "justification": "Abolished caste distinctions inside the Indian National Army.", "status": "unverified" },
+        "public_life": { "score": 0.7, "source_text": "Azad Hind Government Policy", "year": 1943, "source_url": null, "justification": "Kept state governance strictly secular.", "status": "unverified" },
+        "method": { "score": 1.0, "source_text": "INA Proclamation of Provisional Government", "year": 1943, "source_url": null, "justification": "Organised armed revolutionary struggle against colonial rule.", "status": "unverified" },
+        "liberty": { "score": 0.6, "source_text": "The Indian Struggle", "year": 1935, "source_url": null, "justification": "Prioritised disciplined national mobilisation over individual dissent.", "status": "unverified" },
+        "social_change": { "score": 0.7, "source_text": "Rani of Jhansi Regiment Address", "year": 1943, "source_url": null, "justification": "Mobilised women and broke traditional social barriers.", "status": "unverified" },
+        "minority_rights": { "score": 0.3, "source_text": "Azad Hind Speeches", "year": 1943, "source_url": null, "justification": "Assured equal cultural respect within unified citizenship.", "status": "unverified" },
+        "language": { "score": -0.4, "source_text": "Haripura Address", "year": 1938, "source_url": null, "justification": "Supported Hindustani in a common script as a unifying link.", "status": "unverified" },
+        "development": { "score": -0.8, "source_text": "Haripura Congress Presidential Address", "year": 1938, "source_url": null, "justification": "Urged rapid heavy industrialisation to end poverty.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "jyotirao_phule",
+      "name": "Jyotirao Phule",
+      "category": "historical",
+      "summary": "19th-century social revolutionary and Satyashodhak Samaj founder who pioneered anti-caste critique, women's education, and rationalism.",
+      "axes": {
+        "nationhood": { "score": -0.5, "source_text": "Gulamgiri", "year": 1873, "source_url": null, "justification": "Argued a true nation is impossible without equality for Shudras and Atishudras.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on internal social liberation over modern foreign policy.", "status": "unverified" },
+        "state": { "score": 0.4, "source_text": "Cultivator's Whipcord", "year": 1881, "source_url": null, "justification": "Critiqued bureaucratic monopoly and advocated local peasant empowerment.", "status": "unverified" },
+        "economy": { "score": 0.5, "source_text": "Cultivator's Whipcord (Shetkaryacha Asud)", "year": 1881, "source_url": null, "justification": "Defended indebted farmers against landlord and moneylender exploitation.", "status": "unverified" },
+        "caste": { "score": 1.0, "source_text": "Gulamgiri (Slavery)", "year": 1873, "source_url": null, "justification": "Delivered a foundational critique demanding complete abolition of Brahmanical caste.", "status": "unverified" },
+        "public_life": { "score": 0.9, "source_text": "Sarvajanik Satyadharma", "year": 1891, "source_url": null, "justification": "Grounded ethics in universal rational truth-seeking over scriptural dogma.", "status": "unverified" },
+        "method": { "score": 0.3, "source_text": "Satyashodhak Samaj Founding", "year": 1873, "source_url": null, "justification": "Organised direct social boycotts of priestly rituals alongside petitions.", "status": "unverified" },
+        "liberty": { "score": -0.6, "source_text": "Sarvajanik Satyadharma", "year": 1891, "source_url": null, "justification": "Championed personal dignity, women's autonomy, and freedom of conscience.", "status": "unverified" },
+        "social_change": { "score": 1.0, "source_text": "Hunter Commission Evidence & Girls' Schools", "year": 1882, "source_url": null, "justification": "Pioneered girls' education, widow remarriage, and radical social reform.", "status": "unverified" },
+        "minority_rights": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on caste and gender equality rather than modern personal-law debates.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Hunter Commission Evidence", "year": 1882, "source_url": null, "justification": "Advocated vernacular Marathi mass education over elite Sanskrit/English monopoly.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on agrarian irrigation and farmer welfare.", "status": "unverified" }
       }
     }
   ],
