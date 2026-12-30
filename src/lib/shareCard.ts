@@ -178,10 +178,21 @@ export async function generateShareCardBlob(
     ctx.fillStyle = '#525760';
     ctx.font = '400 23px "Source Sans 3", sans-serif';
     const summaryLines = wrapText(ctx, figure.summary, textMaxW).slice(0, 2);
-    let sy = Math.max(ny + 6, 336);
+    let sy = Math.max(ny + 6, 326);
     for (const line of summaryLines) {
       ctx.fillText(line, PAD_X, sy);
-      sy += 30;
+      sy += 29;
+    }
+
+    if (result.counterpartFigure) {
+      const cpLabel = `Closest ${result.counterpartFigure.category} parallel: `;
+      ctx.font = '700 20px "Source Sans 3", sans-serif';
+      ctx.fillStyle = '#141518';
+      ctx.fillText(cpLabel, PAD_X, 394);
+      const cpLabelW = ctx.measureText(cpLabel).width;
+      ctx.font = '600 20px "Source Sans 3", sans-serif';
+      ctx.fillStyle = '#1F3A8A';
+      ctx.fillText(result.counterpartFigure.name, PAD_X + cpLabelW, 394);
     }
   }
 

@@ -393,6 +393,7 @@ h3 {
     opacity: 0;
     transform: translateY(4px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -494,6 +495,7 @@ h3 {
 }
 
 @media (max-width: 600px) {
+
   .answer-key-hint,
   .keyboard-hint-meta {
     display: none;
@@ -880,8 +882,65 @@ h3 {
 }
 
 @media (max-width: 520px) {
+
   .match-hero,
   .profile-header-row {
     flex-direction: column;
   }
+}
+
+/* Site Footer */
+.site-footer {
+  margin-top: 4rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--grey);
+}
+
+.site-footer a {
+  font-weight: 600;
+}
+
+/* Opposite-Era Counterpart Card */
+.counterpart-card {
+  margin-top: 1.125rem;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--surface-subtle);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.counterpart-portrait {
+  flex-shrink: 0;
+  width: 58px;
+  height: 70px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid var(--ink);
+}
+
+.counterpart-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.counterpart-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.counterpart-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
 }

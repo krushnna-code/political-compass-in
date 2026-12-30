@@ -87,6 +87,7 @@ export interface ScoringResult {
   answeredCounts: Record<AxisId, number>;
   isMixed: boolean;
   nearestFigure: FigureMatch | null;
+  counterpartFigure: FigureMatch | null;
   figureDistances: FigureMatch[];
   ideologyMix: Array<{
     id: string;
@@ -247,6 +248,11 @@ export function computeResults(
 
   const nearestFigure =
     !isMixed && figureDistances.length > 0 ? figureDistances[0] : null;
+  const counterpartFigure =
+    nearestFigure !== null
+      ? (figureDistances.find((f) => f.category !== nearestFigure.category) ??
+        null)
+      : null;
 
   // Ideology mix: similarity = (1 - gap / 2)^k, normalised to 100%
   const k = scoringData.config.similarityExponentK;
@@ -289,6 +295,7 @@ export function computeResults(
     answeredCounts,
     isMixed,
     nearestFigure,
+    counterpartFigure,
     figureDistances,
     ideologyMix,
     tension,

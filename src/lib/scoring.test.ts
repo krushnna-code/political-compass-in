@@ -152,6 +152,10 @@ describe('12-axis RMSE scoring engine', () => {
       for (const res of [strongPos, modPos, strongNeg, modNeg]) {
         expect(res.isMixed).toBe(false);
         expect(res.nearestFigure).not.toBeNull();
+        expect(res.counterpartFigure).not.toBeNull();
+        expect(res.counterpartFigure!.category).not.toBe(
+          res.nearestFigure!.category
+        );
         expect(res.nearestFigure!.comparedAxes).toBeGreaterThanOrEqual(8);
         expect(res.nearestFigure!.agreements).toHaveLength(3);
         expect(res.nearestFigure!.disagreements).toHaveLength(2);

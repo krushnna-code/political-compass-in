@@ -212,10 +212,46 @@ export function ResultPage({
           </p>
         </>
       ) : (
-        <SingleFigureMatch
-          figure={result.nearestFigure}
-          onOpenThinker={onOpenThinker}
-        />
+        <>
+          <SingleFigureMatch
+            figure={result.nearestFigure}
+            onOpenThinker={onOpenThinker}
+          />
+
+          {result.counterpartFigure && (
+            <div className="counterpart-card">
+              <img
+                src={result.counterpartFigure.portrait}
+                alt={result.counterpartFigure.name}
+                className="counterpart-portrait"
+              />
+              <div className="counterpart-body">
+                <div className="fact-label" style={{ marginBottom: '0.15rem' }}>
+                  Closest {result.counterpartFigure.category} parallel
+                </div>
+                <div className="counterpart-title-row">
+                  <strong className="counterpart-name">
+                    {result.counterpartFigure.name}
+                  </strong>
+                  <span className="small muted">
+                    Dist {result.counterpartFigure.distance.toFixed(2)}
+                  </span>
+                </div>
+                <p className="small muted" style={{ margin: '0.2rem 0 0' }}>
+                  {result.counterpartFigure.summary}{' '}
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    style={{ padding: 0, color: 'var(--action)' }}
+                    onClick={() => onOpenThinker(result.counterpartFigure!.id)}
+                  >
+                    Read profile &rarr;
+                  </button>
+                </p>
+              </div>
+            </div>
+          )}
+        </>
       )}
 
       <div className="actions-row">
