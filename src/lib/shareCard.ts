@@ -2,7 +2,7 @@ import { ScoringResult } from './scoring';
 
 const CARD_W = 1080;
 const CARD_H = 1350;
-const PAD_X = 92;
+const PAD_X = 88;
 const CONTENT_W = CARD_W - PAD_X * 2;
 
 function wrapText(
@@ -57,164 +57,200 @@ export async function generateShareCardBlob(
 
   // Neubrutalist hard offset frame
   ctx.fillStyle = '#141518';
-  ctx.fillRect(46, 46, CARD_W - 80, CARD_H - 80);
+  ctx.fillRect(46, 46, CARD_W - 84, CARD_H - 84);
 
   ctx.fillStyle = '#F7F4EB';
-  ctx.fillRect(36, 36, CARD_W - 80, CARD_H - 80);
+  ctx.fillRect(36, 36, CARD_W - 84, CARD_H - 84);
 
   ctx.strokeStyle = '#141518';
   ctx.lineWidth = 4;
-  ctx.strokeRect(36, 36, CARD_W - 80, CARD_H - 80);
+  ctx.strokeRect(36, 36, CARD_W - 84, CARD_H - 84);
 
-  // Top header: Site name
-  let y = 104;
+  // 1. Top Masthead Bar
   ctx.fillStyle = '#141518';
-  ctx.font = '600 32px "Newsreader", Georgia, serif';
-  ctx.fillText('Which Indian Political Figure Are You?', PAD_X, y);
+  ctx.font = '600 28px "Newsreader", Georgia, serif';
+  ctx.fillText('Which Indian Political Figure Are You?', PAD_X, 102);
 
-  y += 24;
+  ctx.fillStyle = '#1F3A8A';
+  ctx.font = '700 20px "Source Sans 3", sans-serif';
+  const hostWidth = ctx.measureText(siteUrl).width;
+  ctx.fillText(siteUrl, CARD_W - PAD_X - hostWidth, 102);
+
   ctx.strokeStyle = '#141518';
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(PAD_X, y);
-  ctx.lineTo(CARD_W - PAD_X, y);
+  ctx.moveTo(PAD_X, 126);
+  ctx.lineTo(CARD_W - PAD_X, 126);
   ctx.stroke();
 
-  // Single Nearest Figure + Portrait (or Mixed)
-  y += 56;
+  // 2. Hero Match Zone (Fixed grid: y = 160..410)
   if (result.isMixed || !result.nearestFigure) {
-    ctx.fillStyle = '#525760';
-    ctx.font = '600 22px "Source Sans 3", sans-serif';
-    ctx.fillText('POSITION PROFILE', PAD_X, y);
+    // Kicker pill
+    ctx.fillStyle = '#F2C94C';
+    ctx.fillRect(PAD_X, 162, 200, 34);
+    ctx.strokeStyle = '#141518';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(PAD_X, 162, 200, 34);
 
-    y += 88;
     ctx.fillStyle = '#141518';
-    ctx.font = '600 80px "Newsreader", Georgia, serif';
-    ctx.fillText('Mixed', PAD_X, y);
-    y += 42;
+    ctx.font = '700 17px "Source Sans 3", sans-serif';
+    ctx.fillText('POSITION PROFILE', PAD_X + 14, 185);
+
+    ctx.fillStyle = '#141518';
+    ctx.font = '600 84px "Newsreader", Georgia, serif';
+    ctx.fillText('Mixed', PAD_X, 294);
+
+    ctx.fillStyle = '#525760';
+    ctx.font = '400 26px "Source Sans 3", sans-serif';
+    ctx.fillText(
+      'Your positions sit near the centre across most axes.',
+      PAD_X,
+      352
+    );
   } else {
     const figure = result.nearestFigure;
-    const portraitSize = 156;
-    const portraitX = CARD_W - PAD_X - portraitSize;
-    const portraitY = y - 14;
-    const textMaxW = CONTENT_W - portraitSize - 32;
+    const portraitW = 168;
+    const portraitH = 204;
+    const portraitX = CARD_W - PAD_X - portraitW;
+    const portraitY = 162;
+    const textMaxW = CONTENT_W - portraitW - 40;
 
-    ctx.fillStyle = '#525760';
-    ctx.font = '600 20px "Source Sans 3", sans-serif';
-    ctx.fillText(
-      `CLOSEST MATCH · ${figure.category.toUpperCase()}`,
-      PAD_X,
-      y
-    );
+    // Kicker pill
+    const badgeLabel = `CLOSEST MATCH · ${figure.category.toUpperCase()}`;
+    ctx.font = '700 17px "Source Sans 3", sans-serif';
+    const badgeW = ctx.measureText(badgeLabel).width + 28;
+    ctx.fillStyle = '#141518';
+    ctx.fillRect(PAD_X + 3, 165, badgeW, 34);
+    ctx.fillStyle = '#F2C94C';
+    ctx.fillRect(PAD_X, 162, badgeW, 34);
+    ctx.strokeStyle = '#141518';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(PAD_X, 162, badgeW, 34);
 
+    ctx.fillStyle = '#141518';
+    ctx.fillText(badgeLabel, PAD_X + 14, 185);
+
+    // Portrait on right
     const portraitImg = await loadImage(figure.portrait);
     if (portraitImg) {
-      // Hard offset shadow + crisp ink border around portrait
       ctx.fillStyle = '#141518';
-      ctx.fillRect(portraitX + 6, portraitY + 6, portraitSize, portraitSize);
+      ctx.fillRect(portraitX + 6, portraitY + 6, portraitW, portraitH);
 
       ctx.save();
       ctx.beginPath();
-      ctx.rect(portraitX, portraitY, portraitSize, portraitSize);
+      ctx.rect(portraitX, portraitY, portraitW, portraitH);
       ctx.clip();
 
       const scale = Math.max(
-        portraitSize / portraitImg.width,
-        portraitSize / portraitImg.height
+        portraitW / portraitImg.width,
+        portraitH / portraitImg.height
       );
       const drawW = portraitImg.width * scale;
       const drawH = portraitImg.height * scale;
-      const drawX = portraitX + (portraitSize - drawW) / 2;
-      const drawY = portraitY + (portraitSize - drawH) / 4;
+      const drawX = portraitX + (portraitW - drawW) / 2;
+      const drawY = portraitY + (portraitH - drawH) / 5;
       ctx.drawImage(portraitImg, drawX, drawY, drawW, drawH);
       ctx.restore();
 
       ctx.strokeStyle = '#141518';
       ctx.lineWidth = 3;
-      ctx.strokeRect(portraitX, portraitY, portraitSize, portraitSize);
+      ctx.strokeRect(portraitX, portraitY, portraitW, portraitH);
+    }
+
+    // Figure name (auto-fit 64px -> 54px if long)
+    let fontSize = 64;
+    ctx.font = `600 ${fontSize}px "Newsreader", Georgia, serif`;
+    let nameLines = wrapText(ctx, figure.name, textMaxW);
+    if (nameLines.length > 2) {
+      fontSize = 52;
+      ctx.font = `600 ${fontSize}px "Newsreader", Georgia, serif`;
+      nameLines = wrapText(ctx, figure.name, textMaxW).slice(0, 2);
     }
 
     ctx.fillStyle = '#141518';
-    ctx.font = '600 66px "Newsreader", Georgia, serif';
-    const nameLines = wrapText(ctx, figure.name, textMaxW).slice(0, 2);
-
-    let ny = y + 72;
+    let ny = 264;
     for (const line of nameLines) {
       ctx.fillText(line, PAD_X, ny);
-      ny += 74;
+      ny += fontSize + 6;
     }
 
-    y = Math.max(ny, portraitY + portraitSize) + 28;
+    // Brief 2-line summary
+    ctx.fillStyle = '#525760';
+    ctx.font = '400 23px "Source Sans 3", sans-serif';
+    const summaryLines = wrapText(ctx, figure.summary, textMaxW).slice(0, 2);
+    let sy = Math.max(ny + 6, 336);
+    for (const line of summaryLines) {
+      ctx.fillText(line, PAD_X, sy);
+      sy += 30;
+    }
   }
 
-  // Rule
+  // Divider above Tradition Mix
   ctx.strokeStyle = '#141518';
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(PAD_X, y);
-  ctx.lineTo(CARD_W - PAD_X, y);
+  ctx.moveTo(PAD_X, 412);
+  ctx.lineTo(CARD_W - PAD_X, 412);
   ctx.stroke();
 
-  // Ideology mix bars
-  y += 52;
+  // 3. Tradition Mix Zone (Fixed pitch: y = 458..850)
   ctx.fillStyle = '#525760';
-  ctx.font = '600 22px "Source Sans 3", sans-serif';
-  ctx.fillText('TRADITION MIX', PAD_X, y);
+  ctx.font = '700 20px "Source Sans 3", sans-serif';
+  ctx.fillText('TRADITION MIX', PAD_X, 456);
 
-  y += 42;
+  let barY = 504;
   for (const item of result.ideologyMix) {
     const pct = Math.round(item.percentage);
     ctx.fillStyle = '#141518';
-    ctx.font = '600 28px "Source Sans 3", sans-serif';
-    ctx.fillText(item.name, PAD_X, y);
+    ctx.font = '600 27px "Source Sans 3", sans-serif';
+    ctx.fillText(item.name, PAD_X, barY);
 
     const pctText = `${pct}%`;
     const pctWidth = ctx.measureText(pctText).width;
-    ctx.fillText(pctText, CARD_W - PAD_X - pctWidth, y);
+    ctx.fillText(pctText, CARD_W - PAD_X - pctWidth, barY);
 
-    y += 16;
+    const trackY = barY + 14;
     ctx.fillStyle = '#EFE9D8';
-    ctx.fillRect(PAD_X, y, CONTENT_W, 14);
+    ctx.fillRect(PAD_X, trackY, CONTENT_W, 14);
     ctx.strokeStyle = '#141518';
     ctx.lineWidth = 2;
-    ctx.strokeRect(PAD_X, y, CONTENT_W, 14);
+    ctx.strokeRect(PAD_X, trackY, CONTENT_W, 14);
 
     ctx.fillStyle = '#1F3A8A';
     const fillW = Math.max(4, (CONTENT_W * item.percentage) / 100);
-    ctx.fillRect(PAD_X, y, fillW, 14);
+    ctx.fillRect(PAD_X, trackY, fillW, 14);
 
-    y += 44;
+    barY += 68;
   }
 
-  // Tension callout box
-  y += 16;
+  // 4. Tension Callout Zone (Fixed anchor: y = 890..1130)
   ctx.fillStyle = '#525760';
-  ctx.font = '600 22px "Source Sans 3", sans-serif';
-  ctx.fillText('YOUR TENSION', PAD_X, y);
+  ctx.font = '700 20px "Source Sans 3", sans-serif';
+  ctx.fillText('YOUR TENSION', PAD_X, 892);
 
-  y += 20;
-  ctx.font = '400 32px "Newsreader", Georgia, serif';
-  const tensionLines = wrapText(ctx, result.tension, CONTENT_W - 48).slice(0, 3);
-  const boxH = Math.max(114, tensionLines.length * 42 + 40);
+  ctx.font = '400 31px "Newsreader", Georgia, serif';
+  const tensionLines = wrapText(ctx, result.tension, CONTENT_W - 56).slice(0, 3);
+  const boxY = 916;
+  const boxH = Math.max(124, tensionLines.length * 42 + 48);
 
   ctx.fillStyle = '#141518';
-  ctx.fillRect(PAD_X + 6, y + 6, CONTENT_W, boxH);
+  ctx.fillRect(PAD_X + 6, boxY + 6, CONTENT_W, boxH);
 
   ctx.fillStyle = '#F2C94C';
-  ctx.fillRect(PAD_X, y, CONTENT_W, boxH);
+  ctx.fillRect(PAD_X, boxY, CONTENT_W, boxH);
   ctx.strokeStyle = '#141518';
   ctx.lineWidth = 3;
-  ctx.strokeRect(PAD_X, y, CONTENT_W, boxH);
+  ctx.strokeRect(PAD_X, boxY, CONTENT_W, boxH);
 
   ctx.fillStyle = '#141518';
-  let textY = y + 48;
+  let textY = boxY + 52;
   for (const line of tensionLines) {
-    ctx.fillText(line, PAD_X + 24, textY);
+    ctx.fillText(line, PAD_X + 28, textY);
     textY += 42;
   }
 
-  // Footer
-  const footerRuleY = CARD_H - 144;
+  // 5. Footer
+  const footerRuleY = CARD_H - 122;
   ctx.strokeStyle = '#141518';
   ctx.lineWidth = 2;
   ctx.beginPath();
@@ -223,16 +259,12 @@ export async function generateShareCardBlob(
   ctx.stroke();
 
   ctx.fillStyle = '#525760';
-  ctx.font = '400 23px "Source Sans 3", sans-serif';
+  ctx.font = '400 22px "Source Sans 3", sans-serif';
   ctx.fillText(
     'Shows how closely your answers resemble each tradition.',
     PAD_X,
-    footerRuleY + 44
+    footerRuleY + 46
   );
-
-  ctx.fillStyle = '#1F3A8A';
-  ctx.font = '600 24px "Source Sans 3", sans-serif';
-  ctx.fillText(siteUrl, PAD_X, footerRuleY + 84);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => {

@@ -761,9 +761,9 @@ h3 {
 
 .match-card {
   border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
   background: var(--bg);
-  padding: 1.25rem 1.35rem;
+  padding: 1.5rem;
 }
 
 .match-name {
@@ -774,9 +774,9 @@ h3 {
 .why-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem;
-  border-top: 1px solid var(--rule);
-  padding-top: 1rem;
+  gap: 1.5rem;
+  border-top: 2px solid var(--ink);
+  padding-top: 1.25rem;
 }
 
 @media (max-width: 580px) {
