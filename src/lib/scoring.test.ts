@@ -69,8 +69,8 @@ describe('12-axis RMSE scoring engine', () => {
     }
   });
 
-  it('includes 36 figures across all quadrants (no Umar Khalid), each with at least 8 coded axes', () => {
-    expect(THINKERS).toHaveLength(36);
+  it('includes 44 figures across all quadrants (no Umar Khalid), each with at least 8 coded axes', () => {
+    expect(THINKERS).toHaveLength(44);
     expect(
       THINKERS.some((t) => t.name.toLowerCase().includes('umar khalid'))
     ).toBe(false);

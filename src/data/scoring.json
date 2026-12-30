@@ -742,6 +742,166 @@
         "language": { "score": 0.7, "source_text": "Hunter Commission Evidence", "year": 1882, "source_url": null, "justification": "Advocated vernacular Marathi mass education over elite Sanskrit/English monopoly.", "status": "unverified" },
         "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on agrarian irrigation and farmer welfare.", "status": "unverified" }
       }
+    },
+    {
+      "id": "amit_shah",
+      "name": "Amit Shah",
+      "category": "contemporary",
+      "summary": "Union Home Minister driving internal security centralisation, Article 370 abrogation, criminal law overhaul, and cultural-nationalist integration.",
+      "axes": {
+        "nationhood": { "score": 0.8, "source_text": "Lok Sabha & Public Speeches on Cultural Nationalism (2019–2024)", "year": 2024, "source_url": null, "justification": "Frames national unity around shared cultural heritage and strong sovereignty.", "status": "unverified" },
+        "loyalty": { "score": -0.9, "source_text": "Parliamentary Speeches on National Security", "year": 2023, "source_url": null, "justification": "Places national security and territorial integration above all else.", "status": "unverified" },
+        "state": { "score": -0.9, "source_text": "Article 370 Abrogation & Bharatiya Nyaya Sanhita Speeches", "year": 2023, "source_url": null, "justification": "Pushed uniform central legal codes and strong Union authority.", "status": "unverified" },
+        "economy": { "score": -0.4, "source_text": "Cooperative Ministry & Enterprise Speeches", "year": 2023, "source_url": null, "justification": "Supports private enterprise alongside state-backed cooperatives.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Builds broad OBC-Hindu electoral coalitions without advocating caste annihilation.", "status": "unverified" },
+        "public_life": { "score": -0.6, "source_text": "Ayodhya & Temple Public Addresses", "year": 2024, "source_url": null, "justification": "Integrates cultural-religious heritage into public politics.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Lok Sabha Legislative Record (2019–2024)", "year": 2024, "source_url": null, "justification": "Operates through parliamentary majorities and statutory lawmaking.", "status": "unverified" },
+        "liberty": { "score": 0.8, "source_text": "UAPA Amendment & Security Debates (2019)", "year": 2019, "source_url": null, "justification": "Prioritises state security powers and order over individual legal exemptions.", "status": "unverified" },
+        "social_change": { "score": -0.4, "source_text": "Public Speeches", "year": 2023, "source_url": null, "justification": "Emphasises cultural continuity alongside legal modernisation.", "status": "unverified" },
+        "minority_rights": { "score": -0.9, "source_text": "Parliamentary Speeches on CAA & UCC (2019–2024)", "year": 2024, "source_url": null, "justification": "Strongly opposes separate personal laws and advocates Uniform Civil Code.", "status": "unverified" },
+        "language": { "score": -0.8, "source_text": "Parliamentary Official Language Committee Addresses (2022)", "year": 2022, "source_url": null, "justification": "Advocated Hindi as the unifying national link language.", "status": "unverified" },
+        "development": { "score": -0.6, "source_text": "Infrastructure & Border Development Speeches", "year": 2023, "source_url": null, "justification": "Prioritises rapid infrastructure and border connectivity.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "nitin_gadkari",
+      "name": "Nitin Gadkari",
+      "category": "contemporary",
+      "summary": "Union Highways Minister known for rapid infrastructure-first development, pro-enterprise pragmatism, and green-fuel advocacy.",
+      "axes": {
+        "nationhood": { "score": 0.3, "source_text": "Public Interviews & Speeches (2020–2024)", "year": 2024, "source_url": null, "justification": "Combines cultural-nationalist roots with pragmatic civic governance.", "status": "unverified" },
+        "loyalty": { "score": -0.6, "source_text": "Atmanirbhar Infrastructure Speeches", "year": 2023, "source_url": null, "justification": "Focuses on domestic industrial competitiveness and self-reliance.", "status": "unverified" },
+        "state": { "score": -0.3, "source_text": "NHAI & Centre-State Highway Projects", "year": 2023, "source_url": null, "justification": "Coordinates central highway execution with state governments.", "status": "unverified" },
+        "economy": { "score": -0.7, "source_text": "Public-Private Partnership & Industry Speeches (2022)", "year": 2022, "source_url": null, "justification": "Strong advocate of private investment, PPPs, and wealth creation.", "status": "unverified" },
+        "caste": { "score": 0.3, "source_text": "Public Speeches Rejecting Casteism (2024)", "year": 2024, "source_url": null, "justification": "Openly criticised caste-based politics in favour of merit and welfare.", "status": "unverified" },
+        "public_life": { "score": -0.2, "source_text": "Public Interviews", "year": 2023, "source_url": null, "justification": "Balances cultural ethics with pragmatic policy.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Parliamentary & Ministerial Record", "year": 2024, "source_url": null, "justification": "Strictly institutional and execution-focused.", "status": "unverified" },
+        "liberty": { "score": -0.2, "source_text": "Public Interviews", "year": 2023, "source_url": null, "justification": "Maintains open, cross-party dialogue.", "status": "unverified" },
+        "social_change": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on infrastructure and economic delivery rather than social-custom debates.", "status": "unverified" },
+        "minority_rights": { "score": -0.4, "source_text": "Public Interviews on Equality", "year": 2023, "source_url": null, "justification": "Supports uniform development without community-specific quotas.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No major language-imposition campaign.", "status": "unverified" },
+        "development": { "score": -0.9, "source_text": "National Highways & Expressway Speeches (2020–2024)", "year": 2024, "source_url": null, "justification": "Champions rapid expressway, tunnel, and port expansion alongside ethanol/EV fuels.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "tejashwi_yadav",
+      "name": "Tejashwi Yadav",
+      "category": "contemporary",
+      "summary": "RJD leader and former Bihar Deputy CM campaigning on public-sector job creation, caste census, and socialist redistribution.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "Bihar Assembly & Rally Speeches (2023–2024)", "year": 2024, "source_url": null, "justification": "Frames citizenship around constitutional equality and social justice.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on domestic Bihar and national social-justice politics.", "status": "unverified" },
+        "state": { "score": 0.5, "source_text": "Special Category Status & Federalism Speeches (2023)", "year": 2023, "source_url": null, "justification": "Demands greater fiscal autonomy and central funds for states.", "status": "unverified" },
+        "economy": { "score": 0.8, "source_text": "10 Lakh Government Jobs Campaign (2020–2024)", "year": 2024, "source_url": null, "justification": "Prioritises state-led public employment and welfare redistribution.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "Bihar Caste Survey & Quota Expansion Speeches (2023)", "year": 2023, "source_url": null, "justification": "Champions caste census and expanding reservations to dismantle upper-caste monopoly.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Public Speeches on Secularism (2024)", "year": 2024, "source_url": null, "justification": "Opposes mixing religion with governance.", "status": "unverified" },
+        "method": { "score": -0.6, "source_text": "Bihar Assembly Proceedings (2020–2024)", "year": 2024, "source_url": null, "justification": "Operates through electoral coalitions and legislative opposition.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "Speeches on Dissent & Agencies (2023)", "year": 2023, "source_url": null, "justification": "Critiques central investigative agency overreach.", "status": "unverified" },
+        "social_change": { "score": 0.7, "source_text": "Social Justice Rally Addresses (2024)", "year": 2024, "source_url": null, "justification": "Pushes rapid empowerment of backward and marginalised castes.", "status": "unverified" },
+        "minority_rights": { "score": 0.7, "source_text": "RJD Statements Against CAA/UCC (2023)", "year": 2023, "source_url": null, "justification": "Defends minority safeguards and opposes unilateral UCC.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No major language-imposition dispute.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on jobs and industrial investment in Bihar.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "akhilesh_yadav",
+      "name": "Akhilesh Yadav",
+      "category": "contemporary",
+      "summary": "Samajwadi Party president advancing the PDA (Backward, Dalit, Minority) coalition, Lohiaite socialism, and secular federalism.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Lok Sabha & PDA Rally Speeches (2024)", "year": 2024, "source_url": null, "justification": "Defends constitutional civic nationalism and secularism.", "status": "unverified" },
+        "loyalty": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on domestic UP and parliamentary politics.", "status": "unverified" },
+        "state": { "score": 0.5, "source_text": "Lok Sabha Federalism Speeches (2024)", "year": 2024, "source_url": null, "justification": "Opposes central overreach and defends state-level governance.", "status": "unverified" },
+        "economy": { "score": 0.6, "source_text": "Samajwadi Party Manifesto & Welfare Record", "year": 2024, "source_url": null, "justification": "Combines socialist welfare schemes with state infrastructure.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": "PDA & Caste Census Speeches (2024)", "year": 2024, "source_url": null, "justification": "Made caste census and proportional PDA representation central.", "status": "unverified" },
+        "public_life": { "score": 0.5, "source_text": "Lok Sabha Speeches on Secularism (2024)", "year": 2024, "source_url": null, "justification": "Opposes majoritarian religious politics in state affairs.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Lok Sabha & UP Assembly Record", "year": 2024, "source_url": null, "justification": "Committed to parliamentary and electoral politics.", "status": "unverified" },
+        "liberty": { "score": -0.5, "source_text": "Speeches Against Bulldozer Actions & Encounters (2024)", "year": 2024, "source_url": null, "justification": "Opposed extra-judicial demolitions and policing curbs on rights.", "status": "unverified" },
+        "social_change": { "score": 0.6, "source_text": "PDA Social Justice Speeches (2024)", "year": 2024, "source_url": null, "justification": "Advocates social equity for backward classes and minorities.", "status": "unverified" },
+        "minority_rights": { "score": 0.7, "source_text": "Lok Sabha Speeches on Minority Protections (2024)", "year": 2024, "source_url": null, "justification": "Defends minority rights and opposes unilateral UCC.", "status": "unverified" },
+        "language": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "No major Hindi/English imposition conflict.", "status": "unverified" },
+        "development": { "score": -0.4, "source_text": "Agra-Lucknow Expressway & Metro Record", "year": 2016, "source_url": null, "justification": "Prioritised expressway and urban infrastructure growth.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "chandrababu_naidu",
+      "name": "N. Chandrababu Naidu",
+      "category": "contemporary",
+      "summary": "Andhra Pradesh CM and TDP chief championing tech-led private capitalism, rapid urban growth, and regional coalition federalism.",
+      "axes": {
+        "nationhood": { "score": -0.5, "source_text": "Public Speeches on Pluralism & Development", "year": 2024, "source_url": null, "justification": "Focuses on civic economic modernisation across communities.", "status": "unverified" },
+        "loyalty": { "score": 0.2, "source_text": "Global Investor & Davos Speeches", "year": 2024, "source_url": null, "justification": "Embraces global capital and international tech partnerships.", "status": "unverified" },
+        "state": { "score": 0.6, "source_text": "AP Special Status & Federalism Speeches (2018–2024)", "year": 2024, "source_url": null, "justification": "Consistently defends state fiscal autonomy and regional bargaining power.", "status": "unverified" },
+        "economy": { "score": -0.8, "source_text": "Vision 2020 & Amaravati Investor Speeches", "year": 2024, "source_url": null, "justification": "One of India's most vocal pro-market, IT, and private-capital reformers.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Uses targeted welfare and backward-class outreach without caste-annihilation theory.", "status": "unverified" },
+        "public_life": { "score": 0.4, "source_text": "Governance Speeches", "year": 2024, "source_url": null, "justification": "Prioritises technocratic, data-driven governance.", "status": "unverified" },
+        "method": { "score": -0.9, "source_text": "AP Legislative Assembly Record", "year": 2024, "source_url": null, "justification": "Strictly constitutional, coalition-based, and institutional.", "status": "unverified" },
+        "liberty": { "score": -0.3, "source_text": "Public Speeches on Civil & Economic Freedom", "year": 2023, "source_url": null, "justification": "Supports business freedom and democratic opposition.", "status": "unverified" },
+        "social_change": { "score": 0.4, "source_text": "DWCRA Women's Self-Help & Tech Reform", "year": 2024, "source_url": null, "justification": "Uses market access and education for social mobility.", "status": "unverified" },
+        "minority_rights": { "score": 0.5, "source_text": "TDP Minority Welfare & Urdu/Haj Assurances (2024)", "year": 2024, "source_url": null, "justification": "Maintains minority welfare assurances within NDA.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "Telugu Pride & English-Medium Education Policy", "year": 2024, "source_url": null, "justification": "Defends regional Telugu identity alongside global English.", "status": "unverified" },
+        "development": { "score": -0.8, "source_text": "Amaravati Capital & Industrial Corridor Speeches (2024)", "year": 2024, "source_url": null, "justification": "Strongly prioritises rapid urban, port, and industrial growth.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "kt_rama_rao",
+      "name": "K. T. Rama Rao",
+      "category": "contemporary",
+      "summary": "BRS working president combining pro-business tech investment, regional Telangana federalism, and linguistic autonomy.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "Public Lectures & Interviews (2021–2024)", "year": 2024, "source_url": null, "justification": "Champions pluralist, secular constitutionalism.", "status": "unverified" },
+        "loyalty": { "score": 0.4, "source_text": "Davos & Global Tech Summit Speeches (2023)", "year": 2023, "source_url": null, "justification": "Actively courts global investment and cosmopolitan urbanism.", "status": "unverified" },
+        "state": { "score": 0.8, "source_text": "Speeches on Cooperative Federalism & State Rights (2022–2024)", "year": 2024, "source_url": null, "justification": "Fiercely opposes central fiscal and legislative centralisation.", "status": "unverified" },
+        "economy": { "score": -0.6, "source_text": "TS-iPASS & Hyderabad Tech Policy Speeches (2023)", "year": 2023, "source_url": null, "justification": "Strongly pro-enterprise and startup-friendly alongside state farmer welfare.", "status": "unverified" },
+        "caste": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on Dalit Bandhu welfare without a distinct caste-annihilation doctrine.", "status": "unverified" },
+        "public_life": { "score": 0.6, "source_text": "Public Interviews on Secularism (2023)", "year": 2023, "source_url": null, "justification": "Advocates secular, modernising public policy.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Telangana Assembly & Parliamentary Record", "year": 2024, "source_url": null, "justification": "Operates through legislative governance and electoral politics.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "Public Interviews (2024)", "year": 2024, "source_url": null, "justification": "Defends urban personal freedoms and pluralism.", "status": "unverified" },
+        "social_change": { "score": 0.5, "source_text": "Tech & Urban Modernisation Speeches", "year": 2023, "source_url": null, "justification": "Supports progressive social modernisation.", "status": "unverified" },
+        "minority_rights": { "score": 0.6, "source_text": "BRS Statements Against CAA/UCC (2023)", "year": 2023, "source_url": null, "justification": "Defends minority rights and opposes unilateral UCC.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": "Speeches Opposing Hindi Imposition (2022)", "year": 2022, "source_url": null, "justification": "Opposed forcing Hindi on southern states; defended Telugu and Urdu.", "status": "unverified" },
+        "development": { "score": -0.6, "source_text": "Hyderabad Pharma, IT & Kaleshwaram Speeches (2023)", "year": 2023, "source_url": null, "justification": "Prioritises rapid industrial and urban infrastructure growth.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "k_annamalai",
+      "name": "K. Annamalai",
+      "category": "contemporary",
+      "summary": "Tamil Nadu BJP leader blending Hindutva cultural nationalism, uniform law, and market aspiration with Tamil civilisational pride.",
+      "axes": {
+        "nationhood": { "score": 0.7, "source_text": "En Mann En Makkal & Public Speeches (2023–2024)", "year": 2024, "source_url": null, "justification": "Presents Tamil culture as integral to a unified Hindu/Indian civilisational nation.", "status": "unverified" },
+        "loyalty": { "score": -0.8, "source_text": "Public Interviews & Speeches (2023–2024)", "year": 2024, "source_url": null, "justification": "Places national integration and security first.", "status": "unverified" },
+        "state": { "score": -0.5, "source_text": "Speeches Critiquing Dravidian Separatism (2024)", "year": 2024, "source_url": null, "justification": "Favours strong Union integration over state-autonomy confrontation.", "status": "unverified" },
+        "economy": { "score": -0.6, "source_text": "Interviews on Youth Entrepreneurship & Growth (2023)", "year": 2023, "source_url": null, "justification": "Advocates private enterprise, manufacturing, and market-led jobs.", "status": "unverified" },
+        "caste": { "score": 0.4, "source_text": "Speeches on Social Harmony (2023)", "year": 2023, "source_url": null, "justification": "Opposes caste divisions while rejecting Periyarist anti-Hindu framing.", "status": "unverified" },
+        "public_life": { "score": -0.6, "source_text": "Temple Heritage & Public Addresses (2024)", "year": 2024, "source_url": null, "justification": "Champions Hindu spiritual heritage in public life.", "status": "unverified" },
+        "method": { "score": -0.7, "source_text": "Electoral Campaigns & Interviews (2024)", "year": 2024, "source_url": null, "justification": "Operates through constitutional electoral mobilisation.", "status": "unverified" },
+        "liberty": { "score": 0.4, "source_text": "Speeches on National Security & Order", "year": 2023, "source_url": null, "justification": "Prioritises strong policing and national cohesion.", "status": "unverified" },
+        "social_change": { "score": -0.3, "source_text": "Public Speeches (2023)", "year": 2023, "source_url": null, "justification": "Defends traditional spiritual heritage against Dravidian rationalism.", "status": "unverified" },
+        "minority_rights": { "score": -0.8, "source_text": "Speeches Supporting UCC & Ending Appeasement (2023)", "year": 2023, "source_url": null, "justification": "Supports Uniform Civil Code and opposes group-specific exemptions.", "status": "unverified" },
+        "language": { "score": 0.2, "source_text": "Interviews on Tamil & Three-Language Policy (2024)", "year": 2024, "source_url": null, "justification": "Defends Tamil primacy alongside voluntary multilingualism.", "status": "unverified" },
+        "development": { "score": -0.7, "source_text": "TN Infrastructure & Industrial Speeches (2024)", "year": 2024, "source_url": null, "justification": "Prioritises rapid industrial and port growth.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "mahua_moitra",
+      "name": "Mahua Moitra",
+      "category": "contemporary",
+      "summary": "TMC Lok Sabha MP known for sharp parliamentary speeches defending constitutional secularism, civil liberties, and anti-cronyism.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": "Lok Sabha Maiden Speech on Seven Signs of Fascism (June 2019)", "year": 2019, "source_url": null, "justification": "Fiercely defends pluralist civic constitutionalism.", "status": "unverified" },
+        "loyalty": { "score": 0.3, "source_text": "Parliamentary & International Interviews (2023)", "year": 2023, "source_url": null, "justification": "Aligns with global liberal-democratic norms.", "status": "unverified" },
+        "state": { "score": 0.7, "source_text": "Lok Sabha Federalism Speeches (2021–2024)", "year": 2024, "source_url": null, "justification": "Opposes central agency and fiscal overreach against states.", "status": "unverified" },
+        "economy": { "score": 0.5, "source_text": "Lok Sabha Speeches Against Crony Capitalism (2023)", "year": 2023, "source_url": null, "justification": "Critiques corporate monopolies and favours stronger regulation and welfare.", "status": "unverified" },
+        "caste": { "score": 0.6, "source_text": "Parliamentary Social Justice Interventions (2024)", "year": 2024, "source_url": null, "justification": "Supports affirmative action and dismantling caste hierarchy.", "status": "unverified" },
+        "public_life": { "score": 0.8, "source_text": "Lok Sabha Speeches on Secularism (2019–2024)", "year": 2024, "source_url": null, "justification": "Insists on strict separation of religious majoritarianism from the state.", "status": "unverified" },
+        "method": { "score": -0.8, "source_text": "Lok Sabha & Supreme Court Petitions (2023–2024)", "year": 2024, "source_url": null, "justification": "Relies on parliamentary debate and constitutional courts.", "status": "unverified" },
+        "liberty": { "score": -0.9, "source_text": "Lok Sabha Speeches on Free Speech & Dissent (2019–2024)", "year": 2024, "source_url": null, "justification": "Vocal defender of free speech, press freedom, and individual rights.", "status": "unverified" },
+        "social_change": { "score": 0.8, "source_text": "Public Speeches on Gender & Equality (2023)", "year": 2023, "source_url": null, "justification": "Champions progressive gender and social reform.", "status": "unverified" },
+        "minority_rights": { "score": 0.8, "source_text": "Lok Sabha CAA & Minority Rights Speeches (2019–2024)", "year": 2024, "source_url": null, "justification": "Defends minority constitutional protections against majoritarian laws.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": "Speeches on Bengali & Linguistic Pluralism (2022)", "year": 2022, "source_url": null, "justification": "Opposes Hindi imposition and defends regional languages.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on corporate governance and regulation rather than ecological-limits theory.", "status": "unverified" }
+      }
     }
   ],
   "ideologies": [
