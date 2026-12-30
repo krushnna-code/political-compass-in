@@ -16,42 +16,54 @@ function formatPole(score: number, left: string, right: string): string {
     : `${right} (+${score.toFixed(2)})`;
 }
 
-function WhyThisMatch({
-  label,
-  match,
+function SingleFigureMatch({
+  figure,
   onOpenThinker,
 }: {
-  label: string;
-  match: FigureMatch;
+  figure: FigureMatch;
   onOpenThinker: (id: string) => void;
 }) {
   return (
     <div className="match-card">
-      <div className="kicker">{label}</div>
-      <h2 className="match-name">{match.name}</h2>
-      <p className="small muted" style={{ margin: '0.25rem 0 1rem' }}>
-        Average gap {match.avgGap.toFixed(2)} across {match.comparedAxes} axes in
-        common.{' '}
-        <button
-          type="button"
-          className="btn-ghost"
-          style={{ padding: 0, color: 'var(--action)' }}
-          onClick={() => onOpenThinker(match.id)}
-        >
-          Read profile &rarr;
-        </button>
-      </p>
+      <div className="match-hero">
+        <div className="match-portrait-wrap">
+          <img
+            src={figure.portrait}
+            alt={figure.name}
+            className="match-portrait"
+          />
+        </div>
+        <div className="match-header-copy">
+          <div className="kicker">Closest Match &middot; {figure.category}</div>
+          <h1 id="result-heading" className="result-thinker">
+            {figure.name}
+          </h1>
+          <p style={{ margin: '0.25rem 0 0.6rem' }}>{figure.summary}</p>
+          <p className="small muted" style={{ margin: 0 }}>
+            Ideological distance {figure.distance.toFixed(2)} across{' '}
+            {figure.comparedAxes} axes in common.{' '}
+            <button
+              type="button"
+              className="btn-ghost"
+              style={{ padding: 0, color: 'var(--action)' }}
+              onClick={() => onOpenThinker(figure.id)}
+            >
+              Read sourced profile &rarr;
+            </button>
+          </p>
+        </div>
+      </div>
 
-      <div className="why-grid">
+      <div className="why-grid" style={{ marginTop: '1.25rem' }}>
         <div>
           <div className="fact-label">3 Closest Agreements</div>
           <ul className="why-list">
-            {match.agreements.map((c) => (
+            {figure.agreements.map((c) => (
               <li key={c.axisId}>
                 <strong>{c.axisName}</strong>
                 <span className="small muted">
                   You: {formatPole(c.userScore, c.left, c.right)} &middot;{' '}
-                  {match.name}: {formatPole(c.figureScore, c.left, c.right)}
+                  {figure.name}: {formatPole(c.figureScore, c.left, c.right)}
                 </span>
               </li>
             ))}
@@ -60,12 +72,12 @@ function WhyThisMatch({
         <div>
           <div className="fact-label">2 Sharpest Disagreements</div>
           <ul className="why-list">
-            {match.disagreements.map((c) => (
+            {figure.disagreements.map((c) => (
               <li key={c.axisId}>
                 <strong>{c.axisName}</strong>
                 <span className="small muted">
                   You: {formatPole(c.userScore, c.left, c.right)} &middot;{' '}
-                  {match.name}: {formatPole(c.figureScore, c.left, c.right)}
+                  {figure.name}: {formatPole(c.figureScore, c.left, c.right)}
                 </span>
               </li>
             ))}
@@ -113,13 +125,11 @@ export function ResultPage({
   }, [showCardPreview, result, siteHost]);
 
   const buildShareText = () => {
-    if (result.isMixed) {
+    if (result.isMixed || !result.nearestFigure) {
       return `My political profile came back Mixed across 12 axes. See where you stand:`;
     }
-    const hist = result.nearestHistorical?.name ?? 'Mixed';
-    const cont = result.nearestContemporary?.name ?? 'Mixed';
     const topTradition = result.ideologyMix[0];
-    return `Nearest historical: ${hist} | Nearest contemporary: ${cont} | Top tradition: ${topTradition.name} (${Math.round(topTradition.percentage)}%).`;
+    return `My closest match is ${result.nearestFigure.name} (top tradition: ${topTradition.name}, ${Math.round(topTradition.percentage)}%). Which Indian political figure are you?`;
   };
 
   const triggerDownload = (blob: Blob) => {
@@ -163,7 +173,7 @@ export function ResultPage({
         navigator.canShare({ files: [file] })
       ) {
         await navigator.share({
-          title: 'Which Political Figure Are You?',
+          title: 'Which Indian Political Figure Are You?',
           text,
           url: siteUrl,
           files: [file],
@@ -190,7 +200,7 @@ export function ResultPage({
 
   return (
     <section aria-labelledby="result-heading">
-      {result.isMixed ? (
+      {result.isMixed || !result.nearestFigure ? (
         <>
           <div className="kicker">Position Profile</div>
           <h1 id="result-heading" className="result-thinker">
@@ -198,35 +208,14 @@ export function ResultPage({
           </h1>
           <p className="muted">
             Most of your axis scores sit near the centre (or fewer than 8 axes
-            were answered), so no single historical or contemporary figure is a
-            close match.
+            were answered), so no single figure stands out as a close match.
           </p>
         </>
       ) : (
-        <>
-          <div className="kicker">Your Closest Matches</div>
-          <h1 id="result-heading" style={{ marginBottom: '1.25rem' }}>
-            {result.nearestHistorical?.name ?? 'Mixed'} &amp;{' '}
-            {result.nearestContemporary?.name ?? 'Mixed'}
-          </h1>
-
-          <div className="dual-matches">
-            {result.nearestHistorical && (
-              <WhyThisMatch
-                label="Nearest Historical"
-                match={result.nearestHistorical}
-                onOpenThinker={onOpenThinker}
-              />
-            )}
-            {result.nearestContemporary && (
-              <WhyThisMatch
-                label="Nearest Contemporary"
-                match={result.nearestContemporary}
-                onOpenThinker={onOpenThinker}
-              />
-            )}
-          </div>
-        </>
+        <SingleFigureMatch
+          figure={result.nearestFigure}
+          onOpenThinker={onOpenThinker}
+        />
       )}
 
       <div className="actions-row">
@@ -335,6 +324,41 @@ export function ResultPage({
 
         {showBreakdown && (
           <div style={{ marginTop: '1.5rem' }}>
+            {result.figureDistances.length > 0 && (
+              <div style={{ marginBottom: '2rem' }}>
+                <h3>Closest figures</h3>
+                <ul className="runner-up-list">
+                  {result.figureDistances.slice(0, 5).map((f) => (
+                    <li key={f.id} className="runner-up-item">
+                      <div className="runner-up-left">
+                        <img
+                          src={f.portrait}
+                          alt=""
+                          className="mini-portrait"
+                        />
+                        <button
+                          type="button"
+                          className="btn-ghost"
+                          style={{
+                            padding: 0,
+                            color: 'var(--ink)',
+                            fontWeight: 600,
+                          }}
+                          onClick={() => onOpenThinker(f.id)}
+                        >
+                          {f.name}
+                        </button>
+                        <span className="small muted">({f.category})</span>
+                      </div>
+                      <span className="muted small">
+                        Dist {f.distance.toFixed(2)} ({f.comparedAxes} axes)
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             <h3>Your 12 axes</h3>
             {AXES.map((axis) => {
               const score = result.axisScores[axis.id];

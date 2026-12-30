@@ -27,13 +27,13 @@ export function HomePage({
     <section aria-labelledby="home-title">
       <div className="hero-grid">
         <div>
-          <div className="kicker">12 Axes &bull; 30 Figures</div>
+          <div className="kicker">12 Axes &bull; 36 Figures</div>
           <h1 id="home-title" className="hero-title">
-            Which Political Figure Are You?
+            Which Indian Political Figure Are You?
           </h1>
           <p className="lead">
-            Answer plain-English statements to find your closest historical
-            thinker, contemporary Indian figure, and political tradition mix.
+            Answer plain-English statements to find the Indian political figure
+            and tradition closest to your positions across all four quadrants.
           </p>
 
           <div className="mode-selector" role="group" aria-label="Test length">
@@ -200,9 +200,10 @@ export function HomePage({
         </div>
         <div>
           <div className="fact-label">Figures</div>
-          <div className="fact-value">30 profiles</div>
+          <div className="fact-value">36 profiles</div>
           <div className="small muted">
-            19 historical thinkers and 11 contemporary Indian political figures.
+            Spanning classical liberals, socialists, conservatives, cultural
+            nationalists, and Gandhians.
           </div>
         </div>
         <div>

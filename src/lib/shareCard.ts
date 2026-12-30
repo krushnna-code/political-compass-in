@@ -27,6 +27,16 @@ function wrapText(
   return lines;
 }
 
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
 export async function generateShareCardBlob(
   result: ScoringResult,
   siteUrl: string
@@ -60,7 +70,7 @@ export async function generateShareCardBlob(
   let y = 104;
   ctx.fillStyle = '#141518';
   ctx.font = '600 32px "Newsreader", Georgia, serif';
-  ctx.fillText('Which Political Figure Are You?', PAD_X, y);
+  ctx.fillText('Which Indian Political Figure Are You?', PAD_X, y);
 
   y += 24;
   ctx.strokeStyle = '#141518';
@@ -70,9 +80,9 @@ export async function generateShareCardBlob(
   ctx.lineTo(CARD_W - PAD_X, y);
   ctx.stroke();
 
-  // Dual figure matches (Historical + Contemporary) or Mixed
-  y += 58;
-  if (result.isMixed) {
+  // Single Nearest Figure + Portrait (or Mixed)
+  y += 56;
+  if (result.isMixed || !result.nearestFigure) {
     ctx.fillStyle = '#525760';
     ctx.font = '600 22px "Source Sans 3", sans-serif';
     ctx.fillText('POSITION PROFILE', PAD_X, y);
@@ -83,44 +93,58 @@ export async function generateShareCardBlob(
     ctx.fillText('Mixed', PAD_X, y);
     y += 42;
   } else {
-    const colW = (CONTENT_W - 36) / 2;
-    const rightX = PAD_X + colW + 36;
+    const figure = result.nearestFigure;
+    const portraitSize = 156;
+    const portraitX = CARD_W - PAD_X - portraitSize;
+    const portraitY = y - 14;
+    const textMaxW = CONTENT_W - portraitSize - 32;
 
     ctx.fillStyle = '#525760';
     ctx.font = '600 20px "Source Sans 3", sans-serif';
-    ctx.fillText('NEAREST HISTORICAL', PAD_X, y);
-    ctx.fillText('NEAREST CONTEMPORARY', rightX, y);
+    ctx.fillText(
+      `CLOSEST MATCH · ${figure.category.toUpperCase()}`,
+      PAD_X,
+      y
+    );
 
-    // Vertical divider
-    ctx.strokeStyle = '#D5D0C3';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(PAD_X + colW + 18, y - 16);
-    ctx.lineTo(PAD_X + colW + 18, y + 126);
-    ctx.stroke();
+    const portraitImg = await loadImage(figure.portrait);
+    if (portraitImg) {
+      // Hard offset shadow + crisp ink border around portrait
+      ctx.fillStyle = '#141518';
+      ctx.fillRect(portraitX + 6, portraitY + 6, portraitSize, portraitSize);
 
-    const histName = result.nearestHistorical?.name ?? 'Mixed';
-    const contName = result.nearestContemporary?.name ?? 'Mixed';
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(portraitX, portraitY, portraitSize, portraitSize);
+      ctx.clip();
+
+      const scale = Math.max(
+        portraitSize / portraitImg.width,
+        portraitSize / portraitImg.height
+      );
+      const drawW = portraitImg.width * scale;
+      const drawH = portraitImg.height * scale;
+      const drawX = portraitX + (portraitSize - drawW) / 2;
+      const drawY = portraitY + (portraitSize - drawH) / 4;
+      ctx.drawImage(portraitImg, drawX, drawY, drawW, drawH);
+      ctx.restore();
+
+      ctx.strokeStyle = '#141518';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(portraitX, portraitY, portraitSize, portraitSize);
+    }
 
     ctx.fillStyle = '#141518';
-    ctx.font = '600 48px "Newsreader", Georgia, serif';
+    ctx.font = '600 66px "Newsreader", Georgia, serif';
+    const nameLines = wrapText(ctx, figure.name, textMaxW).slice(0, 2);
 
-    const histLines = wrapText(ctx, histName, colW).slice(0, 2);
-    const contLines = wrapText(ctx, contName, colW).slice(0, 2);
-
-    let hy = y + 60;
-    for (const line of histLines) {
-      ctx.fillText(line, PAD_X, hy);
-      hy += 54;
+    let ny = y + 72;
+    for (const line of nameLines) {
+      ctx.fillText(line, PAD_X, ny);
+      ny += 74;
     }
 
-    let cy = y + 60;
-    for (const line of contLines) {
-      ctx.fillText(line, rightX, cy);
-      cy += 54;
-    }
-
-    y = Math.max(hy, cy) + 8;
+    y = Math.max(ny, portraitY + portraitSize) + 28;
   }
 
   // Rule

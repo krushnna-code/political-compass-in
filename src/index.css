@@ -812,3 +812,76 @@ h3 {
   background-color: var(--accent-highlight);
   color: #141518;
 }
+
+/* Figure Portraits */
+.match-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.match-portrait-wrap,
+.profile-portrait-wrap {
+  flex-shrink: 0;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  background: var(--surface-subtle);
+}
+
+.match-portrait {
+  display: block;
+  width: 124px;
+  height: 148px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.profile-header-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.profile-portrait {
+  display: block;
+  width: 112px;
+  height: 132px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.index-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.index-portrait {
+  flex-shrink: 0;
+  width: 52px;
+  height: 60px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid var(--ink);
+}
+
+.runner-up-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mini-portrait {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid var(--ink);
+}
+
+@media (max-width: 520px) {
+  .match-hero,
+  .profile-header-row {
+    flex-direction: column;
+  }
+}

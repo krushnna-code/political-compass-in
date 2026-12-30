@@ -31,15 +31,17 @@ export function MethodPage() {
       </div>
 
       <div className="rule-top">
-        <h2>2. Historical &amp; Contemporary Matches</h2>
+        <h2>2. Nearest Figure (RMSE Distance)</h2>
         <p>
           Each figure is coded only where a real primary source exists;
           uncertain axes are left as <code>null</code>. A figure must share at
           least <strong>{minThinkerCodedAxes} of 12 axes</strong> with your
-          answered axes to qualify. Your result reports both your nearest
-          historical figure and your nearest contemporary figure, along with{' '}
-          <strong>Why this match</strong> (your 3 closest agreements and 2
-          sharpest disagreements).
+          answered axes to qualify. Your single closest match is chosen by
+          root-mean-square ideological distance{' '}
+          <code>sqrt(mean((you - figure)^2))</code>, so sharp disagreements on
+          defining axes separate figures accurately rather than averaging out.
+          Your result also shows <strong>Why this match</strong> (your 3 closest
+          agreements and 2 sharpest disagreements).
         </p>
         <p>
           If most of your axis scores sit near <code>0</code> (or fewer than{' '}

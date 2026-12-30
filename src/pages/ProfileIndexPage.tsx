@@ -37,18 +37,36 @@ export function ProfileIndexPage({
           &larr; All {title.toLowerCase()}
         </button>
 
-        {selected.category && (
-          <div className="kicker" style={{ display: 'inline-block', marginBottom: '0.75rem' }}>
-            {selected.category}
+        <div className={selected.category ? 'profile-header-row' : undefined}>
+          {selected.category && (
+            <div className="profile-portrait-wrap">
+              <img
+                src={`/portraits/${selected.id}.jpg`}
+                alt={selected.name}
+                className="profile-portrait"
+              />
+            </div>
+          )}
+          <div>
+            {selected.category && (
+              <div
+                className="kicker"
+                style={{ display: 'inline-block', marginBottom: '0.65rem' }}
+              >
+                {selected.category}
+              </div>
+            )}
+            <h1 id="profile-title">{selected.name}</h1>
+            <p className="lead" style={{ marginBottom: '0.75rem' }}>
+              {selected.summary}
+            </p>
+            <p className="small muted" style={{ margin: 0 }}>
+              Coded on {codedCount} of {AXES.length} axes. Entries marked{' '}
+              <code>unverified</code> are provisional editorial codings awaiting
+              primary-link verification.
+            </p>
           </div>
-        )}
-        <h1 id="profile-title">{selected.name}</h1>
-        <p className="lead">{selected.summary}</p>
-        <p className="small muted">
-          Coded on {codedCount} of {AXES.length} axes. Entries marked{' '}
-          <code>unverified</code> are provisional editorial codings awaiting
-          primary-link verification.
-        </p>
+        </div>
 
         <div className="rule-top">
           {AXES.map((axis) => {
@@ -145,16 +163,25 @@ export function ProfileIndexPage({
               className="index-btn"
               onClick={() => onSelect(entry.id)}
             >
-              <div>
-                <div className="index-title">{entry.name}</div>
-                <div className="small muted" style={{ marginTop: '0.25rem' }}>
-                  {entry.summary}
-                </div>
-                <div className="small muted" style={{ marginTop: '0.35rem' }}>
-                  {codedCount}/{AXES.length} axes coded &middot;{' '}
-                  {verifiedCount > 0
-                    ? `${verifiedCount} verified`
-                    : 'unverified'}
+              <div className="index-left">
+                {entry.category && (
+                  <img
+                    src={`/portraits/${entry.id}.jpg`}
+                    alt=""
+                    className="index-portrait"
+                  />
+                )}
+                <div>
+                  <div className="index-title">{entry.name}</div>
+                  <div className="small muted" style={{ marginTop: '0.25rem' }}>
+                    {entry.summary}
+                  </div>
+                  <div className="small muted" style={{ marginTop: '0.35rem' }}>
+                    {codedCount}/{AXES.length} axes coded &middot;{' '}
+                    {verifiedCount > 0
+                      ? `${verifiedCount} verified`
+                      : 'unverified'}
+                  </div>
                 </div>
               </div>
               <span
