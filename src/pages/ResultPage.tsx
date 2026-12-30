@@ -84,6 +84,18 @@ function SingleFigureMatch({
           </ul>
         </div>
       </div>
+
+      <div className="card-trademark">
+        Made by{' '}
+        <a
+          href="https://x.com/Krushnx"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @Krushnx
+        </a>{' '}
+        on X
+      </div>
     </div>
   );
 }

@@ -944,3 +944,36 @@ h3 {
   font-size: 1.35rem;
   font-weight: 600;
 }
+
+/* Visible Byline Strip & Card Trademark */
+.byline-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  margin-top: 1.25rem;
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background: var(--surface-subtle);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.byline-strip a {
+  font-weight: 700;
+}
+
+.card-trademark {
+  margin-top: 1.15rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--rule);
+  text-align: right;
+  font-size: 0.78rem;
+  color: var(--grey);
+}
+
+.card-trademark a {
+  font-weight: 600;
+}

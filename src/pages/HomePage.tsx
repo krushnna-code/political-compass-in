@@ -104,18 +104,24 @@ export function HomePage({
           <p className="muted small" style={{ marginTop: '1.125rem' }}>
             No login or tracking &mdash; answers stay on your device.
           </p>
-          <p className="small muted" style={{ marginTop: '0.5rem' }}>
-            Made by{' '}
-            <a
-              href="https://x.com/Krushnx"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              @Krushnx
-            </a>{' '}
-            on X &middot; Contact:{' '}
-            <a href="mailto:krushna.op@gmail.com">krushna.op@gmail.com</a>
-          </p>
+          <div className="byline-strip">
+            <span>
+              Made by{' '}
+              <a
+                href="https://x.com/Krushnx"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @Krushnx
+              </a>{' '}
+              on X
+            </span>
+            <span aria-hidden="true">&middot;</span>
+            <span>
+              Contact:{' '}
+              <a href="mailto:krushna.op@gmail.com">krushna.op@gmail.com</a>
+            </span>
+          </div>
         </div>
 
         <div className="hero-art" aria-hidden="true">
