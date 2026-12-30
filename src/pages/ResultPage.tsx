@@ -312,6 +312,19 @@ export function ResultPage({
         <blockquote className="tension-quote">{result.tension}</blockquote>
       </div>
 
+      <p className="small muted" style={{ marginTop: '1.5rem' }}>
+        Made by{' '}
+        <a
+          href="https://x.com/Krushnx"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          @Krushnx
+        </a>{' '}
+        on X &middot; Contact:{' '}
+        <a href="mailto:krushna.op@gmail.com">krushna.op@gmail.com</a>
+      </p>
+
       <div className="rule-top">
         <button
           type="button"
