@@ -902,6 +902,86 @@
         "language": { "score": 0.8, "source_text": "Speeches on Bengali & Linguistic Pluralism (2022)", "year": 2022, "source_url": null, "justification": "Opposes Hindi imposition and defends regional languages.", "status": "unverified" },
         "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focuses on corporate governance and regulation rather than ecological-limits theory.", "status": "unverified" }
       }
+    },
+    {
+      "id": "charu_majumdar",
+      "name": "Charu Majumdar",
+      "category": "historical",
+      "summary": "Founder of the CPI(ML) and leader of the 1967 Naxalbari uprising who advocated armed peasant revolution and agrarian class overthrow.",
+      "axes": {
+        "nationhood": { "score": -0.7, "source_text": "Historic Eight Documents", "year": 1967, "source_url": null, "justification": "Viewed the Indian state through class struggle rather than cultural or bourgeois nationalism.", "status": "unverified" },
+        "loyalty": { "score": 0.8, "source_text": "Historic Eight Documents", "year": 1967, "source_url": null, "justification": "Anchored politics in proletarian internationalism.", "status": "unverified" },
+        "state": { "score": -0.6, "source_text": "CPI(ML) Programme", "year": 1969, "source_url": null, "justification": "Sought a centralised revolutionary party state paired with peasant committees.", "status": "unverified" },
+        "economy": { "score": 1.0, "source_text": "Historic Eight Documents", "year": 1965, "source_url": null, "justification": "Called for total seizure of landlord land and abolition of private capital.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "Naxalbari Agrarian Struggle Writings", "year": 1968, "source_url": null, "justification": "Targeted feudal caste-landlord oppression through militant peasant mobilisation.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Historic Eight Documents", "year": 1967, "source_url": null, "justification": "Committed to strict Marxist-Leninist materialism.", "status": "unverified" },
+        "method": { "score": 1.0, "source_text": "Historic Eight Documents", "year": 1967, "source_url": null, "justification": "Rejected parliamentary participation in favour of armed revolutionary struggle.", "status": "unverified" },
+        "liberty": { "score": 0.7, "source_text": "CPI(ML) Organisational Writings", "year": 1969, "source_url": null, "justification": "Subordinated individual liberal rights to revolutionary discipline.", "status": "unverified" },
+        "social_change": { "score": 1.0, "source_text": "Historic Eight Documents", "year": 1967, "source_url": null, "justification": "Demanded total rupture with feudal and semi-colonial social order.", "status": "unverified" },
+        "minority_rights": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Addressed oppression primarily through class and nationality struggles.", "status": "unverified" },
+        "language": { "score": 0.6, "source_text": "Liberation Journal Writings", "year": 1969, "source_url": null, "justification": "Recognised oppressed nationalities and regional languages.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on agrarian revolution rather than modern ecological-limits theory.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "mn_roy",
+      "name": "M. N. Roy",
+      "category": "historical",
+      "summary": "Co-founder of the Communist Party of India and later theorist of Radical Humanism, combining cosmopolitan rationalism with decentralised democracy.",
+      "axes": {
+        "nationhood": { "score": -0.9, "source_text": "India in Transition", "year": 1922, "source_url": null, "justification": "Rejected cultural and religious nationalism in favour of civic human freedom.", "status": "unverified" },
+        "loyalty": { "score": 0.9, "source_text": "New Humanism: A Manifesto", "year": 1947, "source_url": null, "justification": "Championed cosmopolitan world-citizenship above national boundaries.", "status": "unverified" },
+        "state": { "score": 0.7, "source_text": "Draft Constitution of Free India / New Humanism", "year": 1944, "source_url": null, "justification": "Proposed organised democracy through local People's Committees.", "status": "unverified" },
+        "economy": { "score": 0.7, "source_text": "People's Plan for Economic Development", "year": 1944, "source_url": null, "justification": "Advocated cooperative socialism and public control of key sectors.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "India in Transition", "year": 1922, "source_url": null, "justification": "Attacked caste hierarchy as a feudal barrier to human emancipation.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Reason, Romanticism and Revolution", "year": 1952, "source_url": null, "justification": "Uncompromising philosophical materialist and rationalist.", "status": "unverified" },
+        "method": { "score": 0.3, "source_text": "India in Transition / New Humanism", "year": 1947, "source_url": null, "justification": "Moved from revolutionary communism to grass-roots educational transformation.", "status": "unverified" },
+        "liberty": { "score": -0.8, "source_text": "New Humanism: A Manifesto", "year": 1947, "source_url": null, "justification": "Made individual sovereignty and freedom from state/party dogma central.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Reason, Romanticism and Revolution", "year": 1952, "source_url": null, "justification": "Called for a philosophical renaissance dismantling inherited orthodoxy.", "status": "unverified" },
+        "minority_rights": { "score": 0.2, "source_text": "Draft Constitution of Free India", "year": 1944, "source_url": null, "justification": "Defended minority safety alongside universal human rights.", "status": "unverified" },
+        "language": { "score": 0.6, "source_text": "Draft Constitution of Free India", "year": 1944, "source_url": null, "justification": "Backed linguistic provinces and local self-government.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on human-centred cooperative planning.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "bt_ranadive",
+      "name": "B. T. Ranadive",
+      "category": "historical",
+      "summary": "Marxist-Leninist leader and CPI/CPI(M) General Secretary who led militant working-class strikes and the 1948 Calcutta Thesis.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "Calcutta Thesis (CPI Second Congress)", "year": 1948, "source_url": null, "justification": "Defined solidarity by working-class emancipation over cultural identity.", "status": "unverified" },
+        "loyalty": { "score": 0.8, "source_text": "Calcutta Thesis", "year": 1948, "source_url": null, "justification": "Committed to international proletarian solidarity.", "status": "unverified" },
+        "state": { "score": -0.8, "source_text": "BTR Selected Writings", "year": 1948, "source_url": null, "justification": "Advocated democratic centralism and a centralised socialist state.", "status": "unverified" },
+        "economy": { "score": 1.0, "source_text": "BTR Selected Writings", "year": 1948, "source_url": null, "justification": "Demanded complete nationalisation of industry and abolition of landlordism.", "status": "unverified" },
+        "caste": { "score": 0.8, "source_text": "Caste, Class and Property Relations", "year": 1979, "source_url": null, "justification": "Linked the destruction of caste hierarchy to agrarian and class revolution.", "status": "unverified" },
+        "public_life": { "score": 1.0, "source_text": "Marxist Writings on Secularism", "year": 1979, "source_url": null, "justification": "Held to strict materialist secularism.", "status": "unverified" },
+        "method": { "score": 0.9, "source_text": "Calcutta Thesis / Trade Union Strikes", "year": 1948, "source_url": null, "justification": "Advocated militant general strikes and revolutionary insurrection.", "status": "unverified" },
+        "liberty": { "score": 0.5, "source_text": "BTR Selected Writings", "year": 1948, "source_url": null, "justification": "Prioritised collective class discipline.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "Caste, Class and Property Relations", "year": 1979, "source_url": null, "justification": "Urged radical transformation of feudal social structures.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Writings on Communalism", "year": 1980, "source_url": null, "justification": "Opposed majoritarianism and defended minority safety.", "status": "unverified" },
+        "language": { "score": 0.7, "source_text": "CPI Linguistic States Writings", "year": 1953, "source_url": null, "justification": "Supported linguistic self-determination.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on industrial labour and agrarian redistribution.", "status": "unverified" }
+      }
+    },
+    {
+      "id": "ak_gopalan",
+      "name": "A. K. Gopalan",
+      "category": "historical",
+      "summary": "Mass communist and peasant organiser from Kerala who led agrarian land struggles, temple-entry satyagrahas, and parliamentary opposition.",
+      "axes": {
+        "nationhood": { "score": -0.8, "source_text": "In the Cause of the People", "year": 1973, "source_url": null, "justification": "Rooted unity in secular, working-people's solidarity.", "status": "unverified" },
+        "loyalty": { "score": 0.5, "source_text": "In the Cause of the People", "year": 1973, "source_url": null, "justification": "Combined Indian anti-colonial struggle with socialist internationalism.", "status": "unverified" },
+        "state": { "score": 0.3, "source_text": "Lok Sabha Federalism & Kerala Speeches", "year": 1959, "source_url": null, "justification": "Defended elected state autonomy against central dismissal.", "status": "unverified" },
+        "economy": { "score": 0.9, "source_text": "In the Cause of the People", "year": 1973, "source_url": null, "justification": "Led land-to-the-tiller struggles and socialist redistribution.", "status": "unverified" },
+        "caste": { "score": 0.9, "source_text": "Guruvayur & Paliyam Struggle Writings", "year": 1948, "source_url": null, "justification": "Organised direct mass struggles against untouchability and caste exclusion.", "status": "unverified" },
+        "public_life": { "score": 0.8, "source_text": "In the Cause of the People", "year": 1973, "source_url": null, "justification": "Advocated secular, rationalist public politics.", "status": "unverified" },
+        "method": { "score": 0.7, "source_text": "In the Cause of the People", "year": 1973, "source_url": null, "justification": "Combined militant peasant marches and land seizures with parliamentary leadership.", "status": "unverified" },
+        "liberty": { "score": -0.4, "source_text": "A. K. Gopalan v. State of Madras (1950)", "year": 1950, "source_url": null, "justification": "Challenged preventive detention in the Supreme Court for personal liberty.", "status": "unverified" },
+        "social_change": { "score": 0.9, "source_text": "In the Cause of the People", "year": 1973, "source_url": null, "justification": "Fought to dismantle feudal and caste hierarchies.", "status": "unverified" },
+        "minority_rights": { "score": 0.4, "source_text": "Parliamentary Speeches", "year": 1965, "source_url": null, "justification": "Defended minority safety and secular pluralism.", "status": "unverified" },
+        "language": { "score": 0.8, "source_text": "Aikya Kerala Movement Speeches", "year": 1956, "source_url": null, "justification": "Championed linguistic unification and Malayalam autonomy.", "status": "unverified" },
+        "development": { "score": null, "source_text": null, "year": null, "source_url": null, "justification": "Focused on land reform and peasant livelihoods.", "status": "unverified" }
+      }
     }
   ],
   "ideologies": [

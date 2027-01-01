@@ -30,9 +30,9 @@
   { "id": "q24", "axis": "public_life", "direction": 1, "quick": false, "text": "The state should keep religious symbols, rituals, and institutions strictly out of public governance." },
 
   { "id": "q25", "axis": "method", "direction": -1, "quick": true, "text": "Lasting political change should come through elections, courts, and lawful institutions." },
-  { "id": "q26", "axis": "method", "direction": 1, "quick": true, "text": "When laws protect injustice, citizens are right to break them through direct action or civil disobedience." },
+  { "id": "q26", "axis": "method", "direction": 1, "quick": true, "text": "When laws protect entrenched injustice, extra-constitutional struggle—not just legal petitioning—is justified." },
   { "id": "q27", "axis": "method", "direction": -1, "quick": false, "text": "Bypassing constitutional rules for a good cause sets a dangerous precedent." },
-  { "id": "q28", "axis": "method", "direction": 1, "quick": false, "text": "Mass street agitation and non-cooperation are often more effective than parliamentary debate." },
+  { "id": "q28", "axis": "method", "direction": 1, "quick": false, "text": "Radical political change often requires militant mass struggle or revolutionary rupture rather than parliamentary compromise." },
 
   { "id": "q29", "axis": "liberty", "direction": -1, "quick": true, "text": "An individual's fundamental rights must not be overridden for the sake of group harmony or state goals." },
   { "id": "q30", "axis": "liberty", "direction": 1, "quick": true, "text": "Society may restrict individual freedoms when necessary to protect social order and collective duties." },

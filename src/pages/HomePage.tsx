@@ -27,7 +27,7 @@ export function HomePage({
     <section aria-labelledby="home-title">
       <div className="hero-grid">
         <div>
-          <div className="kicker">12 Axes &bull; 44 Figures</div>
+          <div className="kicker">12 Axes &bull; 48 Figures</div>
           <h1 id="home-title" className="hero-title">
             Which Indian Political Figure Are You?
           </h1>
@@ -218,7 +218,7 @@ export function HomePage({
         </div>
         <div>
           <div className="fact-label">Figures</div>
-          <div className="fact-value">44 profiles</div>
+          <div className="fact-value">48 profiles</div>
           <div className="small muted">
             Spanning classical liberals, socialists, conservatives, cultural
             nationalists, and Gandhians.

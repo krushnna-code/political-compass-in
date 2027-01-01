@@ -69,8 +69,8 @@ describe('12-axis RMSE scoring engine', () => {
     }
   });
 
-  it('includes 44 figures across all quadrants (no Umar Khalid), each with at least 8 coded axes', () => {
-    expect(THINKERS).toHaveLength(44);
+  it('includes 48 figures across all quadrants (no Umar Khalid), each with at least 8 coded axes', () => {
+    expect(THINKERS).toHaveLength(48);
     expect(
       THINKERS.some((t) => t.name.toLowerCase().includes('umar khalid'))
     ).toBe(false);
@@ -82,6 +82,10 @@ describe('12-axis RMSE scoring engine', () => {
       'arun_shourie',
       'subhas_chandra_bose',
       'jyotirao_phule',
+      'charu_majumdar',
+      'mn_roy',
+      'bt_ranadive',
+      'ak_gopalan',
     ]) {
       expect(THINKERS.some((t) => t.id === id)).toBe(true);
     }
@@ -113,6 +117,28 @@ describe('12-axis RMSE scoring engine', () => {
     expect(res.isMixed).toBe(false);
     expect(res.nearestFigure).not.toBeNull();
     expect(['b_r_shenoy', 'minoo_masani', 'rajagopalachari']).toContain(
+      res.nearestFigure!.id
+    );
+  });
+
+  it('maps a militant revolutionary socialist profile to Charu Majumdar, Bhagat Singh, or B. T. Ranadive', () => {
+    const res = computeResults(
+      makeTargetAxisAnswers({
+        nationhood: -1,
+        loyalty: 1,
+        state: -1,
+        economy: 1,
+        caste: 1,
+        public_life: 1,
+        method: 1,
+        liberty: 1,
+        social_change: 1,
+      }),
+      'deep'
+    );
+    expect(res.isMixed).toBe(false);
+    expect(res.nearestFigure).not.toBeNull();
+    expect(['charu_majumdar', 'bhagat_singh', 'bt_ranadive']).toContain(
       res.nearestFigure!.id
     );
   });

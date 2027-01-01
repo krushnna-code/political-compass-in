@@ -259,7 +259,7 @@ export function App() {
         {route === 'thinkers' && (
           <ProfileIndexPage
             title="Figures"
-            intro="Forty-four historical thinkers and contemporary Indian political figures across all four quadrants, coded across twelve axes from primary sources."
+            intro="Forty-eight historical thinkers and contemporary Indian political figures across all four quadrants, coded across twelve axes from primary sources."
             entries={THINKERS}
             selectedId={selectedThinkerId}
             onSelect={setSelectedThinkerId}
